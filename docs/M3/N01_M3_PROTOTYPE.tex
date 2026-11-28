@@ -1,0 +1,415 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\usepackage[top=3cm,bottom=3.5cm,left=3.5cm,right=2cm]{geometry}
+\usepackage{setspace,amsmath,unicode-math,array,booktabs,tabularx,longtable,enumitem,tikz,xurl,graphicx,float,needspace}
+\setmathfont{Latin Modern Math}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{titlesec,caption,cite}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={N01 M3 - Prototype luồng bay không GPS trên SITL},
+  pdfauthor={Phan Chí Kiên; Hồ Nhật Khanh}
+}
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{13}{16}}
+\newcommand{\qafont}[1]{\typeout{M3-QA #1: size=\f@size; baseline=\the\baselineskip; stretch=\baselinestretch}}
+\makeatother
+\AtBeginDocument{\normalsize\onehalfspacing}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\listtablename}{Danh mục bảng}
+\renewcommand{\listfigurename}{Danh mục hình}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\figurename}{Hình}
+\titleformat{\section}{\normalsize\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{9pt}{3pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{4pt}{1pt}
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\tabcolsep}{4pt}
+\setlist{nosep,leftmargin=1.5em}
+\captionsetup{font=normalsize,labelfont=bf,labelsep=colon,hypcap=false}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\tblfont}{\setstretch{1.0}\normalsize}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\textbf{ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH}\\
+\textbf{TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN}\\
+\textbf{KHOA KỸ THUẬT MÁY TÍNH}
+\vspace{2.0cm}
+
+\textbf{ĐỒ ÁN 1 (CE201)}\\
+\textbf{HK1 NĂM HỌC 2026--2027}
+\vspace{1.2cm}
+
+\textbf{BÁO CÁO MỐC M3}\\
+\textbf{PROTOTYPE LUỒNG BAY KHÔNG GPS TRÊN SITL}
+\vspace{0.8cm}
+
+\textbf{PHÁT TRIỂN THUẬT TOÁN}\\
+\textbf{BAY KHÔNG GPS CHO DRONE}
+\vspace{1.5cm}
+
+Nhóm N01\\
+Phan Chí Kiên (23520804)\\
+Hồ Nhật Khanh (23520716)
+\vspace{0.8cm}
+
+Giảng viên hướng dẫn: ThS. Nguyễn Duy Xuân Bách
+\vfill
+
+TP. Hồ Chí Minh, ngày 28 tháng 11 năm 2026\\
+Thông tin và số liệu thực nghiệm cập nhật đến ngày 28/11/2026
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+\listoftables
+\vspace{0.5cm}
+\listoffigures
+\newpage
+
+\pagenumbering{arabic}
+\hypersetup{pageanchor=true}
+\qafont{body}
+
+\section*{Tóm tắt}
+Nhóm N01 tích hợp luồng cất cánh, giữ vị trí (hover) 30~s, bay vuông $2 \times 2$~m, hạ cánh và đánh giá bằng vị trí chuẩn độc lập (Ground Truth, GT). Thử nghiệm phần mềm trong vòng lặp mô phỏng (Software-in-the-Loop, SITL) gồm chín lần khởi chạy: sáu không giao diện và ba có giao diện Gazebo. Với cấu hình nhiệm vụ cuối, 4/6 lần đạt tiêu chí kiểm chứng luồng chính (3/3 không giao diện, 1/3 có giao diện). Cả bốn lần này đạt ngưỡng sai lệch ngang 0,50~m khi hover và đi đủ bốn đỉnh theo dung sai đề xuất, nhưng độ cao GT so với sàn vẫn thấp hơn cận 1,0~m trong cửa sổ hover.
+
+\textbf{Trạng thái tại thời điểm báo cáo:} Đã kiểm chứng luồng chính trong cổng mô phỏng G1, chưa đạt toàn bộ chỉ tiêu đánh giá (Key Performance Indicators, KPI). Cổng G2 còn chờ mạch STM32F405 và cảm biến; chưa thử trên bàn hoặc bay thật (G3, G4).
+
+\section{Mục tiêu mốc M3 và phạm vi prototype}
+\subsection{Luồng chính và tiêu chí kiểm chứng}
+Đề tài do giảng viên hướng dẫn giao yêu cầu giữ vị trí trong 30~s, sai lệch không quá $\pm0{,}5$~m ở độ cao 1,0--1,5~m, bay bốn waypoint hình vuông $2\times2$~m và có log đối chiếu GT. Mốc M3 (hạn 30/11/2026) yêu cầu prototype chạy từ đầu vào đến đầu ra, mã nguồn, video demo và danh sách lỗi còn tồn tại~\cite{source1}. Trong báo cáo này, nhóm đề xuất kiểm sai lệch giữ vị trí bằng bán kính ngang cực đại trong cửa sổ hover; cách hiểu này và dung sai kiểm đỉnh quỹ đạo chưa phải barem do giảng viên phê duyệt.
+
+Đầu vào là tệp cấu hình JSON (JavaScript Object Notation). PX4 nhận dữ liệu từ cụm đo quán tính (Inertial Measurement Unit, IMU), cảm biến quang lưu (Optical Flow, OF) và cảm biến đo khoảng cách hướng sàn (rangefinder). Đầu ra gồm ULog của PX4, CSV (Comma-Separated Values) ghi lệnh và mốc pha, cùng JSON ghi kết quả hoặc lý do hủy. GT mô phỏng là tư thế và vị trí thật của mô hình trong Gazebo, chuyển từ Đông, Bắc, Lên (ENU) sang Bắc, Đông, Xuống (NED); dữ liệu này tách khỏi bộ ước lượng và bộ điều khiển, không phải phép đo ngoài đời.
+
+Bốn cổng an toàn của nhóm theo thứ tự: G1 kiểm luồng bay và tình huống lỗi trên SITL; G2 thử trên bàn, tháo cánh; G3 giữ vị trí ở độ cao thấp có bảo hộ; G4 bay vuông thật. Chỉ mở cổng sau khi đã đạt điều kiện của cổng trước.
+
+Mã nguồn và minh chứng đã chuẩn bị tại workspace, sẵn sàng đẩy lên \href{https://github.com/pckienuit/n01-ce201-no-gps-drone}{\nolinkurl{github.com/pckienuit/n01-ce201-no-gps-drone}} khi nộp. Video \code{N01_M3_DEMO_GUI.mp4} của lần \code{20261128_120959} dài 99,9~s, $1280\times720$ pixel, 24 khung hình/s, tua $1{,}1\times$; SHA-256 bắt đầu bằng \code{60df73fb}. Video đã sẵn sàng đăng trên GitHub Releases khi nộp. Bản M3 chưa được đẩy lên kho từ xa; video chưa đăng. Mục~\ref{sec:video} ghi cách quay và nguồn đối chiếu ULog.
+
+\subsection{Những điểm chuyển tiếp từ M2}
+M2 thử giữ vị trí, bay vuông và mất liên kết ở các kịch bản riêng. Thời gian của một số log cũ dựa trên đồng hồ thật nên không phản ánh đủ thời gian bay mô phỏng; phép đo từ gốc trên cả log còn tính cả cất và hạ cánh. Kịch bản vuông cũ cũng chưa đo khoảng cách đến cạnh hữu hạn. M3 gộp các pha vào một chuyến bay liên tục, ghi mốc theo PX4, dùng GT để đo lại từng pha và giữ log của cả ca lỗi. Mục~\ref{sec:audit} tách phần sai do cách đo khỏi độ trôi đã xảy ra trong mô phỏng.
+
+\section{Thiết kế prototype tích hợp}
+\subsection{Luồng nhiệm vụ và giám sát an toàn}
+Bộ lọc Kalman mở rộng thế hệ 2 (Extended Kalman Filter 2, EKF2) của PX4 hợp nhất IMU, quang lưu và khoảng cách theo khả năng có sẵn của firmware; bộ điều khiển vị trí, kiểm tra trước khi arm (prearm), kiểm tra phần dư đo (innovation) và failsafe cũng do PX4 đảm nhiệm~\cite{source2,source3}. Phần nhóm viết là bộ điều phối \code{src/prototype_mission.py}, mô-đun giám sát an toàn khi chạy (Safety Supervisor), đồng bộ thời gian, bộ đánh giá ULog/GT và bản vá khởi động SITL. Offboard là chế độ nhận lệnh từ ứng dụng ngoài bộ điều khiển bay. Lệnh dùng hệ NED cục bộ qua MAVSDK/MAVLink~\cite{source4}.
+
+Hình~\ref{fig:flow} tách trình tự bay khỏi đường đánh giá ngoại tuyến. PRECHECK đòi hỏi kết nối, ước lượng vị trí ngang và độ cao cục bộ hợp lệ, drone đang tiếp đất và chưa arm. Nhóm gửi setpoint ban đầu, xác nhận arm và Offboard trước khi cất cánh. Cuối nhiệm vụ, ứng dụng hạ dần độ cao đặt rồi yêu cầu PX4 hạ cánh, xác nhận tiếp đất và disarm; GT chỉ đi vào bộ đánh giá sau chuyến bay.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=2.2mm and 13mm,
+  block/.style={draw,rounded corners,fill=blue!7,align=center,minimum width=51mm,minimum height=6mm,inner sep=2pt},
+  side/.style={draw,rounded corners,align=center,text width=50mm,minimum height=7mm,inner sep=2pt},
+  link/.style={thick,-{Stealth[length=2mm]}}, font=\small]
+\node[block] (cfg) {JSON cấu hình};
+\node[block,below=of cfg] (pre) {\code{PRECHECK}};
+\node[block,below=of pre] (arm) {\code{ARM_OFFBOARD}};
+\node[block,below=of arm] (take) {\code{TAKEOFF}};
+\node[block,below=of take] (hover) {\code{HOVER_HOLD}: 30 s};
+\node[block,below=of hover] (square) {\code{SQUARE_2X2}};
+\node[block,below=of square] (land) {\code{LAND_DISARM}};
+\node[side,right=of hover,fill=orange!9] (safe) {Giám sát an toàn\\Vị trí, độ cao, bản tin};
+\node[side,right=of land,fill=orange!9] (auto) {PX4 \code{AUTO_LAND}};
+\node[side,below=of land] (logs) {ULog (PX4 và GT Gazebo)\\CSV và JSON theo pha};
+\node[side,right=of logs,fill=green!8] (eval) {Đánh giá ngoại tuyến\\Chỉ số và đồ thị};
+\foreach \a/\b in {cfg/pre,pre/arm,arm/take,take/hover,hover/square,square/land,land/logs,logs/eval,land/auto}
+  \draw[link] (\a) -- (\b);
+\draw[link,dashed] (take.east) -- ++(5mm,0) |- ([yshift=2.7mm]safe.west);
+\draw[link,dashed] (hover.east) -- (safe.west);
+\draw[link,dashed] (square.east) -- ++(5mm,0) |- ([yshift=-2.7mm]safe.west);
+\draw[link,dashed] (safe) -- node[right,align=left] {Phát hiện lỗi\\sau khi arm} (auto);
+\end{tikzpicture}
+\caption{Trình tự bay, nhánh hạ cánh khi có lỗi và đường dữ liệu đánh giá}\label{fig:flow}
+\end{figure}
+
+Mô-đun giám sát kiểm sai lệch ngang trên 0,80~m ở hover hoặc trên cạnh hiện hành khi bay vuông; sai lệch trục đứng trên 0,45~m so với lệnh cũng làm hủy pha đang chạy. Kiểm tra sức khỏe dùng odometry, trạng thái EKF2 và chế độ Offboard; đoạn cất cánh kiểm độ cao đạt được và trạng thái liên quan, không áp phép đo bám cạnh của pha vuông. Nếu lỗi xảy ra sau khi có khả năng đã arm, ứng dụng yêu cầu \code{AUTO_LAND}; nếu lệnh hạ cánh thất bại, ứng dụng ngừng luồng setpoint để PX4 xử lý mất Offboard theo cấu hình SITL. Không dùng RTL (quay về điểm xuất phát) trong nhà. Ngưỡng dừng khi bay không phải ngưỡng nghiệm thu 0,50~m.
+
+\subsection{Một đồng hồ cho các pha bay và mốc đo}
+Thời gian từ \code{odometry.time_usec} quyết định thời lượng hover, nội suy setpoint dọc cạnh, thời gian dừng ở đỉnh và mốc đầu/cuối pha. Hệ số thời gian thực (Real-Time Factor, RTF) là số giây mô phỏng trên một giây đồng hồ thật. Khi RTF $<1$, đếm 30~s trên máy tính sẽ kết thúc hover quá sớm. Cùng vấn đề đó làm trạng thái cập nhật chậm theo đồng hồ thật dù dữ liệu vẫn hợp lệ theo thời gian PX4.
+
+Bản sửa kiểm độ trễ của bản tin chế độ bay, trạng thái arm/tiếp đất và \code{ESTIMATOR_STATUS} với đồng hồ PX4 trong cửa sổ 2~s mô phỏng. Bản tin EKF mang timestamp riêng; trạng thái theo heartbeat (chế độ bay và arm) được gắn mốc odometry gần nhất khi nhận. Ứng dụng vẫn kiểm odometry và trạng thái kết nối theo ngưỡng 2~s đồng hồ thật để phát hiện mất dữ liệu; giới hạn đồng hồ thật là 440~s cho phần bay chủ động và 200~s để xác nhận hạ cánh. Các giới hạn này chống treo, không dùng để tính thời lượng hover hay bay vuông.
+
+\subsection{Cấu hình nhiệm vụ và giới hạn chuyển phần cứng}
+Tệp \code{src/mission_config.json} tách tham số khỏi logic nhiệm vụ. Lần thử dùng UDP cục bộ, đích đứng cách mốc sàn 1,0~m ($\Delta z=-1{,}0$~m), hover 30~s, cạnh 2,0~m, tốc độ đặt 0,25~m/s và dừng 3~s tại gốc rồi ở mỗi đỉnh. Bộ nạp bác khóa thiếu/thừa, số không hữu hạn hoặc không dương, và endpoint ngoài UDP cục bộ của SITL. Đổi cổng UDP nằm trong phạm vi cấu hình hiện tại; cổng serial, driver, firmware, pinout, hiệu chuẩn và hành vi Offboard trên autopilot khác đều chưa được xác nhận. Mã hiện chặn kích hoạt nhiệm vụ ngoài container SITL cô lập.
+
+\subsection{Vá lỗi khởi động quang lưu trên PX4 v1.16.0 SITL}
+Bản dựng dùng PX4 v1.16.0, commit nền \code{6ea3539157ca} (mã đầy đủ trong hồ sơ thử). Ngày 28/11, cả 2/2 lần khởi động PX4 v1.16.0 gốc đều dừng trước nhiệm vụ, trong khi cả 14 ULog M2 được ghi sau khi khởi động trên cùng commit \code{6ea3539}. Lỗi có vẻ phụ thuộc thời điểm khởi tạo dữ liệu; chưa đo tần suất và chưa báo dự án PX4. Khi mẫu quang lưu đầu tiên mở cửa sổ truy vấn từ timestamp 0, \code{RingBuffer::pop_oldest} có thể trả lặp lại ô gyro chưa ghi vì timestamp của ô trống cũng bằng 0. Tiến trình xử lý quang lưu mắc trong vòng đọc đệm nên hệ thống không qua kiểm tra EKF trước nhiệm vụ. Bản vá \code{sim/m3_px4_flow_startup.patch} chỉ thêm điều kiện bỏ qua ô \code{time_us == 0}; các mẫu khác vẫn phải nằm trong cửa sổ thời gian ban đầu. Bản vá áp dụng trên bản dựng SITL riêng; không hạ prearm, không đổi ngưỡng EKF2, không đưa GT vào điều khiển và chưa áp dụng lên thiết bị thật. Hồ sơ thử nghiệm lưu mã commit nền và hash của hai binary để phân biệt bản gốc với bản đã vá.
+
+\subsection{Đo ngoại tuyến bằng ULog và Ground Truth độc lập}
+\code{src/evaluate_logs.py} nhận ULog cùng JSON/CSV mốc pha, từ chối xác nhận pha prototype nếu thiếu mốc hoặc hai tệp không khớp. Bộ đo dùng \code{timestamp_sample} cho cả vị trí EKF2 và GT; dữ liệu GT trong ULog đã ở hệ NED. Bộ đo kiểm đủ cửa sổ ở cả hai chuỗi, timestamp tăng, vị trí local hợp lệ, không reset ước lượng và khoảng cách giữa các mẫu không quá 0,25~s. Các cực đại dùng mẫu từng nguồn và nội suy hai đầu cửa sổ; chỉ ghép theo cùng thời điểm khi cần, chẳng hạn nội suy GT tại thời điểm mẫu EKF2 để tính sai số ước lượng.
+
+\needspace{5\baselineskip}
+Gọi $\hat p(t)$ và $p_{\mathrm{GT}}(t)$ là tọa độ ngang EKF2 và GT, $p_c$ là tâm lệnh giữ vị trí, $t_0$ và $t_1$ là đầu và cuối pha. Các đại lượng không dùng chung mốc tham chiếu:
+\begin{itemize}
+  \item Sai số giữ vị trí EKF2 là $\|\hat p(t)-p_c\|_2$; sai số giữ vị trí GT là $\|p_{\mathrm{GT}}(t)-p_{\mathrm{GT}}(t_0)\|_2$. Chỉ số thứ hai không tính phần trôi trước khi bắt đầu hover.
+  \item Lệch ước lượng so với GT là chuẩn của hiệu hai độ dịch chuyển từ đầu pha, lấy RMSE (căn trung bình bình phương) trên các mẫu EKF2. Không khớp góc xoay hay tỉ lệ để làm nhỏ sai số.
+  \item Sai số bám ngang khi bay vuông là khoảng cách ngắn nhất tới bốn đoạn hữu hạn của hình vuông đặt tại gốc đầu pha. Với cạnh từ $a$ đến $b$, hình chiếu dùng hệ số $\operatorname{clip}((p-a)\cdot(b-a)/\|b-a\|_2^2,0,1)$ để không chiếu ra ngoài hai đầu cạnh.
+  \item Sai số khép vòng GT là $\|p_{\mathrm{GT}}(t_1)-p_{\mathrm{GT}}(t_0)\|_2$ của pha vuông; không thay cho sai số bám dọc đường bay. Độ cao AGL (Above Ground Level) bằng tọa độ xuống lúc còn ở mặt đất trừ tọa độ xuống đang đo, tính riêng cho EKF2 và GT.
+\end{itemize}
+
+\section{Kết quả thực nghiệm prototype trên SITL}
+\subsection{Điều kiện thử và đủ chín lần khởi chạy}
+Nhóm dùng PX4 v1.16.0, mô hình \code{gz_x500_flow} và môi trường \code{indoor_flow} có sàn vân. Sáu lần đầu chạy Gazebo không giao diện, mỗi lần dùng một container mới; ba lần cuối mở giao diện đồ họa (Graphical User Interface, GUI). Bảng~\ref{tab:attempts} dùng giờ Việt Nam cho thời điểm khởi chạy, giờ UTC cho Run ID. Nguồn gồm \path{sim/evidence/m3_trials_summary.json}, \path{sim/evidence/m3_gui_capture.json} và các tệp theo Run ID trong \path{sim/evidence/flight_logs/}.
+
+\begingroup\tblfont\qafont{table}
+\begin{table}[H]
+\centering
+\caption{Nhật ký chín lần khởi chạy SITL ngày 28/11/2026}\label{tab:attempts}
+\begin{tabularx}{\linewidth}{@{}lL{1.65cm}L{3.55cm}Y@{}}
+\toprule
+Lần & Giờ (+07) & Run ID (UTC) & Kết quả và xử lý\\\midrule
+1 & 18:19:23 & Không có & Không GUI: PX4 gốc kẹt trước kiểm tra EKF.\\
+2 & 18:22:41 & Không có & Không GUI: lặp lỗi bộ đệm gyro trên PX4 gốc.\\
+3 & 18:27:00 & \code{20261128_112735} & Không GUI: đã vá PX4, hủy ở \code{TAKEOFF} do cách kiểm độ trễ bản tin cũ; đã hạ cánh và disarm.\\
+4 & 18:30:10 & \code{20261128_113046} & Không GUI: đạt sau khi sửa cách kiểm độ trễ bản tin theo đồng hồ PX4.\\
+5 & 18:35:32 & \code{20261128_113607} & Không GUI: cùng cấu hình lần 4; đạt.\\
+6 & 18:41:04 & \code{20261128_114140} & Không GUI: cùng cấu hình lần 4; đạt.\\\midrule
+7 & 18:54:37 & \code{20261128_115437} & GUI: hủy pha vuông do chốt chống treo theo đồng hồ thật; đã hạ cánh và disarm.\\
+8 & 19:05:24 & \code{20261128_120524} & GUI: hoàn thành nhưng không đạt; hover GT cực đại 0,531~m, lệch cạnh 1,228~m, 0/4 đỉnh trong dung sai.\\
+9 & 19:09:59 & \code{20261128_120959} & GUI: đạt; đây là lần quay video.\\\bottomrule
+\end{tabularx}
+\end{table}
+\endgroup
+
+Ở lần 3, mô phỏng chạy chậm. Dù đã qua kiểm tra EKF, ứng dụng báo mất bản tin odometry hoặc cờ \code{local_position_ok}. Sau khi đổi cách kiểm độ trễ bản tin, tỷ lệ đạt cấu hình nhiệm vụ cuối là 4/6 lần: 3/3 không giao diện, 1/3 có giao diện. Cấu hình nhiệm vụ giống nhau, nhưng cách chạy trình mô phỏng không giống nhau; không dùng số lần thử ít này để suy ra tỷ lệ đạt tổng quát.
+
+\subsection{Kết quả định lượng và trạng thái hợp nhất}
+Bảng~\ref{tab:metrics} gộp riêng ba lần hoàn thành không giao diện ($N=3$). Ba cột lần chạy tương ứng theo thứ tự với các Run ID đầy đủ ghi trong bảng; TB là trung bình, ĐLC là độ lệch chuẩn mẫu ($n-1$). Cả ba lần có ULog xác nhận \code{AUTO_LAND}, tiếp đất và disarm. Bộ đo kiểm lệnh trong lúc dừng (cách đỉnh không quá 0,03~m) và vị trí GT cuối khoảng dừng (cách đỉnh không quá 0,50~m). Đây là dung sai kiểm tra của nhóm, không phải ngưỡng đề bài quy định cho riêng quỹ đạo vuông.
+
+\begingroup\tblfont
+\begin{table}[H]
+\centering
+\caption{Chỉ số của ba nhiệm vụ hoàn thành trên SITL}\label{tab:metrics}
+\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
+\toprule
+Chỉ số & \code{113046} & \code{113607} & \code{114140} & TB & ĐLC\\\midrule
+Hover (s mô phỏng) & 30,024 & 30,000 & 30,000 & 30,008 & 0,014\\ % metric:hover_sim_s
+Hover GT max (m) & 0,059226 & 0,045431 & 0,085132 & 0,063263 & 0,020156\\ % metric:hover_gt_max_m
+Hover EKF2 max (m) & 0,040398 & 0,077788 & 0,029547 & 0,049244 & 0,025308\\ % metric:hover_est_max_m
+Hover EKF2 so GT, RMSE (m) & 0,017758 & 0,012827 & 0,025070 & 0,018552 & 0,006160\\ % metric:hover_est_vs_gt_rmse_m
+Bay vuông (s mô phỏng) & 47,080 & 47,064 & 47,164 & 47,103 & 0,054\\ % metric:square_sim_s
+Bám cạnh GT max (m) & 0,137936 & 0,135628 & 0,155994 & 0,143186 & 0,011152\\ % metric:square_gt_cross_track_max_m
+Bám cạnh GT RMSE (m) & 0,061209 & 0,061291 & 0,066405 & 0,062968 & 0,002977\\ % metric:square_gt_cross_track_rmse_m
+Khép vòng GT (m) & 0,001483 & 0,005751 & 0,007454 & 0,004896 & 0,003076\\ % metric:square_gt_loop_closure_m
+Đỉnh có lệnh & 4 & 4 & 4 & 4 & 0\\ % metric:square_corners_commanded
+Đỉnh GT trong dung sai & 4 & 4 & 4 & 4 & 0\\ % metric:square_corners_gt_within_0_50m
+Từ arm đến disarm (s mô phỏng) & 94,160 & 94,212 & 94,324 & 94,232 & 0,084\\ % metric:mission_armed_sim_s
+\midrule
+Hover GT AGL trung vị (m) & 0,945446 & 0,951665 & 0,952668 & \multicolumn{2}{c@{}}{Không gộp}\\ % agl:median
+Hover GT AGL thấp nhất (m) & 0,819912 & 0,836035 & 0,691245 & \multicolumn{2}{c@{}}{Không gộp}\\ % agl:min
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\raggedright Mã đầy đủ: \code{20261128_113046}, \code{20261128_113607}, \code{20261128_114140}.
+\end{table}
+\endgroup
+
+Trong cả hai pha của ba lần chạy, các cờ trên bus bản tin nội bộ của PX4 (Micro Object Request Broker, uORB) \code{cs_opt_flow} và \code{cs_rng_hgt} bật 100\% thời gian có dữ liệu; \code{cs_gnss_pos} và \code{cs_ev_pos} bằng 0\%. Cờ vận tốc và hướng của hệ định vị vệ tinh (Global Navigation Satellite System, GNSS) và cờ độ cao, vận tốc và hướng của định vị thị giác ngoài (External Vision, EV) cũng bằng 0\%. Tách khỏi thời lượng bật cờ, 100\% mẫu quan sát quang lưu và khoảng cách được log có cờ \code{fused}. Điều này xác nhận hai nguồn được hợp nhất trong phép thử, không xác nhận độ cao ước lượng đúng.
+
+Bảng~\ref{tab:gui} tách lần quay video \code{20261128_120959} khỏi thống kê không giao diện. Tỷ lệ hợp nhất đo riêng trong hai pha hover và bay vuông. GT thấp nhất khi hover là 0,85~m.
+
+\begingroup\tblfont
+\begin{table}[H]
+\centering
+\caption{Chỉ số ULog của lần quay video}\label{tab:gui}
+\begin{tabularx}{\linewidth}{@{}Yr@{}}
+\toprule
+Chỉ số & Giá trị\\\midrule
+Hover (s mô phỏng) & 30,000\\ % gui:hover_duration
+Hover GT cực đại (m) & 0,0504\\ % gui:hover_gt_max
+Hover EKF2 cực đại (m) & 0,0478\\ % gui:hover_est_max
+Hover RMSE EKF2 so với GT (m) & 0,0153\\ % gui:hover_rmse
+Bay vuông (s mô phỏng) & 47,296\\ % gui:square_duration
+Bám cạnh GT cực đại (m) & 0,1714\\ % gui:square_max
+Bám cạnh GT RMSE (m) & 0,0729\\ % gui:square_rmse
+Khép vòng GT (m) & 0,0178\\ % gui:closure
+Đỉnh GT trong dung sai & 4/4\\ % gui:corners
+Hover GT AGL trung vị (m) & 0,9736\\ % gui:agl_med
+Hover GT AGL thấp nhất (m) & 0,8537\\ % gui:agl_min
+Mẫu quang lưu và khoảng cách được hợp nhất & 100\% / 100\%\\ % gui:of_range
+Thời gian hợp nhất GNSS và EV & 0\% / 0\%\\ % gui:gnss_ev
+Số khoảng mất bản ghi (dropout) & 0\\ % gui:dropouts
+\bottomrule
+\end{tabularx}
+\end{table}
+\endgroup
+
+\subsection{Giữ vị trí, độ cao và hình dạng quỹ đạo}
+Ca \code{20261128_113046} được chọn vì sai số hover GT cực đại gần trung vị nhất trong ba lần. Hình~\ref{fig:hover} cho thấy sai số ngang GT luôn dưới ngưỡng 0,50~m; đường GT theo trục Đông ổn định sau độ dịch ban đầu. Đường độ cao EKF2 tiến tới 1,0~m nhưng GT ổn định gần 0,95~m. Bảng~\ref{tab:metrics} cho thấy chênh lệch này lặp ở cả ba ca. Theo thứ tự ba cột, GT thấp nhất là 0,82; 0,84 và 0,69~m. Do đó, đạt thời lượng và sai lệch ngang không có nghĩa đạt dải cao 1,0--1,5~m.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/proto_hover_timeseries.png}
+\caption{Tọa độ ngang, sai số giữ vị trí và độ cao trong ca đại diện}\label{fig:hover}
+\end{figure}
+
+Hình~\ref{fig:square} chồng lệnh, ước lượng EKF2 và GT trên mặt phẳng Đông/Bắc, cùng gốc đầu pha. Bảng~\ref{tab:geometry} dùng điểm GT nội suy ở cuối các khoảng dừng từ WP0 đến WP4. Độ dài cạnh tính giữa hai điểm kế tiếp, cạnh cuối đo đến WP4; tỉ lệ là độ dài trung bình chia cho cạnh đặt 2,0~m. Góc xoay là nghiệm khớp cứng Kabsch trên WP0 đến WP3 sau khi bỏ tịnh tiến, lấy chiều Bắc sang Đông làm chiều dương. Các phép khớp chỉ mô tả hình dạng, không dùng để chỉnh GT khi tính KPI.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/proto_square_2d_gt.png}
+\caption{Đối chiếu quỹ đạo đặt, ước lượng EKF2 và GT của ca đại diện}\label{fig:square}
+\end{figure}
+
+\begingroup\tblfont
+\begin{table}[H]
+\centering
+\caption{Hình học bốn cạnh GT đo từ ULog thô}\label{tab:geometry}
+\begin{tabularx}{\linewidth}{@{}Yrrrrrr@{}}
+\toprule
+Run ID & Cạnh 1 & Cạnh 2 & Cạnh 3 & Cạnh 4 & Tỉ lệ & Góc (°)\\\midrule
+\code{20261128_113046} & 1,9086 & 1,9180 & 1,9131 & 1,9315 & 0,9589 & {−}2,130\\
+\code{20261128_113607} & 1,9060 & 1,9170 & 1,8928 & 1,9234 & 0,9549 & {−}1,692\\
+\code{20261128_114140} & 1,9051 & 1,9115 & 1,9067 & 1,9221 & 0,9557 & {−}2,092\\
+\code{20261128_120959} & 1,9031 & 1,9114 & 1,9063 & 1,9337 & 0,9568 & {−}2,702\\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright Độ dài tính bằng mét. Ba dòng đầu không giao diện; dòng cuối là lần quay video. Dữ liệu và quy ước: \path{sim/evidence/m3_geometry_diagnostics.json}.
+\end{table}
+\endgroup
+
+Quang lưu đo chuyển động góc; sau khi trừ thành phần quay do gyro, vận tốc ngang tỉ lệ với độ cao dùng để quy đổi~\cite{source5}. Với cùng vận tốc góc, sai lệch thang độ cao có thể truyền sang thang vận tốc:
+\begin{equation}
+ v_{\mathrm{rel}} = h\,\bigl(\omega_{\mathrm{flow}}-\omega_{\mathrm{gyro}}\bigr).
+\end{equation}
+Trong ca đại diện, cạnh GT dài trung bình 1,9178~m; khớp đồng dạng cho hệ số 0,9589. Độ co đo được cùng bậc với mức hụt độ cao khoảng 5\%. Cụ thể, trong ca đại diện, EKF2 báo độ cao gần 1,0~m khi GT gần 0,95~m: nếu EKF dùng thang độ cao lớn hơn độ cao thật khi quy đổi quang lưu, vận tốc ước lượng có thể lớn hơn vận tốc thật, khiến quãng đường GT ngắn hơn lệnh. Đây là cơ chế phù hợp với quan sát, không phải bằng chứng đã xác định độ chệch của phép đo khoảng cách. Sai tỉ lệ của $h$ không giải thích góc xoay; cần kiểm quy chiếu yaw và hướng cảm biến riêng ở M4.
+
+Hình~\ref{fig:comparison} cho thấy cả ba ca đều có sai số bám cạnh lớn hơn sai số khép vòng: drone về gần điểm đầu dù đã lệch dọc các cạnh. Đường 0,50~m trên hình là ngưỡng hover, không phải ngưỡng nghiệm thu bám cạnh.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/proto_trials_comparison.png}
+\caption{So sánh các sai số GT và EKF2 qua ba lần hoàn thành}\label{fig:comparison}
+\end{figure}
+
+\subsection{Video minh họa giao diện mô phỏng Gazebo}\label{sec:video}
+Video \code{N01_M3_DEMO_GUI.mp4} ghi trực tiếp cửa sổ Gazebo 8.15.0 bằng FFmpeg ở 20 khung hình/s. Bản phát hành dự kiến là tệp H.264, 99,9~s, $1280\times720$ pixel, 24 khung hình/s, tua $1{,}1\times$. Mã SHA-256 bắt đầu bằng \code{60df73fb}; mã đầy đủ và các mốc quay nằm trong \path{sim/evidence/m3_gui_capture.json}. RTF trung bình từ đầu hover đến hết pha vuông khoảng 0,99. Phụ đề hiện tên pha và Run ID, không phủ sai số theo thời gian thực. Các chỉ số bay lấy từ ULog, không đo từ hình ảnh.
+
+Bảng~\ref{tab:timeline} quy đổi mốc ghi hình theo hệ số tua. Hai lần GUI trước không đạt: \code{20261128_115437} hủy ở pha vuông do chốt chống treo; \code{20261128_120524} hoàn thành trình tự nhưng vượt ngưỡng hover và không có đỉnh nào trong dung sai (Bảng~\ref{tab:attempts}). Không suy độ ổn định của GUI từ riêng video này.
+
+\begingroup\tblfont
+\begin{table}[H]
+\centering
+\caption{Mốc bắt đầu pha trên video}\label{tab:timeline}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+Pha & Đồng hồ lúc quay (s) & Trên video (s)\\\midrule
+\code{TAKEOFF} & 6,4 & 5,8\\
+\code{HOVER_HOLD} & 15,7 & 14,3\\
+\code{SQUARE_2X2} & 46,4 & 42,1\\
+\code{LAND_DISARM} & 94,1 & 85,6\\
+Kết thúc & 109,9 & 99,9\\\bottomrule
+\end{tabularx}
+\end{table}
+\endgroup
+
+\section{Kiểm toán log M2 và danh sách lỗi cần xử lý}
+\label{sec:audit}
+\subsection{Đọc lại cửa sổ hover và bay vuông}
+Nhóm kiểm toán 14 ULog lịch sử (10 hover, 4 bay vuông). Kết quả lưu tại \code{sim/evidence/}\allowbreak\code{m2_historical_audit.json}. CSV cũ chỉ có thời gian tương đối, không có mốc pha tuyệt đối của PX4. Cửa sổ hover được suy từ đoạn Offboard liên tục có độ cao EKF2 đạt ít nhất 85\% đỉnh trong đoạn hợp lệ; cửa sổ bay vuông suy từ lệnh Offboard có cao độ đặt cố định. Đây là cửa sổ suy ra, không thể dùng xác nhận đủ 30~s hover hoặc đủ 3~s dừng mỗi đỉnh.
+
+Bảng~\ref{tab:oldhover} đặt cạnh nhau hai phép đo khác nhau. Cột ``Gốc, cả log'' là cực đại $\sqrt{x_{\mathrm{GT}}^2+y_{\mathrm{GT}}^2}$, chứa cả cất cánh, hạ cánh và dịch chuyển từ gốc thế giới. Cột ``Đầu pha'' chỉ tính độ dịch kể từ mẫu GT đầu hover. Với \code{20261108_133915}, M2 báo 0,1300~m trong 30~s; kiểm toán lại theo ULog cho 0,1469~m trong 29,256~s. Log này không xác nhận đủ 30~s hover.
+
+\begingroup\tblfont
+\begin{table}[H]
+\centering
+\caption{Kiểm toán các log hover ngày 07/11 và log đối chứng ngày 08/11}\label{tab:oldhover}
+\begin{tabularx}{\linewidth}{@{}lrrrrY@{}}
+\toprule
+Run ID & \shortstack{Hover\,(s)\\mô phỏng} & \shortstack{Gốc, cả\\log (m)} & \shortstack{Đầu pha\\(m)} & \shortstack{Mẫu OF\\hợp nhất (\%)} & Nhận xét\\\midrule
+\code{20261107_100123} & 15,312 & 4,243 & 3,806 & 46,7 & Đỉnh lúc hạ cánh\\
+\code{20261107_100829} & 15,956 & 7,132 & 2,458 & 48,6 & Đỉnh lúc hạ cánh\\
+\code{20261107_101448} & 13,232 & 0,405 & 0,102 & 100,0 & Thiếu thời lượng\\
+\code{20261108_133915} & 29,256 & 0,379 & 0,147 & 100,0 & Cửa sổ suy ra\\\bottomrule
+\end{tabularx}
+\end{table}
+\endgroup
+
+Hai ca ngày 07/11 đạt cực đại 4,24~m và 7,13~m khi PX4 đã chuyển sang \code{AUTO_LAND}, ngoài pha hover. Phép đo cũ lấy cả log và dùng gốc thế giới. Cửa sổ 30~s đồng hồ thật chỉ ứng với 13--16~s mô phỏng. Đo đúng pha cho độ trôi thật 3,81~m và 2,46~m (Bảng~\ref{tab:oldhover}).
+
+Ở hai ca trôi lớn, cờ \code{cs_opt_flow} bật 100\% thời gian hover nhưng tỷ lệ mẫu quang lưu thực sự được hợp nhất chỉ 46,7\% và 48,6\%; tỷ lệ bị bác theo innovation là 10,84\% và 8,40\%. Mẫu độ cao từ range vẫn được hợp nhất 100\% trong hai cửa sổ. Thiếu quan sát quang lưu hữu hiệu đi cùng độ trôi thật, nhưng log này không cô lập được nguyên nhân làm giảm tỷ lệ hợp nhất, cũng không chứng minh mọi mẫu không hợp nhất đều bị bộ kiểm tra phần dư bác.
+
+Sáu ULog hover M2 còn lại có trong \path{sim/evidence/m2_historical_audit.json}. Ca \code{20261108_093022} chưa cất cánh theo GT (đỉnh AGL khoảng 0,0032~m). Ca phân kỳ lớn nhất, \code{20261108_100738}, có cửa sổ 3,08~s, độ trôi GT cực đại 35,7~m, 48\% mẫu quang lưu được hợp nhất và 34\% bị bác theo phần dư đo (innovation).
+
+Bảng~\ref{tab:oldsquare} đo lại bốn log vuông theo cạnh hữu hạn. Cả bốn có lệnh qua đủ đỉnh, nhưng số đỉnh trong bảng chỉ đếm lệnh, không xác nhận GT tại cuối khoảng dừng như phép kiểm M3. Ví dụ ca \code{20261107_101837} có sai số bám cạnh 0,0940~m và khép vòng 0,0200~m trong cửa sổ suy ra. Riêng \code{20261108_125334}, M2 báo khép vòng 0,0647~m; kiểm toán lại theo cửa sổ ULog cho 0,1287~m. Hai cách chọn cửa sổ không tương đương.
+
+\begingroup\tblfont
+\begin{table}[H]
+\centering
+\caption{Kiểm toán bốn log bay vuông M2 trên cửa sổ suy ra từ ULog}\label{tab:oldsquare}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+Run ID & \shortstack{Pha vuông\\(s mô phỏng)} & \shortstack{GT max tới\\cạnh (m)} & \shortstack{Khép vòng\\GT (m)} & \shortstack{Đỉnh có\\lệnh}\\\midrule
+\code{20261107_101837} & 21,192 & 0,0940 & 0,0200 & 4/4\\
+\code{20261107_153042} & 45,808 & 0,0970 & 0,0720 & 4/4\\
+\code{20261108_093552} & 13,400 & 0,2368 & 0,1159 & 4/4\\
+\code{20261108_125334} & 15,800 & 0,1290 & 0,1287 & 4/4\\\bottomrule
+\end{tabularx}
+\end{table}
+\endgroup
+
+\subsection{Danh sách lỗi và điều kiện còn thiếu}
+Bảng~\ref{tab:bugs} ưu tiên độ cao và sai lệch quỹ đạo vì chúng đã xuất hiện trong các lần hoàn thành. Lỗi boot đã có bản vá cho SITL nhưng chưa đóng kiểm tra tương thích; các mục về phần cứng nêu điều kiện chưa đáp ứng, không phải lỗi đã tái hiện trên thiết bị thật. Mức độ trong bảng phản ánh ảnh hưởng đến KPI hoặc khả năng sang cổng thử kế tiếp.
+
+\begingroup\tblfont
+\begin{longtable}{@{}L{2.35cm}L{5.75cm}L{6.8cm}@{}}
+\caption{Lỗi, giới hạn hiện tại và tiêu chí xử lý ở M4}\label{tab:bugs}\\
+\toprule Mã, mức & Bằng chứng và nguyên nhân & Xử lý và điều kiện đóng\\\midrule
+\endfirsthead
+\toprule Mã, mức & Bằng chứng và nguyên nhân & Xử lý và điều kiện đóng\\\midrule
+\endhead
+\bottomrule
+\endfoot
+\textbf{BUG-01}\newline Cao & GT AGL trung vị 0,945--0,953~m khi lệnh đặt 1,0~m. Ca \code{113046}: cảm biến đọc 0,177012~m trên sàn, trung vị 1,122524~m khi hover; trừ mốc sàn còn 0,945513~m. Chưa tách được độ lệch lắp đặt khỏi độ chệch cảm biến. & Thử đích 1,20~m. Đối chiếu khoảng cách hướng sàn với GT, kiểm offset rangefinder và mốc z trước khi chỉnh. Đo lại cả cửa sổ hover: GT phải ở 1,0--1,5~m, đủ 30~s và không vượt bán kính ngang đề xuất.\\\addlinespace
+\textbf{BUG-02}\newline Vừa & Cạnh GT ngắn hơn cạnh đặt và xoay về phía Tây so với lệnh (Bảng~\ref{tab:geometry}). Thang độ cao là giả thuyết cho độ co; chưa xác định nguồn góc xoay. & Đổi riêng độ cao đặt, giữ các điều kiện khác, đo lại cạnh, góc, sai số bám cạnh và khép vòng. Kiểm yaw, dấu trục và hướng lắp quang lưu; không xoay hoặc co GT để tính KPI.\\\addlinespace
+\textbf{BUG-03}\newline Cao & Hai lần PX4 gốc kẹt trước nhiệm vụ vì ô gyro rỗng timestamp 0 lọt vào cửa sổ flow. Đã sửa trong bản dựng SITL riêng. & Giữ bản vá và hash binary; kiểm hồi quy cửa sổ bắt đầu ở 0, khởi động nguội lặp và xác nhận EKF qua kiểm tra với prearm không đổi. Không mang bản vá sang firmware thật theo mặc định.\\\addlinespace
+\textbf{BUG-04}\newline Vừa & Các lần hoàn thành dùng sàn vân lý tưởng, chưa biến thiên ánh sáng hay gió; chưa đo độ nhạy theo môi trường. & Đổi từng điều kiện sàn, ánh sáng hoặc gió trong SITL có kiểm soát. Lưu tỷ lệ mẫu được hợp nhất, sai số và trường hợp hủy; đối chiếu với cấu hình gốc.\\\addlinespace
+\textbf{BUG-05}\newline Chặn G2 & STM32F405 trong danh mục thiết bị theo hướng ArduPilot/EKF3; SITL chạy PX4 v1.16.0/EKF2. Chưa nhận board và chưa rõ model/revision; cùng MAVLink không bảo đảm cùng hành vi điều khiển. & Xác nhận board/revision và firmware với GVHD, đối chiếu driver flow/range, tài nguyên và hành vi nhận lệnh, telemetry, failsafe. Chốt một stack trước khi chuyển tầng ứng dụng.\\\addlinespace
+\textbf{BUG-06}\newline Chặn G2--G4 & Nhóm chưa có bộ PMW3901/VL53L1X sẵn cho bench, chưa xác nhận không gian bay, lưới hoặc dây và phương án đo GT thật. & Chuẩn bị cảm biến đúng giao tiếp và khu vực có bảo hộ; thử G2 không cánh, sau đó G3 thấp. Chỉ mở G4 khi G3 đạt và vùng bay có biên ngoài quỹ đạo.\\\addlinespace
+\textbf{BUG-07}\newline Cao & GUI: ca \code{120524} có hover GT cực đại 0,531~m và 0/4 đỉnh; ca \code{115437} hủy vì chốt chống treo. Chưa xác định nguyên nhân (nghi ảnh hưởng tải giao diện/RTF, chưa kiểm chứng). & Ở M4, lặp thử có và không giao diện, giữ phiên bản và cấu hình nhiệm vụ, đo cùng tải hệ thống, RTF, sai số và lý do hủy. Chưa chỉnh chốt chống treo khi chưa kiểm được nguyên nhân.\\
+\end{longtable}
+\endgroup
+
+\section{Chuẩn bị bench không cánh và kế hoạch M4}
+GVHD dự kiến cấp 1 mạch STM32F405 ở giai đoạn sau, khi xong lý thuyết và SITL~\cite{source6}. Sinh viên tự chuẩn bị PMW3901 và VL53L1X hoặc TFmini. Tuần 7 và 8 đã qua mà chưa thử trên bàn vì chưa nhận mạch F405 và chưa có đủ cảm biến. Lịch G3 tuần 10 có nguy cơ trễ, phụ thuộc thời điểm nhận thiết bị và kết quả G2.
+
+\begin{enumerate}
+  \item \textbf{G1, đối chứng trong mô phỏng.} Thử đích 1,20~m, đo lại dải cao GT và hình học quỹ đạo. Giữ log lỗi cảm biến hoặc liên kết, và đối chứng có/không GUI để kiểm BUG-07. Không gộp kết quả tình huống lỗi M2 với ca danh định M3.
+  \item \textbf{G2, thử trên bàn không cánh.} Sau khi có board và cảm biến, xác nhận phiên bản mạch và firmware với GVHD. Tháo cánh trước khi kiểm nguồn, chân nối, dấu quang lưu, khoảng cách so với thước và cờ hợp nhất. Kiểm thứ tự động cơ, quyền giành điều khiển bằng vô tuyến (Radio Control, RC), ngắt khẩn cấp và xuất tham số.
+  \item \textbf{G3 rồi G4, chỉ khi đủ điều kiện.} Tuần 10 (30/11 đến 06/12) chỉ thử hover thấp nếu G2 đạt, có người điều khiển và quan sát, quyền dừng độc lập, lưới hoặc dây bảo hộ và cách đo GT độc lập. Chỉ bay vuông thật sau G3 và khi vùng bay có biên an toàn ngoài quỹ đạo. Nếu thiếu điều kiện, báo GVHD; không bỏ cổng để kịp lịch.
+\end{enumerate}
+
+Tuần 11 (07/12 đến 13/12), lập bảng đối chiếu KPI, phân tích sai lệch và hoàn tất bản nháp M4 cho mốc 14/12/2026. Nếu chưa có dữ liệu bay thật, ghi rõ giới hạn của dữ liệu SITL.
+
+\section{Kết luận}
+Nhóm đã chạy được luồng nhiệm vụ tích hợp và kiểm tra từng pha bằng ULog và GT độc lập, không dùng GT làm phản hồi cho bộ điều khiển. Sai lệch độ cao, biến dạng quỹ đạo và khác biệt giữa các lần chạy GUI vẫn chưa được giải thích đầy đủ. M4 ưu tiên đối chứng trên SITL và không chuyển sang bay thật khi chưa xác nhận được mạch, firmware, cảm biến và điều kiện an toàn.
+
+\needspace{20\baselineskip}
+\begingroup\setstretch{1.0}\normalsize\raggedright
+\qafont{references}
+\begin{thebibliography}{99}
+\bibitem{source1} N. D. X. Bách, “Đồ án 1 và Đồ án 2, HK1 2026--2027: Mô tả đề tài và kế hoạch thực hiện,” tài liệu đặc tả học phần, Khoa KTMT, Trường ĐH Công nghệ Thông tin, ĐHQG-HCM, 09/2026.
+\bibitem{source2} PX4 Development Team, “Optical Flow,” \textit{PX4 User Guide}, 2026. [Online]. Available: \url{https://docs.px4.io/v1.16/en/sensor/optical_flow}. Accessed: 28/11/2026.
+\bibitem{source3} PX4 Development Team, “Using PX4's Navigation Filter (EKF2),” \textit{PX4 User Guide}, 2026. [Online]. Available:\par\noindent
+\href{https://docs.px4.io/v1.16/en/advanced_config/tuning_the_ecl_ekf}{\nolinkurl{docs.px4.io/v1.16/en/advanced_config/tuning_the_ecl_ekf}}. Accessed: 28/11/2026.
+\bibitem{source4} PX4 Development Team, “Offboard Mode,” \textit{PX4 User Guide}, 2026. [Online]. Available: \url{https://docs.px4.io/v1.16/en/flight_modes/offboard}. Accessed: 28/11/2026.
+\bibitem{source5} J. R. Meza-Ibarra, J. Martínez-Ulloa, L. A. Moreno-Pacheco, and H. Rodríguez-Cortés, “A sensor fusion approach to observe quadrotor velocity,” \textit{Sensors}, vol. 24, no. 11, art. 3605, 2024, doi: \href{https://doi.org/10.3390/s24113605}{10.3390/s24113605}.
+\bibitem{source6} N. D. X. Bách, email về chuẩn bị thiết bị đồ án, 23/10/2026, kèm bảng tính \path{ChuanBi_ThietBi_TaiLieu_DoAn.xlsx}, mục \code{DanhMuc_DayDu}, ô A2:F3. Accessed: 28/11/2026.
+\end{thebibliography}
+\endgroup
+\end{document}

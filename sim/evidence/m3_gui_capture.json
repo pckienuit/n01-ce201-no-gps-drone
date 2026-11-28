@@ -1,0 +1,62 @@
+{
+  "run_id": "20261128_120959",
+  "capture": {
+    "kind": "Real Gazebo GUI, ffmpeg x11grab :99.0",
+    "input_fps": 20,
+    "gazebo_version": "8.15.0",
+    "camera_follow_offset_m": [
+      -2.2,
+      0,
+      1.4
+    ],
+    "server_rendering": "Gazebo --headless-rendering EGL, Intel renderD129 (temporary generated launch script change restored)",
+    "docker_cpus": 8,
+    "px4_binary_sha256": "012f8771e1ac31830e05897837ff08591c16a803f263d891e9707d8a85d4e8a2",
+    "raw_duration_s": 109.9,
+    "phase_starts_raw_wall_s": {
+      "TAKEOFF": 6.412277460098267,
+      "HOVER_HOLD": 15.698832511901855,
+      "SQUARE_2X2": 46.35039830207825,
+      "LAND_DISARM": 94.12324643135071
+    },
+    "trim_start_wall_s": 0,
+    "speed_up": 1.1,
+    "average_gui_rtf_hover_and_square": 0.9856114459381505
+  },
+  "video": {
+    "duration_s": 99.916667,
+    "size_bytes": 57577447,
+    "codec_name": "h264",
+    "profile": "High",
+    "width": 1280,
+    "height": 720,
+    "pix_fmt": "yuv420p",
+    "avg_frame_rate": "24/1",
+    "nb_frames": "2398",
+    "full_decode_ok": true
+  },
+  "frames_s": {
+    "sim/evidence/m3_video_frames/01_takeoff_hover.png": 21.544,
+    "sim/evidence/m3_video_frames/02_square_midpath.png": 69.5,
+    "sim/evidence/m3_video_frames/03_landing.png": 87.385,
+    "sim/evidence/m3_video_frames/04_end.png": 98.917
+  },
+  "visual_qa": "All four frames examined. Drone and textured floor visible; faint shadow in airborne frames; landing shadow blends into floor. Captions intact, Vietnamese diacritics readable.",
+  "prior_attempts": {
+    "20261128_115437": "Flight wall-clock hang guard during square; landed/disarmed",
+    "20261128_120524": "Mission completed, but GT hover max 0.530815 m and 0/4 GT corners within 0.50 m"
+  },
+  "container_stopped_and_removed": true,
+  "sha256": {
+    "sim/evidence/N01_M3_DEMO_GUI.mp4": "60df73fb4110ed73064a14ea6832a157075e32c3b14fc0eefd9b5e3dba778c18",
+    "sim/evidence/flight_logs/proto_20261128_120959.ulg": "bc1cc17a78cdbb63d68921f907a7afb411d4ba1d3432e85289a255b6a53cc7ba",
+    "sim/evidence/flight_logs/proto_20261128_120959.json": "9c7704c1f0cf9476a6ea12a320a8fee55bc3079bbdd549afa57eea00dc154628",
+    "sim/evidence/flight_logs/proto_20261128_120959.csv": "bc0b8f545dcd405fbfc1d3d28842025bcb73e7a893785b8598096adf48b3929d",
+    "sim/evidence/flight_logs/proto_20261128_120959_evaluation.json": "58475255300532e113b9059ef362425ea16343f5472dcc1eb52c12bb7fc6547a",
+    "sim/evidence/flight_logs/proto_20261128_120959_gui_timeline.log": "9f9a5b02cbc0991d58ce52ef80b51c33118f37cc70916a088d2a7657e59ccff5",
+    "sim/evidence/m3_video_frames/01_takeoff_hover.png": "36285f6373ec9310b1602e2f6af23651799cd57ff15a777f3960fb6d2f86cb5b",
+    "sim/evidence/m3_video_frames/02_square_midpath.png": "b3e8715d98cf875bf21280b7fe5d3c37c4b4bf89b2d7c6bb54bd8794700712d7",
+    "sim/evidence/m3_video_frames/03_landing.png": "d507f0c8d7a067f70c813bd8538642a442a3fcad032d0805779abae743640d65",
+    "sim/evidence/m3_video_frames/04_end.png": "d9215e7758ac4ae5d7e8c72ecdc35e4bfb27c8877ad70d1e75878c6277f1a082"
+  }
+}

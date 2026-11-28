@@ -1,0 +1,143 @@
+{
+  "run_id": "20261128_112735",
+  "started_at": "2026-11-28T11:27:35.868829+00:00",
+  "abort_reason": "TAKEOFF: RuntimeError: Lost fresh PX4 odometry or local_position_ok",
+  "disarmed": true,
+  "config_path": "/workspace/src/mission_config.json",
+  "t_hover_start_sim": null,
+  "t_hover_end_sim": null,
+  "t_square_start_sim": null,
+  "t_square_end_sim": null,
+  "config": {
+    "endpoint_uri": "udpin://0.0.0.0:14540",
+    "altitude_m": 1.0,
+    "hover_duration_s": 30.0,
+    "square_size_m": 2.0,
+    "cruise_speed_m_s": 0.25,
+    "corner_dwell_s": 3.0,
+    "safety_limits": {
+      "hover_drift_m": 0.8,
+      "square_cross_track_m": 0.8,
+      "altitude_error_m": 0.45,
+      "telemetry_stale_wall_s": 2.0,
+      "flight_wall_cap_s": 440.0,
+      "landing_wall_cap_s": 200.0
+    }
+  },
+  "t_ground_sim": 11.312,
+  "ground_origin_ned_m": [
+    0.0032210187055170536,
+    -0.021193014457821846,
+    0.4317174553871155
+  ],
+  "auto_land_seen": true,
+  "evaluation": {
+    "ulog": "/workspace/sim/evidence/flight_logs/proto_20261128_112735.ulg",
+    "mission": "prototype",
+    "px4_sha": "6ea3539157ca358c70a515878b77077af7d4611d",
+    "ulog_duration_sim_s": 17.808,
+    "target_altitude_m": 1.0,
+    "square_size_m": 2.0,
+    "diagnostics": {
+      "ground_reference_t_sim": 11.312,
+      "ground_est_down_m": 0.4317174553871155,
+      "ground_gt_down_m": 0.013000184670090675,
+      "peak_est_agl_m": 0.4353204071521759,
+      "peak_gt_agl_m": 0.0,
+      "old_whole_log_gt_max_from_world_origin_m": 3.044191287937537e-11,
+      "old_gt_max_t_sim": 3.224,
+      "old_gt_max_agl_m": -0.00038889143615961075,
+      "old_gt_max_nav_state": 4,
+      "gt_final_from_ground_xy_m": 0.0,
+      "rangefinder": {
+        "downward_samples": 749,
+        "nonfinite_samples": 0,
+        "distance_m": {
+          "min": 0.17619895935058594,
+          "median": 0.17701174318790436,
+          "max": 0.17701174318790436
+        },
+        "signal_quality": {
+          "min": -1.0,
+          "median": -1.0,
+          "max": -1.0
+        }
+      },
+      "nav_states": [
+        4,
+        14,
+        18
+      ],
+      "ulog_dropout_count": 0
+    },
+    "full_log_fusion": {
+      "cs_opt_flow": {
+        "active_samples": 23,
+        "samples": 23,
+        "active_pct": 100.0,
+        "source": "estimator_status_flags",
+        "time_active_pct": 99.97253501785224,
+        "coverage_s": 14.563999999999998
+      },
+      "cs_rng_hgt": {
+        "active_samples": 23,
+        "samples": 23,
+        "active_pct": 100.0,
+        "source": "estimator_status_flags",
+        "time_active_pct": 100.0,
+        "coverage_s": 14.563999999999998
+      },
+      "cs_gnss_pos": {
+        "active_samples": 0,
+        "samples": 23,
+        "active_pct": 0.0,
+        "source": "estimator_status_flags",
+        "time_active_pct": 0.0,
+        "coverage_s": 14.563999999999998
+      },
+      "cs_ev_pos": {
+        "active_samples": 0,
+        "samples": 23,
+        "active_pct": 0.0,
+        "source": "estimator_status_flags",
+        "time_active_pct": 0.0,
+        "coverage_s": 14.563999999999998
+      },
+      "optical_flow": {
+        "active_samples": 707,
+        "samples": 749,
+        "active_pct": 94.39252336448598,
+        "fusion_ratio": 0.9439252336448598,
+        "innovation_rejection": {
+          "active_samples": 2,
+          "samples": 749,
+          "active_pct": 0.26702269692923897
+        },
+        "source": "estimator_aid_src_optical_flow.fused"
+      },
+      "range_height": {
+        "active_samples": 750,
+        "samples": 750,
+        "active_pct": 100.0,
+        "fusion_ratio": 1.0,
+        "innovation_rejection": {
+          "active_samples": 0,
+          "samples": 750,
+          "active_pct": 0.0
+        },
+        "source": "estimator_aid_src_rng_hgt.fused"
+      },
+      "no_gnss_or_ev_position_fusion_verified": true
+    },
+    "phases": {
+      "hover": {
+        "error": "Missing exact hover start/end marker; phase unverified"
+      },
+      "square": {
+        "error": "Missing exact square start/end marker; phase unverified"
+      }
+    }
+  },
+  "mission_completed": false,
+  "evidence_verified": false
+}

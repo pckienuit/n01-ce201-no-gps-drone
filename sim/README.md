@@ -58,3 +58,29 @@ Không hạ prearm checks, không giả `global_position_ok`, không dùng GT l�
 - Default world có sàn màu đồng nhất. Flow quality cao ở trạng thái đứng yên không chứng minh bám ảnh đúng khi chuyển động; cần sàn có vân và kiểm bằng GT trước mission/KPI.
 
 Bước tiếp theo: sàn có vân và kiểm heading/GCS/prearm trước mission; sau đó thu GT đồng bộ và đo hover/square. G1 đầy đủ còn yêu cầu nominal và lỗi có log + GT. Không có kết quả bench/bay thật.
+
+## M3 SITL prototype (28/11/2026)
+
+Hai lần boot PX4 gốc (`6ea3539157ca358c70a515878b77077af7d4611d`) kẹt trước EKF gate. Mẫu flow đầu tiên có cửa sổ bắt đầu ở timestamp 0; `RingBuffer::pop_oldest` trả lại ô trống timestamp 0 vô hạn trên hàng đợi sensor. `sim/m3_px4_flow_startup.patch` chỉ bỏ qua ô trống; không đổi prearm, tham số EKF, hay đường đi của GT. Không áp patch vào firmware thiết bị thật.
+
+Trên **bản sao riêng** của cây PX4 đã có world/model và bản build N01, đặt `N01_PX4_SOURCE` trỏ tới bản sao rồi chạy từ root workspace:
+
+```bash
+patch --directory "$N01_PX4_SOURCE" -p1 < sim/m3_px4_flow_startup.patch
+# Kiểm hồi quy bằng lệnh ở đầu sim/px4_flow_buffer_check.cpp.
+bash sim/sitl.sh build
+bash sim/sitl.sh stop >/dev/null 2>&1 || true
+bash sim/sitl.sh start
+sleep 35
+bash sim/ekf_gate.sh 150 && timeout 480 bash sim/sitl.sh proto
+bash sim/sitl.sh stop >/dev/null 2>&1 || true
+```
+
+Giữ mọi log trước khi thử lại và đối chiếu `sim/evidence/m3_trials_summary.json` để phân biệt SHA gốc, hash binary đã vá và các run bị chặn/hủy. `proto_<run_id>.ulg` là bản mission sao chép sau DISARMED; logger có thể còn ghi đuôi postflight khi RTF thấp. Giữ nguyên bản này, lưu ULog đã đóng dưới tên `_finalized.ulg` và dùng bản đã đóng để kiểm độc lập. Lệnh replay: `src/evaluate_logs.py ULOG --mission prototype --phase-json JSON --telemetry-csv CSV`. Chạy `src/plot_m3_results.py` với Python trong image và mount workspace nếu thiếu `pyulog`/`matplotlib` trên host. Tái tạo chẩn đoán hình học từ ULog thô (đầu vào không bị sửa):
+
+```bash
+docker run --rm --network none -v "$PWD:/workspace:ro" -w /workspace \
+  n01-px4-sitl:v1.16.0 /opt/n01-venv/bin/python src/m3_geometry_diagnostics.py
+```
+
+Đối chiếu kết quả với `sim/evidence/m3_geometry_diagnostics.json`, dùng `sim/evidence/m3_gui_capture.json` và các sidecar `proto_*.json` để kiểm ba lần thử có giao diện. Báo cáo M3 tách thống kê ba lần không giao diện khỏi lần quay video. Để kiểm lại PDF bằng `python3 docs/M3/verify_m3.py`, cần bản build XeLaTeX hiện hành, Poppler, FFprobe, image khóa và bộ minh chứng cục bộ (ULog, video, log mốc ghi và khung hình kiểm tra). Git không theo dõi các tệp nặng và ảnh kiểm tra này; chỉ clone mã nguồn không đủ để chạy toàn bộ QA.

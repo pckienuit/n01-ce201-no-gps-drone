@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "method": "Interpolate raw Gazebo NED GT at logged end of WP0 to WP4 dwells; sides are consecutive distances including WP3 to return WP4. Mean side scale = mean distance / command. Kabsch proper rotation and least-squares similarity scale use centered WP0 to WP3; positive angle from North toward East. No rotation/scale correction in KPI. Downward range (orientation 25): last finite sample at or before the landed reference and median of finite samples in the inclusive hover window.",
+  "headless_run_ids": [
+    "20261128_113046",
+    "20261128_113607",
+    "20261128_114140"
+  ],
+  "gui_run_id": "20261128_120959",
+  "runs": [
+    {
+      "run_id": "20261128_113046",
+      "sha256": {
+        "flight_logs/proto_20261128_113046.ulg": "fe2b8ad77fb4ed31307133bc270fa67b72f903d9e917a5816533e330c4a8c12b",
+        "flight_logs/proto_20261128_113046.json": "6bdb462b743a9e46306e0de69bdf84dfcce8f926a7df18504c5c2cd5f6617ac4"
+      },
+      "commanded_side_m": 2.0,
+      "dwell_end_px4_s": [
+        57.464,
+        68.508,
+        79.528,
+        90.54,
+        101.544
+      ],
+      "gt_corners_ne_m": [
+        [
+          -0.06761056929826736,
+          0.1176569014787674
+        ],
+        [
+          1.8399375677108765,
+          0.053154072165489216
+        ],
+        [
+          1.9130364656448364,
+          1.969748854637146
+        ],
+        [
+          0.001535871694795802,
+          2.0481237888336183
+        ],
+        [
+          -0.07169918715953827,
+          0.1179778054356575
+        ]
+      ],
+      "gt_side_lengths_m": [
+        1.9086383916280405,
+        1.9179882713605776,
+        1.9131066752749726,
+        1.9315348537038308
+      ],
+      "mean_gt_side_m": 1.9178170479918553,
+      "mean_side_scale": 0.9589085239959276,
+      "similarity_scale": 0.9589263516149336,
+      "rigid_rotation_deg_north_toward_east": -2.1300011533486316,
+      "rangefinder": {
+        "ground_reference_px4_s": 14.472,
+        "ground_sample_px4_s": 14.46,
+        "ground_distance_m": 0.17701174318790436,
+        "hover_valid_sample_count": 1502,
+        "hover_median_distance_m": 1.1225244402885437,
+        "hover_minus_ground_m": 0.9455126971006393
+      }
+    },
+    {
+      "run_id": "20261128_113607",
+      "sha256": {
+        "flight_logs/proto_20261128_113607.ulg": "0008ac867a80dd156ca8684375a91a6634e077045c194c187aa100f7d2383b49",
+        "flight_logs/proto_20261128_113607.json": "c8dddf1d105f3bccc20084bedce6d46d0dbd53fa3e3107182c17b6922719aab2"
+      },
+      "commanded_side_m": 2.0,
+      "dwell_end_px4_s": [
+        56.24,
+        67.24,
+        78.272,
+        89.304,
+        100.304
+      ],
+      "gt_corners_ne_m": [
+        [
+          0.017959125339984894,
+          0.06927590817213058
+        ],
+        [
+          1.9234035015106201,
+          0.02323712594807148
+        ],
+        [
+          1.9786925077438355,
+          1.9393933296203614
+        ],
+        [
+          0.08672112971544266,
+          1.995003581047058
+        ],
+        [
+          0.024096814915537834,
+          0.07257486134767532
+        ]
+      ],
+      "gt_side_lengths_m": [
+        1.9060004827252734,
+        1.9169536956019722,
+        1.8927884708393583,
+        1.9234484623012817
+      ],
+      "mean_gt_side_m": 1.9097977778669715,
+      "mean_side_scale": 0.9548988889334857,
+      "similarity_scale": 0.9553291265178787,
+      "rigid_rotation_deg_north_toward_east": -1.692288554722059
+    },
+    {
+      "run_id": "20261128_114140",
+      "sha256": {
+        "flight_logs/proto_20261128_114140.ulg": "da316580b600c7e1cb142091a0c81c4fc2763486f840481b02653f0b1d64344e",
+        "flight_logs/proto_20261128_114140.json": "0586d15aebb8ce6d0ae7dc4b599e18fa78c7f74c16b6252228ecc64abc56978b"
+      },
+      "commanded_side_m": 2.0,
+      "dwell_end_px4_s": [
+        55.252,
+        66.264,
+        77.312,
+        88.392,
+        99.392
+      ],
+      "gt_corners_ne_m": [
+        [
+          -0.0909501388669014,
+          0.08093423992395402
+        ],
+        [
+          1.8131355047225952,
+          0.017322706058621407
+        ],
+        [
+          1.8830541610717773,
+          1.9275782823562622
+        ],
+        [
+          -0.02208973690867425,
+          2.004357671737671
+        ],
+        [
+          -0.08689342141151428,
+          0.08337018787860868
+        ]
+      ],
+      "gt_side_lengths_m": [
+        1.9051479116762373,
+        1.9115347198735122,
+        1.906690417096056,
+        1.9220802352316917
+      ],
+      "mean_gt_side_m": 1.9113633209693743,
+      "mean_side_scale": 0.9556816604846872,
+      "similarity_scale": 0.9560006780969134,
+      "rigid_rotation_deg_north_toward_east": -2.091893901714515
+    },
+    {
+      "run_id": "20261128_120959",
+      "sha256": {
+        "flight_logs/proto_20261128_120959.ulg": "bc1cc17a78cdbb63d68921f907a7afb411d4ba1d3432e85289a255b6a53cc7ba",
+        "flight_logs/proto_20261128_120959.json": "9c7704c1f0cf9476a6ea12a320a8fee55bc3079bbdd549afa57eea00dc154628"
+      },
+      "commanded_side_m": 2.0,
+      "dwell_end_px4_s": [
+        102.416,
+        113.456,
+        124.516,
+        135.588,
+        146.656
+      ],
+      "gt_corners_ne_m": [
+        [
+          -0.00048558889538980875,
+          0.07175927460193635
+        ],
+        [
+          1.9006774425506592,
+          -0.014390649273991585
+        ],
+        [
+          1.9920518398284912,
+          1.8948390245437623
+        ],
+        [
+          0.08810712099075316,
+          1.9888703107833863
+        ],
+        [
+          -0.010318302549421787,
+          0.057686422020196915
+        ]
+      ],
+      "gt_side_lengths_m": [
+        1.9031139433888238,
+        1.9114149805482152,
+        1.9062652950683416,
+        1.9336904551188066
+      ],
+      "mean_gt_side_m": 1.913621168531047,
+      "mean_side_scale": 0.9568105842655235,
+      "similarity_scale": 0.9549927389481401,
+      "rigid_rotation_deg_north_toward_east": -2.701935298741193
+    }
+  ]
+}

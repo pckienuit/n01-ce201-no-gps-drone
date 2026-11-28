@@ -18,7 +18,7 @@ from pathlib import Path
 
 from mavsdk import System
 from mavsdk.offboard import PositionNedYaw, OffboardError
-from pyulog import ULog
+from evaluate_logs import evaluate
 
 # Mission parameters
 ALTITUDE_M = 1.0              # Flight altitude: 1.0m (z = -1.0m in NED)
@@ -342,46 +342,19 @@ async def run_mission():
     for c in corner_metrics:
         print(f"  Corner {c['vertex']:14s}: Target={c['target_xy']} -> Actual={c['actual_xy']} | Error={c['final_corner_error_m']:.4f}m", flush=True)
     if gt_analysis:
-        print(f"GT Loop Closure Error:   {gt_analysis.get('loop_closure_gt_m')} m", flush=True)
-        print(f"GT Max Deviation:        {gt_analysis.get('max_deviation_gt_m')} m", flush=True)
+        if 'error' in gt_analysis:
+            print(f"ULog square unavailable: {gt_analysis['error']}", flush=True)
+        else:
+            print(f"GT Loop Closure Error:   {gt_analysis['loop_closure_gt_m']:.4f} m", flush=True)
+            print(f"GT Max Cross-Track:      {gt_analysis['cross_track_gt_max_m']:.4f} m", flush=True)
     print("=============================================================", flush=True)
 
 
 def analyze_square_ulog_gt(ulg_path: Path):
-    if not ulg_path.exists():
-        return None
     try:
-        ulog = ULog(str(ulg_path))
-        lpos = None
-        lpos_gt = None
-        for d in ulog.data_list:
-            if d.name == "vehicle_local_position":
-                lpos = d
-            elif d.name == "vehicle_local_position_groundtruth":
-                lpos_gt = d
-
-        if not lpos or not lpos_gt:
-            return {"error": "Missing position or groundtruth topics in ULog"}
-
-        x_gt = lpos_gt.data["x"]
-        y_gt = lpos_gt.data["y"]
-        z_gt = lpos_gt.data["z"]
-
-        x0_gt = x_gt[0]
-        y0_gt = y_gt[0]
-        xf_gt = x_gt[-1]
-        yf_gt = y_gt[-1]
-
-        loop_closure_gt = math.sqrt((xf_gt - x0_gt)**2 + (yf_gt - y0_gt)**2)
-
-        return {
-            "gt_samples": len(x_gt),
-            "est_samples": len(lpos.data["x"]),
-            "loop_closure_gt_m": round(loop_closure_gt, 4),
-            "max_deviation_gt_m": round(max(math.sqrt((x - x0_gt)**2 + (y - y0_gt)**2) for x, y in zip(x_gt, y_gt)), 4)
-        }
-    except Exception as e:
-        return {"error": f"Failed to parse ULog GT: {e}"}
+        return evaluate(ulg_path, mission='square')['phases']['square']
+    except (OSError, KeyError, ValueError) as exc:
+        return {'error': str(exc)}
 
 
 if __name__ == "__main__":

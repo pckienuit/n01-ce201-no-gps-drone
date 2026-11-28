@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-28T18:46:59.648266+07:00",
+  "scope": "M3 headless SITL trials, 2026-11-28",
+  "px4_commit_sha": "6ea3539157ca358c70a515878b77077af7d4611d",
+  "image": "n01-px4-sitl:v1.16.0",
+  "image_id": "sha256:2c93a5b99bbe456a631428885628f560712dfa7b68c6452b6b4ea55cabc9d779",
+  "firmware_variants": {
+    "stock": {
+      "px4_binary_sha256": "8e4dbf508f34899361a3d13f531dcb5e5e952eac670f598c222312e77eb9d94f"
+    },
+    "flow_empty_slot_guard": {
+      "base_px4_commit_sha": "6ea3539157ca358c70a515878b77077af7d4611d",
+      "px4_binary_sha256": "012f8771e1ac31830e05897837ff08591c16a803f263d891e9707d8a85d4e8a2",
+      "patch": "sim/m3_px4_flow_startup.patch",
+      "patch_sha256": "74caf9a45137e509f1a4399d9a55646af2c6644399ddca346d57a543175b7dba",
+      "description": "Reject zero-timestamp empty gyro slots in optical flow RingBuffer on startup; prearm checks unchanged."
+    }
+  },
+  "model": "gz_x500_flow",
+  "world": "indoor_flow",
+  "world_sha256": "2d8bb6b66f102e7ecbb5f4956467e0652d4eec81777632f63fe293876ac9bd6a",
+  "gz_models_commit_sha": "e05f4312d3f28aa621157610584a4870406cb6d3",
+  "config_snapshot": {
+    "endpoint_uri": "udpin://0.0.0.0:14540",
+    "altitude_m": 1.0,
+    "hover_duration_s": 30.0,
+    "square_size_m": 2.0,
+    "cruise_speed_m_s": 0.25,
+    "corner_dwell_s": 3.0,
+    "safety_limits": {
+      "hover_drift_m": 0.8,
+      "square_cross_track_m": 0.8,
+      "altitude_error_m": 0.45,
+      "telemetry_stale_wall_s": 2.0,
+      "flight_wall_cap_s": 440.0,
+      "landing_wall_cap_s": 200.0
+    }
+  },
+  "repetition": {
+    "fresh_container": true,
+    "warmup_wall_s": 35,
+    "ekf_gate_wall_s": 150,
+    "mission_timeout_wall_s": 480
+  },
+  "attempted_boot_n": 6,
+  "prototype_started_n": 4,
+  "completed_n": 3,
+  "passed_n": 3,
+  "pre_mission_failures": [
+    {
+      "attempt": 1,
+      "attempt_id": "20261128_181923_1",
+      "console_log": "sim/evidence/flight_logs/m3_attempt_20261128_181923_1.log",
+      "started_at": "2026-11-28T18:19:23+07:00",
+      "start_exit": "0",
+      "container": "a18bd24061b7a5e4885a0083a13826195666543e6036fb24745afd50fc71aa40",
+      "image": "sha256:2c93a5b99bbe456a631428885628f560712dfa7b68c6452b6b4ea55cabc9d779",
+      "gate_exit": "1",
+      "firmware_variant": "stock",
+      "status": "blocked_before_mission",
+      "run_id": null,
+      "reason": "EKF gate did not converge",
+      "boot_artifacts": [
+        "sim/evidence/flight_logs/m3_boot_20261128_181923_1.log",
+        "sim/evidence/flight_logs/m3_boot_20261128_181923_1.ulg",
+        "sim/evidence/flight_logs/m3_boot_20261128_181923_1_final.ulg"
+      ]
+    },
+    {
+      "attempt": 2,
+      "attempt_id": "20261128_182241_2",
+      "console_log": "sim/evidence/flight_logs/m3_attempt_20261128_182241_2.log",
+      "started_at": "2026-11-28T18:22:41+07:00",
+      "start_exit": "0",
+      "container": "a42d94170cbbbf004991111c655b6333656525d823dd643b98d7023539925733",
+      "image": "sha256:2c93a5b99bbe456a631428885628f560712dfa7b68c6452b6b4ea55cabc9d779",
+      "gate_exit": "1",
+      "firmware_variant": "stock",
+      "status": "blocked_before_mission",
+      "run_id": null,
+      "reason": "EKF gate did not converge",
+      "boot_artifacts": [
+        "sim/evidence/flight_logs/m3_boot_20261128_182241_2.log",
+        "sim/evidence/flight_logs/m3_boot_20261128_182241_2.ulg",
+        "sim/evidence/flight_logs/m3_boot_20261128_182241_2_final.ulg",
+        "sim/evidence/flight_logs/m3_boot_20261128_182241_2_gdb.log"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "attempt": 3,
+      "attempt_id": "20261128_182700_3",
+      "console_log": "sim/evidence/flight_logs/m3_attempt_20261128_182700_3.log",
+      "started_at": "2026-11-28T18:27:00+07:00",
+      "start_exit": "0",
+      "container": "763e9741b8addbdf3b8ce8723b7e40607c75cec0b4eef274f8925c780a145ff6",
+      "image": "sha256:2c93a5b99bbe456a631428885628f560712dfa7b68c6452b6b4ea55cabc9d779",
+      "gate_exit": "0",
+      "mission_exit": "1",
+      "firmware_variant": "flow_empty_slot_guard",
+      "run_id": "20261128_112735",
+      "status": "aborted",
+      "mission_variant": "legacy_wall_status_guard",
+      "mission_completed": false,
+      "checks": {
+        "mission_completed": false,
+        "exact_position_windows_valid": false,
+        "gnss_ev_fusion_off": false,
+        "of_and_range_observation_fusion_active": false,
+        "hover_at_least_29_9s": false,
+        "hover_gt_max_at_most_0_50m": false,
+        "logged_square_commands_and_gt_four_corners": false,
+        "landing_and_disarm_logged": true,
+        "firmware_sha_matches": true
+      },
+      "abort_reason": "TAKEOFF: RuntimeError: Lost fresh PX4 odometry or local_position_ok",
+      "evaluation_errors": {
+        "hover": "Missing exact hover start/end marker; phase unverified",
+        "square": "Missing exact square start/end marker; phase unverified"
+      },
+      "artifacts": {
+        "csv": "sim/evidence/flight_logs/proto_20261128_112735.csv",
+        "ulg": "sim/evidence/flight_logs/proto_20261128_112735.ulg",
+        "json": "sim/evidence/flight_logs/proto_20261128_112735.json",
+        "independent_audit": "sim/evidence/flight_logs/proto_20261128_112735_evaluation.json",
+        "finalized_ulg": "sim/evidence/flight_logs/proto_20261128_112735_finalized.ulg"
+      },
+      "artifact_sha256": {
+        "csv": "a425e7a7df92cfdcd0d7d58197db1588525a93cfdc21fa462a4c6280e95ca809",
+        "ulg": "e33501ba3744d8507bafa1d5213aa3615b4f74e20465d649ac022dbe620d4e73",
+        "json": "b34653eb33ff9adfaeeece8fcb459dd497a003bd581881a2ca38be0552284444",
+        "independent_audit": "a20056507585742ce20703be6038248071b3e849a8f3819d7ac0b2fc0cb518f5",
+        "finalized_ulg": "ac70087959bd029f25daab1bc6b823496c768b5513e5195da83b2f2fecf9f623"
+      },
+      "config": {
+        "endpoint_uri": "udpin://0.0.0.0:14540",
+        "altitude_m": 1.0,
+        "hover_duration_s": 30.0,
+        "square_size_m": 2.0,
+        "cruise_speed_m_s": 0.25,
+        "corner_dwell_s": 3.0,
+        "safety_limits": {
+          "hover_drift_m": 0.8,
+          "square_cross_track_m": 0.8,
+          "altitude_error_m": 0.45,
+          "telemetry_stale_wall_s": 2.0,
+          "flight_wall_cap_s": 440.0,
+          "landing_wall_cap_s": 200.0
+        }
+      },
+      "metrics": {
+        "hover_sim_s": null,
+        "hover_gt_max_m": null,
+        "hover_est_vs_gt_rmse_m": null,
+        "hover_est_max_m": null,
+        "square_sim_s": null,
+        "square_gt_cross_track_max_m": null,
+        "square_gt_cross_track_rmse_m": null,
+        "square_gt_loop_closure_m": null,
+        "square_corners_commanded": null,
+        "square_corners_gt_within_0_50m": null,
+        "mission_armed_sim_s": 5.4
+      },
+      "fusion_pct_by_phase": {},
+      "hover_gt_agl_m": {},
+      "hover_gt_agl_at_least_1_0m": null,
+      "landing": {
+        "auto_land_while_armed_seen": true,
+        "disarm_t_sim": 17.168,
+        "land_detector_at_disarm": true,
+        "armed_duration_sim_s": 5.4
+      },
+      "px4_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4,
+        "COM_OF_LOSS_T": 1.0,
+        "NAV_DLL_ACT": 2,
+        "SDLOG_MODE": 1
+      },
+      "ulog_px4_sha": "6ea3539157ca358c70a515878b77077af7d4611d"
+    },
+    {
+      "attempt": 4,
+      "attempt_id": "20261128_183010_4",
+      "console_log": "sim/evidence/flight_logs/m3_attempt_20261128_183010_4.log",
+      "started_at": "2026-11-28T18:30:10+07:00",
+      "start_exit": "0",
+      "container": "17cb9ef12e768e03bbea2b5c5bffea54c332fdad8acf55e7ed3dbe0af5ccc820",
+      "image": "sha256:2c93a5b99bbe456a631428885628f560712dfa7b68c6452b6b4ea55cabc9d779",
+      "gate_exit": "0",
+      "mission_exit": "0",
+      "firmware_variant": "flow_empty_slot_guard",
+      "run_id": "20261128_113046",
+      "status": "passed",
+      "mission_variant": "sim_time_status_guard",
+      "mission_completed": true,
+      "checks": {
+        "mission_completed": true,
+        "exact_position_windows_valid": true,
+        "gnss_ev_fusion_off": true,
+        "of_and_range_observation_fusion_active": true,
+        "hover_at_least_29_9s": true,
+        "hover_gt_max_at_most_0_50m": true,
+        "logged_square_commands_and_gt_four_corners": true,
+        "landing_and_disarm_logged": true,
+        "firmware_sha_matches": true
+      },
+      "abort_reason": null,
+      "evaluation_errors": {},
+      "artifacts": {
+        "csv": "sim/evidence/flight_logs/proto_20261128_113046.csv",
+        "ulg": "sim/evidence/flight_logs/proto_20261128_113046.ulg",
+        "json": "sim/evidence/flight_logs/proto_20261128_113046.json",
+        "independent_audit": "sim/evidence/flight_logs/proto_20261128_113046_evaluation.json",
+        "finalized_ulg": "sim/evidence/flight_logs/proto_20261128_113046_finalized.ulg"
+      },
+      "artifact_sha256": {
+        "csv": "1bb07855863f1b1a8486186322ad3487e4443f09309a6db8e08beb31c060cfb9",
+        "ulg": "fe2b8ad77fb4ed31307133bc270fa67b72f903d9e917a5816533e330c4a8c12b",
+        "json": "6bdb462b743a9e46306e0de69bdf84dfcce8f926a7df18504c5c2cd5f6617ac4",
+        "independent_audit": "1ff3ed9718c23725def8a345ac79ee8dbcac03dca3952160509c6eaf387ad45e",
+        "finalized_ulg": "a77a822d3d1799e226aa7d617029c43cb39f5224605dbb29b7358edb0ee21c8d"
+      },
+      "config": {
+        "endpoint_uri": "udpin://0.0.0.0:14540",
+        "altitude_m": 1.0,
+        "hover_duration_s": 30.0,
+        "square_size_m": 2.0,
+        "cruise_speed_m_s": 0.25,
+        "corner_dwell_s": 3.0,
+        "safety_limits": {
+          "hover_drift_m": 0.8,
+          "square_cross_track_m": 0.8,
+          "altitude_error_m": 0.45,
+          "telemetry_stale_wall_s": 2.0,
+          "flight_wall_cap_s": 440.0,
+          "landing_wall_cap_s": 200.0
+        }
+      },
+      "metrics": {
+        "hover_sim_s": 30.024,
+        "hover_gt_max_m": 0.059225983441871626,
+        "hover_est_vs_gt_rmse_m": 0.017758004577681705,
+        "hover_est_max_m": 0.040398088196261485,
+        "square_sim_s": 47.08,
+        "square_gt_cross_track_max_m": 0.13793634623289108,
+        "square_gt_cross_track_rmse_m": 0.06120880553848421,
+        "square_gt_loop_closure_m": 0.0014826905974619968,
+        "square_corners_commanded": 4,
+        "square_corners_gt_within_0_50m": 4,
+        "mission_armed_sim_s": 94.16
+      },
+      "fusion_pct_by_phase": {
+        "hover": {
+          "gnss_pos": 0.0,
+          "gnss_vel": 0.0,
+          "gnss_yaw": 0.0,
+          "ev_pos": 0.0,
+          "ev_hgt": 0.0,
+          "ev_vel": 0.0,
+          "ev_yaw": 0.0,
+          "opt_flow": 100.0,
+          "rng_hgt": 100.0,
+          "of_fused_observations_pct": 100.0,
+          "range_fused_observations_pct": 100.0
+        },
+        "square": {
+          "gnss_pos": 0.0,
+          "gnss_vel": 0.0,
+          "gnss_yaw": 0.0,
+          "ev_pos": 0.0,
+          "ev_hgt": 0.0,
+          "ev_vel": 0.0,
+          "ev_yaw": 0.0,
+          "opt_flow": 100.0,
+          "rng_hgt": 100.0,
+          "of_fused_observations_pct": 100.0,
+          "range_fused_observations_pct": 100.0
+        }
+      },
+      "hover_gt_agl_m": {
+        "min": 0.8199116650968792,
+        "median": 0.9454460684210062,
+        "max": 0.9467096272855997
+      },
+      "hover_gt_agl_at_least_1_0m": false,
+      "landing": {
+        "auto_land_while_armed_seen": true,
+        "disarm_t_sim": 109.224,
+        "land_detector_at_disarm": true,
+        "armed_duration_sim_s": 94.16
+      },
+      "px4_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4,
+        "COM_OF_LOSS_T": 1.0,
+        "NAV_DLL_ACT": 2,
+        "SDLOG_MODE": 1
+      },
+      "ulog_px4_sha": "6ea3539157ca358c70a515878b77077af7d4611d"
+    },
+    {
+      "attempt": 5,
+      "attempt_id": "20261128_183532_5",
+      "console_log": "sim/evidence/flight_logs/m3_attempt_20261128_183532_5.log",
+      "started_at": "2026-11-28T18:35:32+07:00",
+      "start_exit": "0",
+      "container": "98b83b3fa4bb0abd1d9137a809fa4c5a0f2a09c45fd2b3eb668d9689a6d7ebb3",
+      "image": "sha256:2c93a5b99bbe456a631428885628f560712dfa7b68c6452b6b4ea55cabc9d779",
+      "gate_exit": "0",
+      "mission_exit": "0",
+      "firmware_variant": "flow_empty_slot_guard",
+      "run_id": "20261128_113607",
+      "status": "passed",
+      "mission_variant": "sim_time_status_guard",
+      "mission_completed": true,
+      "checks": {
+        "mission_completed": true,
+        "exact_position_windows_valid": true,
+        "gnss_ev_fusion_off": true,
+        "of_and_range_observation_fusion_active": true,
+        "hover_at_least_29_9s": true,
+        "hover_gt_max_at_most_0_50m": true,
+        "logged_square_commands_and_gt_four_corners": true,
+        "landing_and_disarm_logged": true,
+        "firmware_sha_matches": true
+      },
+      "abort_reason": null,
+      "evaluation_errors": {},
+      "artifacts": {
+        "csv": "sim/evidence/flight_logs/proto_20261128_113607.csv",
+        "ulg": "sim/evidence/flight_logs/proto_20261128_113607.ulg",
+        "json": "sim/evidence/flight_logs/proto_20261128_113607.json",
+        "independent_audit": "sim/evidence/flight_logs/proto_20261128_113607_evaluation.json",
+        "finalized_ulg": "sim/evidence/flight_logs/proto_20261128_113607_finalized.ulg"
+      },
+      "artifact_sha256": {
+        "csv": "c5fd86155b61530754b9721370858c43c003cc8421ac57a26cd66c452ef19553",
+        "ulg": "0008ac867a80dd156ca8684375a91a6634e077045c194c187aa100f7d2383b49",
+        "json": "c8dddf1d105f3bccc20084bedce6d46d0dbd53fa3e3107182c17b6922719aab2",
+        "independent_audit": "8896054cfe28a3323b9cce64cafc6cb3eb9c50f439cb4efa196fbfa2040fb120",
+        "finalized_ulg": "821b7ac132535a352164820614775da7e48bd22bdae235712d9d008d62e4dc03"
+      },
+      "config": {
+        "endpoint_uri": "udpin://0.0.0.0:14540",
+        "altitude_m": 1.0,
+        "hover_duration_s": 30.0,
+        "square_size_m": 2.0,
+        "cruise_speed_m_s": 0.25,
+        "corner_dwell_s": 3.0,
+        "safety_limits": {
+          "hover_drift_m": 0.8,
+          "square_cross_track_m": 0.8,
+          "altitude_error_m": 0.45,
+          "telemetry_stale_wall_s": 2.0,
+          "flight_wall_cap_s": 440.0,
+          "landing_wall_cap_s": 200.0
+        }
+      },
+      "metrics": {
+        "hover_sim_s": 30.0,
+        "hover_gt_max_m": 0.0454312703211882,
+        "hover_est_vs_gt_rmse_m": 0.012826785046067853,
+        "hover_est_max_m": 0.07778821127216777,
+        "square_sim_s": 47.064,
+        "square_gt_cross_track_max_m": 0.1356283070312605,
+        "square_gt_cross_track_rmse_m": 0.061290885667058384,
+        "square_gt_loop_closure_m": 0.005750997011926926,
+        "square_corners_commanded": 4,
+        "square_corners_gt_within_0_50m": 4,
+        "mission_armed_sim_s": 94.212
+      },
+      "fusion_pct_by_phase": {
+        "hover": {
+          "gnss_pos": 0.0,
+          "gnss_vel": 0.0,
+          "gnss_yaw": 0.0,
+          "ev_pos": 0.0,
+          "ev_hgt": 0.0,
+          "ev_vel": 0.0,
+          "ev_yaw": 0.0,
+          "opt_flow": 100.0,
+          "rng_hgt": 100.0,
+          "of_fused_observations_pct": 100.0,
+          "range_fused_observations_pct": 100.0
+        },
+        "square": {
+          "gnss_pos": 0.0,
+          "gnss_vel": 0.0,
+          "gnss_yaw": 0.0,
+          "ev_pos": 0.0,
+          "ev_hgt": 0.0,
+          "ev_vel": 0.0,
+          "ev_yaw": 0.0,
+          "opt_flow": 99.99999999999999,
+          "rng_hgt": 99.99999999999999,
+          "of_fused_observations_pct": 100.0,
+          "range_fused_observations_pct": 100.0
+        }
+      },
+      "hover_gt_agl_m": {
+        "min": 0.8360350672155619,
+        "median": 0.951664948835969,
+        "max": 0.9536629859358072
+      },
+      "hover_gt_agl_at_least_1_0m": false,
+      "landing": {
+        "auto_land_while_armed_seen": true,
+        "disarm_t_sim": 108.048,
+        "land_detector_at_disarm": true,
+        "armed_duration_sim_s": 94.212
+      },
+      "px4_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4,
+        "COM_OF_LOSS_T": 1.0,
+        "NAV_DLL_ACT": 2,
+        "SDLOG_MODE": 1
+      },
+      "ulog_px4_sha": "6ea3539157ca358c70a515878b77077af7d4611d"
+    },
+    {
+      "attempt": 6,
+      "attempt_id": "20261128_184104_6",
+      "console_log": "sim/evidence/flight_logs/m3_attempt_20261128_184104_6.log",
+      "started_at": "2026-11-28T18:41:04+07:00",
+      "start_exit": "0",
+      "container": "3b81d3f73d9cf71a1e88191197257c58c2f2500ad5d589560999c08c9afa0067",
+      "image": "sha256:2c93a5b99bbe456a631428885628f560712dfa7b68c6452b6b4ea55cabc9d779",
+      "gate_exit": "0",
+      "mission_exit": "0",
+      "firmware_variant": "flow_empty_slot_guard",
+      "run_id": "20261128_114140",
+      "status": "passed",
+      "mission_variant": "sim_time_status_guard",
+      "mission_completed": true,
+      "checks": {
+        "mission_completed": true,
+        "exact_position_windows_valid": true,
+        "gnss_ev_fusion_off": true,
+        "of_and_range_observation_fusion_active": true,
+        "hover_at_least_29_9s": true,
+        "hover_gt_max_at_most_0_50m": true,
+        "logged_square_commands_and_gt_four_corners": true,
+        "landing_and_disarm_logged": true,
+        "firmware_sha_matches": true
+      },
+      "abort_reason": null,
+      "evaluation_errors": {},
+      "artifacts": {
+        "csv": "sim/evidence/flight_logs/proto_20261128_114140.csv",
+        "ulg": "sim/evidence/flight_logs/proto_20261128_114140.ulg",
+        "json": "sim/evidence/flight_logs/proto_20261128_114140.json",
+        "independent_audit": "sim/evidence/flight_logs/proto_20261128_114140_evaluation.json",
+        "finalized_ulg": "sim/evidence/flight_logs/proto_20261128_114140_finalized.ulg"
+      },
+      "artifact_sha256": {
+        "csv": "ec3135401cffd17871d911847f0ee23e215db750334418d3d04e2e19afc978a0",
+        "ulg": "da316580b600c7e1cb142091a0c81c4fc2763486f840481b02653f0b1d64344e",
+        "json": "0586d15aebb8ce6d0ae7dc4b599e18fa78c7f74c16b6252228ecc64abc56978b",
+        "independent_audit": "97333e63ba025b323e7202e91e803bbe0f0963d7dc0f51673de446a787c5cc13",
+        "finalized_ulg": "da316580b600c7e1cb142091a0c81c4fc2763486f840481b02653f0b1d64344e"
+      },
+      "config": {
+        "endpoint_uri": "udpin://0.0.0.0:14540",
+        "altitude_m": 1.0,
+        "hover_duration_s": 30.0,
+        "square_size_m": 2.0,
+        "cruise_speed_m_s": 0.25,
+        "corner_dwell_s": 3.0,
+        "safety_limits": {
+          "hover_drift_m": 0.8,
+          "square_cross_track_m": 0.8,
+          "altitude_error_m": 0.45,
+          "telemetry_stale_wall_s": 2.0,
+          "flight_wall_cap_s": 440.0,
+          "landing_wall_cap_s": 200.0
+        }
+      },
+      "metrics": {
+        "hover_sim_s": 30.0,
+        "hover_gt_max_m": 0.08513193353231496,
+        "hover_est_vs_gt_rmse_m": 0.025070090343078808,
+        "hover_est_max_m": 0.02954663464347045,
+        "square_sim_s": 47.164,
+        "square_gt_cross_track_max_m": 0.15599391013383856,
+        "square_gt_cross_track_rmse_m": 0.066404956632908,
+        "square_gt_loop_closure_m": 0.007453588811409784,
+        "square_corners_commanded": 4,
+        "square_corners_gt_within_0_50m": 4,
+        "mission_armed_sim_s": 94.324
+      },
+      "fusion_pct_by_phase": {
+        "hover": {
+          "gnss_pos": 0.0,
+          "gnss_vel": 0.0,
+          "gnss_yaw": 0.0,
+          "ev_pos": 0.0,
+          "ev_hgt": 0.0,
+          "ev_vel": 0.0,
+          "ev_yaw": 0.0,
+          "opt_flow": 100.0,
+          "rng_hgt": 100.0,
+          "of_fused_observations_pct": 100.0,
+          "range_fused_observations_pct": 100.0
+        },
+        "square": {
+          "gnss_pos": 0.0,
+          "gnss_vel": 0.0,
+          "gnss_yaw": 0.0,
+          "ev_pos": 0.0,
+          "ev_hgt": 0.0,
+          "ev_vel": 0.0,
+          "ev_yaw": 0.0,
+          "opt_flow": 100.0,
+          "rng_hgt": 100.0,
+          "of_fused_observations_pct": 100.0,
+          "range_fused_observations_pct": 100.0
+        }
+      },
+      "hover_gt_agl_m": {
+        "min": 0.6912450734525919,
+        "median": 0.9526677969843149,
+        "max": 1.0001277271658182
+      },
+      "hover_gt_agl_at_least_1_0m": false,
+      "landing": {
+        "auto_land_while_armed_seen": true,
+        "disarm_t_sim": 107.152,
+        "land_detector_at_disarm": true,
+        "armed_duration_sim_s": 94.324
+      },
+      "px4_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4,
+        "COM_OF_LOSS_T": 1.0,
+        "NAV_DLL_ACT": 2,
+        "SDLOG_MODE": 1
+      },
+      "ulog_px4_sha": "6ea3539157ca358c70a515878b77077af7d4611d"
+    }
+  ],
+  "representative_run_id": "20261128_113046",
+  "representative_rule": "Passed run nearest median hover GT max; tie-break earliest run ID.",
+  "metric_notes": {
+    "std": "Sample standard deviation; null if N < 2.",
+    "aggregation": "All mission-completed runs with available metrics, not pass-only.",
+    "fusion": "Percent active over ULog phase time plus percentages of logged aid-source samples marked fused; GNSS position/velocity/yaw and EV position/height/velocity/yaw flags.",
+    "acceptance": "M3 headless SITL trials, 2026-11-28. Checks cover the nominal mission, not full project acceptance. Ground-relative altitude is reported separately; a 1.0 m command does not establish the project 1.0–1.5 m GT band.",
+    "corners": "WP1–WP4: logged command within 0.03 m of target during dwell and GT within 0.50 m at dwell end in square-start translated NED. This GT radius is a trial verification tolerance, not an advisor-approved square KPI."
+  },
+  "aggregate": {
+    "hover_sim_s": {
+      "n": 3,
+      "mean": 30.008,
+      "std": 0.013856406460551543,
+      "min": 30.0,
+      "max": 30.024
+    },
+    "hover_gt_max_m": {
+      "n": 3,
+      "mean": 0.0632630624317916,
+      "std": 0.020155871847403885,
+      "min": 0.0454312703211882,
+      "max": 0.08513193353231496
+    },
+    "hover_est_vs_gt_rmse_m": {
+      "n": 3,
+      "mean": 0.018551626655609457,
+      "std": 0.006160114296901065,
+      "min": 0.012826785046067853,
+      "max": 0.025070090343078808
+    },
+    "hover_est_max_m": {
+      "n": 3,
+      "mean": 0.04924431137063323,
+      "std": 0.025308183997349805,
+      "min": 0.02954663464347045,
+      "max": 0.07778821127216777
+    },
+    "square_sim_s": {
+      "n": 3,
+      "mean": 47.102666666666664,
+      "std": 0.05371529887595768,
+      "min": 47.064,
+      "max": 47.164
+    },
+    "square_gt_cross_track_max_m": {
+      "n": 3,
+      "mean": 0.14318618779933004,
+      "std": 0.011151684840752409,
+      "min": 0.1356283070312605,
+      "max": 0.15599391013383856
+    },
+    "square_gt_cross_track_rmse_m": {
+      "n": 3,
+      "mean": 0.0629682159461502,
+      "std": 0.0029765876768355196,
+      "min": 0.06120880553848421,
+      "max": 0.066404956632908
+    },
+    "square_gt_loop_closure_m": {
+      "n": 3,
+      "mean": 0.0048957588069329025,
+      "std": 0.0030759519926020088,
+      "min": 0.0014826905974619968,
+      "max": 0.007453588811409784
+    },
+    "square_corners_commanded": {
+      "n": 3,
+      "mean": 4,
+      "std": 0.0,
+      "min": 4,
+      "max": 4
+    },
+    "square_corners_gt_within_0_50m": {
+      "n": 3,
+      "mean": 4,
+      "std": 0.0,
+      "min": 4,
+      "max": 4
+    },
+    "mission_armed_sim_s": {
+      "n": 3,
+      "mean": 94.232,
+      "std": 0.08380930735902786,
+      "min": 94.16,
+      "max": 94.324
+    }
+  }
+}

@@ -1,4 +1,4 @@
-# Repo nộp: chỉ giữ src/, sim/, báo cáo M0-M2. Loại tài liệu nội bộ và đặc tả GVHD.
+# Repo nộp: giữ src/, sim/, kiến trúc và báo cáo M0-M3. Loại tài liệu nội bộ và đặc tả GVHD.
 /*
 !/.gitignore
 !/README.md
@@ -10,6 +10,11 @@
 !/docs/M0/
 !/docs/M1/
 !/docs/M2/
+!/docs/M3/
+/docs/M3/qa_pages/
+/sim/evidence/m3_video_frames/
+/docs/M3/*.lof
+/docs/M3/*.lot
 # File sinh tự động LaTeX
 *.aux
 *.toc

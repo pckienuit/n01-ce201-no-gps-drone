@@ -1,0 +1,15 @@
+diff --git a/src/modules/sensors/vehicle_optical_flow/RingBuffer.hpp b/src/modules/sensors/vehicle_optical_flow/RingBuffer.hpp
+index 591088b..5457cd4 100644
+--- a/src/modules/sensors/vehicle_optical_flow/RingBuffer.hpp
++++ b/src/modules/sensors/vehicle_optical_flow/RingBuffer.hpp
+@@ -141,7 +141,9 @@ public:
+ 
+ 			uint8_t index = (_tail + i) % SIZE;
+ 
+-			if (_buffer[index].time_us >= timestamp_oldest && _buffer[index].time_us <= timestamp_newest) {
++			// Zero is the empty-slot sentinel, not a valid gyro timestamp.
++			if (_buffer[index].time_us != 0 && _buffer[index].time_us >= timestamp_oldest
++			    && _buffer[index].time_us <= timestamp_newest) {
+ 				*sample = _buffer[index];
+ 
+ 				// Now we can set the tail to the item which

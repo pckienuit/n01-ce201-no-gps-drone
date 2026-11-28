@@ -1,0 +1,52 @@
+{
+  "report_name": "N01_M3_PROTOTYPE.pdf",
+  "overfull_boxes": [],
+  "underfull_boxes": [
+    "Underfull \\hbox (badness 1112) in paragraph at lines 101--102"
+  ],
+  "fatal_warnings": [],
+  "other_warnings": [],
+  "bad_overfull_boxes": [],
+  "em_dash_count": 0,
+  "references_count": 6,
+  "first_citation_order": "PASS",
+  "m3_evidence": {
+    "attempts": 9,
+    "completed": 5,
+    "run_ids": [
+      "20261128_112735",
+      "20261128_113046",
+      "20261128_113607",
+      "20261128_114140",
+      "20261128_115437",
+      "20261128_120524",
+      "20261128_120959"
+    ],
+    "headless_attempts": 6,
+    "gui_attempts": 3,
+    "headless_metric_rows": 11,
+    "final_config_pass": "4/6",
+    "headless_pass": "3/3",
+    "gui_pass": "1/3",
+    "gui_video_run": {
+      "run_id": "20261128_120959",
+      "metric_rows": 14,
+      "video_sha256": "60df73fb4110ed73064a14ea6832a157075e32c3b14fc0eefd9b5e3dba778c18",
+      "video_duration_s": 99.916667,
+      "phase_times_verified": 5,
+      "ulog_replay": "PASS"
+    },
+    "geometry": {
+      "ulog_replay": "PASS",
+      "runs": 4,
+      "json_sha256": "de2f2216efa59c955c845c4d92db40add40879662174c22a993f40868a79bb36"
+    }
+  },
+  "m2_audit_rows_verified": 8,
+  "pages_total": 19,
+  "content_verification": "PASS",
+  "page_bounds": "PASS",
+  "fce_typography": "PASS",
+  "sha256": "63e201743cad00631bf5b32972052ee5240d15a41d22199c211f90c1913df2b2",
+  "qa_status": "PASS"
+}

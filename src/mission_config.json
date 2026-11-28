@@ -1,0 +1,16 @@
+{
+  "endpoint_uri": "udpin://0.0.0.0:14540",
+  "altitude_m": 1.0,
+  "hover_duration_s": 30.0,
+  "square_size_m": 2.0,
+  "cruise_speed_m_s": 0.25,
+  "corner_dwell_s": 3.0,
+  "safety_limits": {
+    "hover_drift_m": 0.8,
+    "square_cross_track_m": 0.8,
+    "altitude_error_m": 0.45,
+    "telemetry_stale_wall_s": 2.0,
+    "flight_wall_cap_s": 440.0,
+    "landing_wall_cap_s": 200.0
+  }
+}

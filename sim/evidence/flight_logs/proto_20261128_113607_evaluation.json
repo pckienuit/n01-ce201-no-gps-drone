@@ -1,0 +1,515 @@
+{
+  "ulog": "sim/evidence/flight_logs/proto_20261128_113607_finalized.ulg",
+  "mission": "prototype",
+  "px4_sha": "6ea3539157ca358c70a515878b77077af7d4611d",
+  "landing": {
+    "auto_land_while_armed_seen": true,
+    "disarm_t_sim": 108.048,
+    "land_detector_at_disarm": true,
+    "armed_duration_sim_s": 94.212
+  },
+  "px4_params": {
+    "SYS_HAS_GPS": 0,
+    "SIM_GPS_USED": 0,
+    "EKF2_GPS_CTRL": 0,
+    "EKF2_EV_CTRL": 0,
+    "EKF2_OF_CTRL": 1,
+    "EKF2_RNG_CTRL": 1,
+    "COM_ARM_WO_GPS": 1,
+    "COM_OBL_RC_ACT": 4,
+    "COM_OF_LOSS_T": 1.0,
+    "NAV_DLL_ACT": 2,
+    "SDLOG_MODE": 1
+  },
+  "ulog_duration_sim_s": 109.044,
+  "target_altitude_m": 1.0,
+  "square_size_m": 2.0,
+  "diagnostics": {
+    "ground_reference_t_sim": 13.304,
+    "ground_est_down_m": 0.4282461404800415,
+    "ground_gt_down_m": 0.013000184670090675,
+    "peak_est_agl_m": 1.0011429190635681,
+    "peak_gt_agl_m": 0.9549183193594217,
+    "old_whole_log_gt_max_from_world_origin_m": 2.774755943294648,
+    "old_gt_max_t_sim": 77.504,
+    "old_gt_max_agl_m": 0.9527021590620279,
+    "old_gt_max_nav_state": 14,
+    "gt_final_from_ground_xy_m": 0.04576119055477012,
+    "rangefinder": {
+      "downward_samples": 5311,
+      "nonfinite_samples": 0,
+      "distance_m": {
+        "min": 0.17619895935058594,
+        "median": 1.1291347742080688,
+        "max": 1.131975531578064
+      },
+      "signal_quality": {
+        "min": -1.0,
+        "median": -1.0,
+        "max": -1.0
+      }
+    },
+    "nav_states": [
+      4,
+      14,
+      18
+    ],
+    "ulog_dropout_count": 0
+  },
+  "full_log_fusion": {
+    "cs_opt_flow": {
+      "active_samples": 131,
+      "samples": 131,
+      "active_pct": 100.0,
+      "source": "estimator_status_flags",
+      "time_active_pct": 99.99240986717267,
+      "coverage_s": 105.39999999999999
+    },
+    "cs_rng_hgt": {
+      "active_samples": 131,
+      "samples": 131,
+      "active_pct": 100.0,
+      "source": "estimator_status_flags",
+      "time_active_pct": 100.00000000000001,
+      "coverage_s": 105.39999999999999
+    },
+    "cs_gnss_pos": {
+      "active_samples": 0,
+      "samples": 131,
+      "active_pct": 0.0,
+      "source": "estimator_status_flags",
+      "time_active_pct": 0.0,
+      "coverage_s": 105.39999999999999
+    },
+    "cs_ev_pos": {
+      "active_samples": 0,
+      "samples": 131,
+      "active_pct": 0.0,
+      "source": "estimator_status_flags",
+      "time_active_pct": 0.0,
+      "coverage_s": 105.39999999999999
+    },
+    "cs_gnss_yaw": {
+      "active_samples": 0,
+      "samples": 131,
+      "active_pct": 0.0,
+      "source": "estimator_status_flags",
+      "time_active_pct": 0.0,
+      "coverage_s": 105.39999999999999
+    },
+    "cs_gnss_vel": {
+      "active_samples": 0,
+      "samples": 131,
+      "active_pct": 0.0,
+      "source": "estimator_status_flags",
+      "time_active_pct": 0.0,
+      "coverage_s": 105.39999999999999
+    },
+    "cs_ev_yaw": {
+      "active_samples": 0,
+      "samples": 131,
+      "active_pct": 0.0,
+      "source": "estimator_status_flags",
+      "time_active_pct": 0.0,
+      "coverage_s": 105.39999999999999
+    },
+    "cs_ev_hgt": {
+      "active_samples": 0,
+      "samples": 131,
+      "active_pct": 0.0,
+      "source": "estimator_status_flags",
+      "time_active_pct": 0.0,
+      "coverage_s": 105.39999999999999
+    },
+    "cs_ev_vel": {
+      "active_samples": 0,
+      "samples": 131,
+      "active_pct": 0.0,
+      "source": "estimator_status_flags",
+      "time_active_pct": 0.0,
+      "coverage_s": 105.39999999999999
+    },
+    "optical_flow": {
+      "active_samples": 5235,
+      "samples": 5309,
+      "active_pct": 98.60614051610473,
+      "fusion_ratio": 0.9860614051610472,
+      "innovation_rejection": {
+        "active_samples": 11,
+        "samples": 5309,
+        "active_pct": 0.20719532868713506
+      },
+      "source": "estimator_aid_src_optical_flow.fused"
+    },
+    "range_height": {
+      "active_samples": 5310,
+      "samples": 5310,
+      "active_pct": 100.0,
+      "fusion_ratio": 1.0,
+      "innovation_rejection": {
+        "active_samples": 0,
+        "samples": 5310,
+        "active_pct": 0.0
+      },
+      "source": "estimator_aid_src_rng_hgt.fused"
+    },
+    "no_gnss_or_ev_position_fusion_verified": true
+  },
+  "phases": {
+    "hover": {
+      "t_start_sim": 23.24,
+      "t_end_sim": 53.24,
+      "duration_sim_s": 30.0,
+      "est_samples": 3751,
+      "gt_samples": 1501,
+      "max_est_sample_gap_s": 0.008000000000002672,
+      "max_gt_sample_gap_s": 0.036000000000001364,
+      "est_local_xy_z_valid": true,
+      "est_reset_in_window": {
+        "xy_reset_counter": false,
+        "z_reset_counter": false
+      },
+      "position_quality_ok": true,
+      "est_start_ned_m": [
+        -0.0634361281991005,
+        -0.01034111250191927,
+        -0.45371508598327637
+      ],
+      "gt_start_ned_m": [
+        -0.018541190773248672,
+        0.04612945765256882,
+        -0.8230348825454712
+      ],
+      "alignment": "PX4 timestamp_sample; GZBridge ENU->NED; remove each phase-start XY translation; no rotation fit",
+      "max_hold_error_est_m": 0.07778821127216777,
+      "rmse_hold_error_est_m": 0.028896739693182162,
+      "max_hold_error_gt_m": 0.0454312703211882,
+      "p95_hold_error_gt_m": 0.04506791961244283,
+      "mean_hold_error_gt_m": 0.03549140539391851,
+      "rmse_est_vs_gt_m": 0.012826785046067853,
+      "max_est_vs_gt_m": 0.014210222364097391,
+      "max_altitude_error_est_m": 0.11803877353668213,
+      "rmse_altitude_error_est_m": 0.02018636998391731,
+      "max_altitude_error_gt_m": 0.16396493278443813,
+      "rmse_altitude_error_gt_m": 0.05745017049177741,
+      "hover_command_xy_ned_m": [
+        -0.021998049691319466,
+        -0.0007129794685170054
+      ],
+      "est_agl_m": {
+        "min": 0.8819612264633179,
+        "median": 0.9988431334495544,
+        "max": 1.0000868439674377
+      },
+      "gt_agl_m": {
+        "min": 0.8360350672155619,
+        "median": 0.951664948835969,
+        "max": 0.9536629859358072
+      },
+      "window_source": "mission_px4_odometry",
+      "fusion": {
+        "cs_opt_flow": {
+          "active_samples": 30,
+          "samples": 30,
+          "active_pct": 100.0,
+          "source": "estimator_status_flags",
+          "time_active_pct": 100.0,
+          "coverage_s": 30.000000000000004
+        },
+        "cs_rng_hgt": {
+          "active_samples": 30,
+          "samples": 30,
+          "active_pct": 100.0,
+          "source": "estimator_status_flags",
+          "time_active_pct": 100.0,
+          "coverage_s": 30.000000000000004
+        },
+        "cs_gnss_pos": {
+          "active_samples": 0,
+          "samples": 30,
+          "active_pct": 0.0,
+          "source": "estimator_status_flags",
+          "time_active_pct": 0.0,
+          "coverage_s": 30.000000000000004
+        },
+        "cs_ev_pos": {
+          "active_samples": 0,
+          "samples": 30,
+          "active_pct": 0.0,
+          "source": "estimator_status_flags",
+          "time_active_pct": 0.0,
+          "coverage_s": 30.000000000000004
+        },
+        "cs_gnss_yaw": {
+          "active_samples": 0,
+          "samples": 30,
+          "active_pct": 0.0,
+          "source": "estimator_status_flags",
+          "time_active_pct": 0.0,
+          "coverage_s": 30.000000000000004
+        },
+        "cs_gnss_vel": {
+          "active_samples": 0,
+          "samples": 30,
+          "active_pct": 0.0,
+          "source": "estimator_status_flags",
+          "time_active_pct": 0.0,
+          "coverage_s": 30.000000000000004
+        },
+        "cs_ev_yaw": {
+          "active_samples": 0,
+          "samples": 30,
+          "active_pct": 0.0,
+          "source": "estimator_status_flags",
+          "time_active_pct": 0.0,
+          "coverage_s": 30.000000000000004
+        },
+        "cs_ev_hgt": {
+          "active_samples": 0,
+          "samples": 30,
+          "active_pct": 0.0,
+          "source": "estimator_status_flags",
+          "time_active_pct": 0.0,
+          "coverage_s": 30.000000000000004
+        },
+        "cs_ev_vel": {
+          "active_samples": 0,
+          "samples": 30,
+          "active_pct": 0.0,
+          "source": "estimator_status_flags",
+          "time_active_pct": 0.0,
+          "coverage_s": 30.000000000000004
+        },
+        "optical_flow": {
+          "active_samples": 1500,
+          "samples": 1500,
+          "active_pct": 100.0,
+          "fusion_ratio": 1.0,
+          "innovation_rejection": {
+            "active_samples": 0,
+            "samples": 1500,
+            "active_pct": 0.0
+          },
+          "source": "estimator_aid_src_optical_flow.fused"
+        },
+        "range_height": {
+          "active_samples": 1500,
+          "samples": 1500,
+          "active_pct": 100.0,
+          "fusion_ratio": 1.0,
+          "innovation_rejection": {
+            "active_samples": 0,
+            "samples": 1500,
+            "active_pct": 0.0
+          },
+          "source": "estimator_aid_src_rng_hgt.fused"
+        },
+        "no_gnss_or_ev_position_fusion_verified": true
+      },
+      "rangefinder": {
+        "downward_samples": 1501,
+        "nonfinite_samples": 0,
+        "distance_m": {
+          "min": 1.0116095542907715,
+          "median": 1.1287413835525513,
+          "max": 1.1307382583618164
+        },
+        "signal_quality": {
+          "min": -1.0,
+          "median": -1.0,
+          "max": -1.0
+        }
+      },
+      "gt_takeoff_to_hover_start_xy_m": 0.049716220892679096,
+      "old_gt_peak_outside_hover": true,
+      "old_gt_max_from_origin_in_hover_m": 0.07339715308681809,
+      "hover_duration_requirement_s": 30.0,
+      "hold_le_0_50m": true,
+      "hover_30s_kpi_demonstrated": true
+    },
+    "square": {
+      "t_start_sim": 53.24,
+      "t_end_sim": 100.304,
+      "duration_sim_s": 47.064,
+      "est_samples": 5884,
+      "gt_samples": 2354,
+      "max_est_sample_gap_s": 0.008000000000009777,
+      "max_gt_sample_gap_s": 0.036000000000001364,
+      "est_local_xy_z_valid": true,
+      "est_reset_in_window": {
+        "xy_reset_counter": false,
+        "z_reset_counter": false
+      },
+      "position_quality_ok": true,
+      "est_start_ned_m": [
+        -0.022713130339980125,
+        -0.0003209694696124643,
+        -0.5713258385658264
+      ],
+      "gt_start_ned_m": [
+        0.019309078860614025,
+        0.06938871161805259,
+        -0.9389401541815864
+      ],
+      "alignment": "PX4 timestamp_sample; GZBridge ENU->NED; remove each phase-start XY translation; no rotation fit",
+      "cross_track_gt_max_m": 0.1356283070312605,
+      "cross_track_gt_rmse_m": 0.061290885667058384,
+      "cross_track_gt_p95_m": 0.12290703074799629,
+      "cross_track_est_max_m": 0.01645668936544098,
+      "cross_track_est_rmse_m": 0.004845629259067336,
+      "loop_closure_gt_m": 0.005750997011926926,
+      "loop_closure_est_m": 0.005201923139690546,
+      "rmse_est_vs_gt_square_m": 0.096281025048926,
+      "window_source": "mission_px4_odometry",
+      "fusion": {
+        "cs_opt_flow": {
+          "active_samples": 47,
+          "samples": 47,
+          "active_pct": 100.0,
+          "source": "estimator_status_flags",
+          "time_active_pct": 99.99999999999999,
+          "coverage_s": 47.064
+        },
+        "cs_rng_hgt": {
+          "active_samples": 47,
+          "samples": 47,
+          "active_pct": 100.0,
+          "source": "estimator_status_flags",
+          "time_active_pct": 99.99999999999999,
+          "coverage_s": 47.064
+        },
+        "cs_gnss_pos": {
+          "active_samples": 0,
+          "samples": 47,
+          "active_pct": 0.0,
+          "source": "estimator_status_flags",
+          "time_active_pct": 0.0,
+          "coverage_s": 47.064
+        },
+        "cs_ev_pos": {
+          "active_samples": 0,
+          "samples": 47,
+          "active_pct": 0.0,
+          "source": "estimator_status_flags",
+          "time_active_pct": 0.0,
+          "coverage_s": 47.064
+        },
+        "cs_gnss_yaw": {
+          "active_samples": 0,
+          "samples": 47,
+          "active_pct": 0.0,
+          "source": "estimator_status_flags",
+          "time_active_pct": 0.0,
+          "coverage_s": 47.064
+        },
+        "cs_gnss_vel": {
+          "active_samples": 0,
+          "samples": 47,
+          "active_pct": 0.0,
+          "source": "estimator_status_flags",
+          "time_active_pct": 0.0,
+          "coverage_s": 47.064
+        },
+        "cs_ev_yaw": {
+          "active_samples": 0,
+          "samples": 47,
+          "active_pct": 0.0,
+          "source": "estimator_status_flags",
+          "time_active_pct": 0.0,
+          "coverage_s": 47.064
+        },
+        "cs_ev_hgt": {
+          "active_samples": 0,
+          "samples": 47,
+          "active_pct": 0.0,
+          "source": "estimator_status_flags",
+          "time_active_pct": 0.0,
+          "coverage_s": 47.064
+        },
+        "cs_ev_vel": {
+          "active_samples": 0,
+          "samples": 47,
+          "active_pct": 0.0,
+          "source": "estimator_status_flags",
+          "time_active_pct": 0.0,
+          "coverage_s": 47.064
+        },
+        "optical_flow": {
+          "active_samples": 2354,
+          "samples": 2354,
+          "active_pct": 100.0,
+          "fusion_ratio": 1.0,
+          "innovation_rejection": {
+            "active_samples": 0,
+            "samples": 2354,
+            "active_pct": 0.0
+          },
+          "source": "estimator_aid_src_optical_flow.fused"
+        },
+        "range_height": {
+          "active_samples": 2353,
+          "samples": 2353,
+          "active_pct": 100.0,
+          "fusion_ratio": 1.0,
+          "innovation_rejection": {
+            "active_samples": 0,
+            "samples": 2353,
+            "active_pct": 0.0
+          },
+          "source": "estimator_aid_src_rng_hgt.fused"
+        },
+        "no_gnss_or_ev_position_fusion_verified": true
+      },
+      "rangefinder": {
+        "downward_samples": 2354,
+        "nonfinite_samples": 0,
+        "distance_m": {
+          "min": 1.1288049221038818,
+          "median": 1.1299843192100525,
+          "max": 1.131975531578064
+        },
+        "signal_quality": {
+          "min": -1.0,
+          "median": -1.0,
+          "max": -1.0
+        }
+      },
+      "corners": [
+        {
+          "waypoint": 1,
+          "arrive_sim": 64.24,
+          "dwell_end_sim": 67.24,
+          "command_observed": true,
+          "gt_error_at_dwell_end_m": 0.10643236644315147,
+          "gt_within_0_50m_at_dwell_end": true
+        },
+        {
+          "waypoint": 2,
+          "arrive_sim": 75.272,
+          "dwell_end_sim": 78.272,
+          "command_observed": true,
+          "gt_error_at_dwell_end_m": 0.1361928969880954,
+          "gt_within_0_50m_at_dwell_end": true
+        },
+        {
+          "waypoint": 3,
+          "arrive_sim": 86.272,
+          "dwell_end_sim": 89.304,
+          "command_observed": true,
+          "gt_error_at_dwell_end_m": 0.10038691274522732,
+          "gt_within_0_50m_at_dwell_end": true
+        },
+        {
+          "waypoint": 4,
+          "arrive_sim": 97.304,
+          "dwell_end_sim": 100.304,
+          "command_observed": true,
+          "gt_error_at_dwell_end_m": 0.005750997011926926,
+          "gt_within_0_50m_at_dwell_end": true
+        }
+      ],
+      "commanded_corners_observed": 4,
+      "gt_corners_within_0_50m": 4
+    }
+  }
+}

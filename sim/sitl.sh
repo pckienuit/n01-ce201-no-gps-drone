@@ -95,6 +95,9 @@ case "${1:-help}" in
   square)
     docker exec "$CONTAINER" /opt/n01-venv/bin/python /workspace/src/mission_square.py "${@:2}"
     ;;
+  proto)
+    docker exec "$CONTAINER" /opt/n01-venv/bin/python /workspace/src/prototype_mission.py "${@:2}"
+    ;;
   fault)
     docker exec "$CONTAINER" /opt/n01-venv/bin/python /workspace/src/test_fault_injection.py "${@:2}"
     ;;
@@ -103,6 +106,6 @@ case "${1:-help}" in
     docker rm "$CONTAINER"
     ;;
   *)
-    printf 'Usage: bash sim/sitl.sh {image|build|start|gui|console|logs|smoke|hover|square|fault|stop}\n'
+    printf 'Usage: bash sim/sitl.sh {image|build|start|gui|console|logs|smoke|hover|square|proto|fault|stop}\n'
     ;;
 esac
