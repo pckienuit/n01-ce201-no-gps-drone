@@ -180,7 +180,7 @@ def check_m3(source, text):
                   '100% mẫu quan sát quang lưu và khoảng cách được log'):
         require(claim in flat, f'Rendered fusion claim missing: {claim}')
     for claim in ('chín lần khởi chạy: sáu không giao diện và ba có giao diện', '4/6 lần: 3/3 không giao diện, 1/3 có giao diện',
-                  'chưa được đẩy lên kho từ xa', 'video chưa đăng', 'không phủ sai số theo thời gian thực',
+                  'đã được đẩy lên kho công khai', 'GitHub Release m3-v1.0', 'không phủ sai số theo thời gian thực',
                   'chưa đo tần suất', 'chưa báo dự án PX4'):
         require(claim in flat, f'Rendered claim missing: {claim}')
     gui_result = check_gui(source, text, gui, cap)
