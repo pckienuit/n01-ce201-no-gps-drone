@@ -1,0 +1,27 @@
+--- a/src/prototype_mission.py
++++ b/src/prototype_mission.py
+@@ -423,6 +423,24 @@
+         record['hover_anchor_ned_m'] = level
+         start = sample()
+         marker('t_hover_start_sim', *start)
++        # Test copy only. One irreversible interruption per disposable container.
++        kind = (ROOT / 'sim/fault_kind').read_text().strip()
++        if kind not in ('flow', 'range', 'link') or c['endpoint_uri'] != 'udpin://127.0.0.1:14540':
++            raise ValueError('Unknown SITL fault or endpoint')
++        last = await span(5., level, level, monitor, start=start[0])
++        record.update(fault_kind=kind, fault_t_sim=last[0])
++        emit(*last, 'inject_' + kind)
++        if kind == 'link':
++            proc = drone._server_process
++            if proc is None or proc.poll() is not None:
++                raise RuntimeError('MAVSDK server not running')
++            proc.terminate()
++            # Leave PX4 in control. No synthetic land call or substitute telemetry.
++            await asyncio.to_thread(proc.wait, timeout=4.)
++            record['server_exit'] = proc.returncode
++            await asyncio.sleep(85.)
++            raise RuntimeError('SITL link interruption; inspect ULog')
++        (Path('/home/sim') / ('n01-drop-' + kind)).touch(exist_ok=False)
+         last = await span(c['hover_duration_s'], level, level, monitor, start=start[0])
+         marker('t_hover_end_sim', *last)
+         enter('SQUARE_2X2')

@@ -1,6 +1,6 @@
 # N01 SITL: PX4 v1.16.0 + Gazebo Harmonic
 
-Trạng thái 02/11/2026: **image/build PX4 và smoke disarmed PASS**; MAVSDK kết nối, local valid, flow/range fusion active, GPS/vision fusion tắt. Chưa hover/square/fault test hoặc KPI. Không dùng tài liệu này như biên bản G1 pass. Thiết lập theo phương án một mình Kiên làm, không phụ thuộc N02; không đổi thành viên nhóm chính thức.
+**M5, 26/12/2026:** [hướng dẫn tái tính và chạy SITL](../README.md) · [mã và log đã khóa](https://github.com/pckienuit/n01-ce201-no-gps-drone/releases/tag/m5-v1.0). Dữ liệu kiểm chứng chỉ thuộc mô phỏng. Chưa xác nhận hoàn tất G1; chưa thử phần cứng. Các lệnh M2 và M3 bên dưới là quy trình lịch sử, không dùng thay quy trình M5.
 
 ## Phạm vi
 
@@ -11,7 +11,7 @@ Trạng thái 02/11/2026: **image/build PX4 và smoke disarmed PASS**; MAVSDK k�
 - Chạy headless bằng Xvfb/Mesa software vì camera flow/range GPU lidar vẫn cần render dù không mở GUI. Chưa kiểm hiệu năng hoặc hình GUI.
 - Chưa cài ArduPilot/ROS 2 và không khẳng định PX4 chạy được trên F405 thầy cấp.
 
-## Lệnh từ root workspace
+## Lệnh thử module trước M4
 
 Sau khi image/source hoàn tất:
 
@@ -84,3 +84,11 @@ docker run --rm --network none -v "$PWD:/workspace:ro" -w /workspace \
 ```
 
 Đối chiếu kết quả với `sim/evidence/m3_geometry_diagnostics.json`, dùng `sim/evidence/m3_gui_capture.json` và các sidecar `proto_*.json` để kiểm ba lần thử có giao diện. Báo cáo M3 tách thống kê ba lần không giao diện khỏi lần quay video. Để kiểm lại PDF bằng `python3 docs/M3/verify_m3.py`, cần bản build XeLaTeX hiện hành, Poppler, FFprobe, image khóa và bộ minh chứng cục bộ (ULog, video, log mốc ghi và khung hình kiểm tra). Git không theo dõi các tệp nặng và ảnh kiểm tra này; chỉ clone mã nguồn không đủ để chạy toàn bộ QA.
+
+## M4 và M5: dữ liệu và cách kiểm tra
+
+- [Kết quả M4](evidence/m4_analysis_replay.json) giữ đủ 17 lần khởi chạy. Ca `20261209_190313` thiếu JSON và ULog, không được tính là đạt. Tệp `m4_manifest.json` ở thư mục gốc của `sim/evidence/` chỉ có sau khi giải nén gói log.
+- M5 gồm hai lô riêng: [ba chuyến danh định](evidence/m5_manifest.json) và [ba lần gây lỗi](evidence/m5_faults/m4_manifest.json). Tên `m4_flight_logs` và `m4_run.sh` được giữ vì M5 dùng lại công cụ từ M4. Không xác định lô dựa trên tên thư mục.
+- [Hướng dẫn M5](../README.md) chỉ cách đọc lại log bằng `src/check_m5.py` và đối chiếu độc lập bằng `docs/M5/doi_chieu.py`. Hai bước đều không cần kết nối thiết bị. [Video](https://github.com/pckienuit/n01-ce201-no-gps-drone/releases/download/m5-v1.0/N01_M5_DEMO_SITL.mp4) là bản quay GUI M4 `20261209_185649`, không phải ba lần M5 không giao diện.
+- Khi tạo lượt SITL mới, dùng bản mã riêng **chưa giải nén log**. `sim/m4_run.sh` bật `N01_SITL_ISOLATED=1` và không công bố UDP. Dùng `src/m4_validation_config.json` cho độ cao 1,20 m. `sim/install_assets.sh` kiểm SHA-256 trước khi cài 36 tệp world/model vào cây PX4 riêng.
+- Chế độ GUI cần EGL. Nếu máy có nhiều GPU, chỉ đặt `N01_DRI_NODES` sau khi xác định đúng thiết bị render. `sim/m4_make_video.py` là công cụ dựng M4, cần băng hình thô riêng và tham số `--summary sim/evidence/m4_analysis_replay.json`; không dùng để tính KPI.

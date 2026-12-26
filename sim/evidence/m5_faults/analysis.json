@@ -1,0 +1,50 @@
+[
+  {
+    "kind": "flow",
+    "run_id": "20261226_091839",
+    "fault_sim_s": 42.264,
+    "altitude_gt_m": 1.221463,
+    "last_source_relative_s": 0.088,
+    "nav_state": 12,
+    "mode": "DESCEND",
+    "response_s": 5.156,
+    "touchdown_s": 8.212,
+    "disarm_s": 10.224,
+    "max_gt_xy_from_fault_m": 0.495562,
+    "dropouts": 0,
+    "used_log": "proto_20261226_091839.ulg",
+    "sha256": "c727ac672e9aae5a58285cff457e25242777b4f09a8d239da194e44f63958843"
+  },
+  {
+    "kind": "range",
+    "run_id": "20261226_092049",
+    "fault_sim_s": 41.728,
+    "altitude_gt_m": 1.227973,
+    "last_source_relative_s": -0.008,
+    "nav_state": 18,
+    "mode": "AUTO_LAND",
+    "response_s": 1.036,
+    "touchdown_s": 6.508,
+    "disarm_s": 8.524,
+    "max_gt_xy_from_fault_m": 0.093177,
+    "dropouts": 0,
+    "used_log": "proto_20261226_092049.closed.ulg",
+    "sha256": "1b1e792b0f8a1ad0935b58f60aaddb114e190fcba7e129dc413c19df44486a4b"
+  },
+  {
+    "kind": "link",
+    "run_id": "20261226_092255",
+    "fault_sim_s": 43.248,
+    "altitude_gt_m": 1.201649,
+    "last_source_relative_s": 0.008,
+    "nav_state": 18,
+    "mode": "AUTO_LAND",
+    "response_s": 1.048,
+    "touchdown_s": 6.196,
+    "disarm_s": 8.204,
+    "max_gt_xy_from_fault_m": 0.104306,
+    "dropouts": 0,
+    "used_log": "proto_20261226_092255.ulg",
+    "sha256": "c928cf6ac0e0bd52f1ed9ded502446fc724b8a68600a52730de3ff7b78ae5c2a"
+  }
+]

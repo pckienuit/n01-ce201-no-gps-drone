@@ -1,0 +1,113 @@
+1
+00:00:00,720 --> 00:00:04,551
+Nhóm N không một phát triển chương trình bay
+trong nhà không dùng định vị vệ tinh.
+
+2
+00:00:04,551 --> 00:00:07,079
+Đây là bản ghi một lần thử trên mô phỏng.
+
+3
+00:00:10,420 --> 00:00:13,146
+Trước khi cất cánh, chương trình kiểm tra vị
+trí cục bộ,
+
+4
+00:00:13,146 --> 00:00:15,660
+độ ổn định của hướng và khoảng cách tới sàn.
+
+5
+00:00:18,920 --> 00:00:20,584
+Cảm biến hướng xuống đo khoảng cách.
+
+6
+00:00:20,584 --> 00:00:24,001
+Chương trình dùng số đo này để chỉnh điểm đặt
+độ cao một lần.
+
+7
+00:00:27,620 --> 00:00:31,260
+Khi độ cao đã ổn định, chương trình mới bắt
+đầu tính giờ giữ vị trí.
+
+8
+00:00:31,260 --> 00:00:33,804
+Pha này kéo dài hơn ba mươi giây mô phỏng.
+
+9
+00:00:38,120 --> 00:00:41,098
+Khi ảnh mặt sàn dịch chuyển, bộ lọc kết hợp
+chuyển động ảnh,
+
+10
+00:00:41,098 --> 00:00:43,639
+quán tính và khoảng cách để ước lượng vận
+tốc.
+
+11
+00:00:47,520 --> 00:00:50,920
+Theo dữ liệu chuẩn trong mô phỏng, độ lệch
+lớn nhất so với tâm lệnh
+
+12
+00:00:50,920 --> 00:00:54,540
+là mười ba phẩy bốn xăng ti mét. Độ cao nằm
+trong dải yêu cầu.
+
+13
+00:00:57,820 --> 00:01:00,909
+Tiếp theo, máy bay đi theo lệnh hình vuông,
+mỗi cạnh hai mét.
+
+14
+00:01:00,909 --> 00:01:05,355
+Tốc độ đặt là một phần tư mét mỗi giây. Máy
+bay dừng ba giây tại mỗi đỉnh.
+
+15
+00:01:09,220 --> 00:01:11,441
+Nhóm tính điểm đặt theo thời gian trên từng
+cạnh.
+
+16
+00:01:11,441 --> 00:01:14,928
+Bộ điều khiển của máy bay bám các điểm này
+bằng vị trí ước lượng.
+
+17
+00:01:19,620 --> 00:01:23,341
+Vị trí chuẩn chỉ dùng để chấm sau chuyến bay.
+Nếu dùng nó để điều khiển,
+
+18
+00:01:23,341 --> 00:01:26,385
+kết quả sẽ không còn kiểm chứng được giải
+pháp của nhóm.
+
+19
+00:01:29,720 --> 00:01:31,937
+Cả bốn đỉnh nằm trong dung sai nhóm đề xuất.
+
+20
+00:01:31,937 --> 00:01:35,626
+Độ lệch lớn nhất so với cạnh lệnh là mười hai
+phẩy ba xăng ti mét.
+
+21
+00:01:39,020 --> 00:01:41,326
+Điểm cuối cách điểm đầu khoảng hai xăng ti
+mét.
+
+22
+00:01:41,326 --> 00:01:44,287
+Dù vậy, cả bốn cạnh đo được đều ngắn hơn hai
+mét.
+
+23
+00:01:48,120 --> 00:01:50,644
+Máy bay tự hạ cánh, tiếp đất và ngắt động cơ.
+
+24
+00:01:50,644 --> 00:01:54,258
+Đây là kết quả của một lần mô phỏng, chưa
+phải kết quả bay thật.

@@ -1,0 +1,2871 @@
+{
+  "schema_version": 2,
+  "scope": "M4 SITL nominal attempts (fault run separate); mixed configurations and batches",
+  "metric_notes": {
+    "hover_gt_max_from_start_m": "M3 metric: GT XY displacement from the GT hover-start point.",
+    "hover_gt_max_vs_command_m": "GT native timestamps plus endpoints; translate once at verified disarmed and landed anchor using GZBridge NED axes. Do not zero at hover; no fitted rotation.",
+    "altitude": "GT down at verified ground anchor minus GT down at every sample and both endpoints.",
+    "kpi_split": "Same exact validated >=30 s hover window; ground-anchored max XY radius <=0.50 m (proposed); full also requires GT AGL min>=1.0 and max<=1.5, no tolerance.",
+    "fusion": "Require bracketing samples, continuous corresponding flags, OFFBOARD and fused observation gaps <=0.25 s on timestamp_sample; GNSS/EV flags disabled. Fused sample counts shown separately on publication timestamps (legacy).",
+    "legacy_window": "Metrics on invalid historical marker spans are diagnostics, not KPI evidence."
+  },
+  "counts": {
+    "attempts": 17,
+    "runs": 15,
+    "completed": 9,
+    "aborted": 6,
+    "no_mission": 2,
+    "hover_30s_horizontal": 2,
+    "hover_30s_full_kpi": 1,
+    "square_4of4_gt": 9
+  },
+  "runs": [
+    {
+      "attempt": 1,
+      "label": "h0",
+      "run_id": "20261209_170358",
+      "mode": "headless",
+      "batch": "pilot",
+      "status": "completed",
+      "abort_reason": null,
+      "gate_exit": 0,
+      "mission_exit": 0,
+      "console_log": "evidence/m4_logs/h0.log",
+      "note": "PILOT: mission code before the rangefinder settle+trim refinement (single re-anchor only); excluded from the formal 3-run batch. PILOT: mission before the rangefinder settle/trim refinement; excluded from the formal batch.",
+      "mission_completed": true,
+      "legacy_sidecar_evidence_verified": true,
+      "landing": {
+        "auto_land_while_armed_seen": true,
+        "disarm_t_sim": 117.444,
+        "land_detector_at_disarm": true,
+        "armed_duration_sim_s": 95.812
+      },
+      "disarmed": true,
+      "auto_land_seen": true,
+      "config_altitude_m": 1.0,
+      "hover_sim_s": 30.024,
+      "hover_gt_agl_m": {
+        "min": 0.9557149950414894,
+        "median": 0.9985385481268167,
+        "max": 1.0004028622061014
+      },
+      "position_coverage": {
+        "hover": {
+          "est_samples": 3754,
+          "gt_samples": 1502,
+          "max_est_sample_gap_s": 0.008000000000002672,
+          "max_gt_sample_gap_s": 0.020000000000003126,
+          "est_local_xy_z_valid": true,
+          "est_reset_in_window": {
+            "xy_reset_counter": false,
+            "z_reset_counter": false
+          }
+        },
+        "square": {
+          "est_samples": 5876,
+          "gt_samples": 2351,
+          "max_est_sample_gap_s": 0.008000000000009777,
+          "max_gt_sample_gap_s": 0.020000000000010232,
+          "est_local_xy_z_valid": true,
+          "est_reset_in_window": {
+            "xy_reset_counter": false,
+            "z_reset_counter": false
+          }
+        }
+      },
+      "hover_gt_max_from_start_m": 0.07612852308237775,
+      "hover_gt_max_vs_command_m": 0.14046532854296276,
+      "hover_est_max_vs_command_m": 0.0669330019709971,
+      "hover_rmse_est_vs_gt_m": 0.010308415650601681,
+      "gt_takeoff_to_hover_start_xy_m": 0.08438276141604761,
+      "square_gt_cross_track_max_m": 0.1774563491344452,
+      "square_gt_loop_closure_m": 0.020339802784506738,
+      "square_gt_corners_within_0_50m": 4,
+      "square_commanded_corners": 4,
+      "fusion": {
+        "hover": {
+          "cs_opt_flow": 100.0,
+          "cs_rng_hgt": 100.0,
+          "cs_gnss_pos": 0.0,
+          "cs_ev_pos": 0.0,
+          "optical_flow": 100.0,
+          "range_height": 100.0
+        },
+        "square": {
+          "cs_opt_flow": 100.0,
+          "cs_rng_hgt": 100.0,
+          "cs_gnss_pos": 0.0,
+          "cs_ev_pos": 0.0,
+          "optical_flow": 99.91489361702128,
+          "range_height": 100.0
+        }
+      },
+      "fused_denominators": {
+        "hover": {
+          "optical_flow": {
+            "active": 1500,
+            "samples": 1500
+          },
+          "range_height": {
+            "active": 1501,
+            "samples": 1501
+          }
+        },
+        "square": {
+          "optical_flow": {
+            "active": 2348,
+            "samples": 2350
+          },
+          "range_height": {
+            "active": 2350,
+            "samples": 2350
+          }
+        }
+      },
+      "yaw_gate": {
+        "span_8s_deg": 0.01927947998046875,
+        "yaw_at_ground_deg": 90.67863464355469
+      },
+      "range_anchor": {
+        "applied": true,
+        "reason": "no_ground_range",
+        "ground_range_m": 0.17000000178813934,
+        "agl_at_anchor_m": 0.9649999737739563,
+        "z_shift_m": -0.0350000262260437
+      },
+      "rtf_by_phase": {
+        "hover": 0.411,
+        "square": 0.383
+      },
+      "rtf_overall": 0.402,
+      "px4_sha": "6ea3539157ca358c70a515878b77077af7d4611d",
+      "px4_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4
+      },
+      "runtime_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "EKF2_MAG_TYPE": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4,
+        "COM_OF_LOSS_T": 1.0,
+        "NAV_DLL_ACT": 2,
+        "SDLOG_MODE": 1
+      },
+      "artifacts": {
+        "ulg": "sim/evidence/m4_flight_logs/proto_20261209_170358.ulg",
+        "json": "sim/evidence/m4_flight_logs/proto_20261209_170358.json",
+        "csv": "sim/evidence/m4_flight_logs/proto_20261209_170358.csv"
+      },
+      "artifact_sha256": {
+        "ulg": "2f2abb1475f77e0bd6ee4c9601db120a42d6374df9a5fb54ebe6316cfcee3f6c",
+        "json": "82a185b0d4a9224cd52b515d6fa5786f1b3166f8f22bbb71e78e5b208fef811f",
+        "csv": "21dd7cf9f45a953b714d33ac5cfe49beae83a2b1bed87eb47c9503c16c64f7e7"
+      },
+      "hover_audit_errors": [],
+      "square_audit_errors": [],
+      "hover_timing": {
+        "marker_valid": true,
+        "previous_phase_last_sample_sim_s": 32.62,
+        "first_phase_setpoint_sim_s": 32.62,
+        "first_phase_setpoint_to_end_sim_s": 30.024
+      },
+      "hover_max_fused_gap_s": {
+        "optical_flow": 0.030000000000001137,
+        "range_height": 0.0200010000000006
+      },
+      "square_timing": {
+        "marker_valid": true,
+        "previous_phase_last_sample_sim_s": 62.644,
+        "first_phase_setpoint_sim_s": 62.644,
+        "first_phase_setpoint_to_end_sim_s": 47.0
+      },
+      "square_max_fused_gap_s": {
+        "optical_flow": 0.04000000000000625,
+        "range_height": 0.020000000000010232
+      },
+      "hover_gt_rmse_vs_command_m": 0.1320596075967959,
+      "hover_gt_p95_vs_command_m": 0.13999835593405613,
+      "command_centre_gt_takeoff_offset_m": 0.08438276141604761,
+      "hover_gt_max_abs_xy_vs_command_m": [
+        0.03651739656925201,
+        0.14042273165138996
+      ],
+      "square_gt_vs_command_max_m": 0.1301445514098052,
+      "square_gt_vs_command_rmse_m": 0.06019002167616611,
+      "square_start_command_offset_m": 0.13995275684094577,
+      "square_gt_command_corner_errors_m": [
+        0.1093600557946182,
+        0.038131382297948845,
+        0.12213040638068808,
+        0.13333387587587434
+      ],
+      "square_gt_command_corners_within_0_50m": 4,
+      "square_gt_corners_rel_m": [
+        [
+          0.0004685979802161451,
+          -0.002839520573616028
+        ],
+        [
+          1.902521736221388,
+          -0.08356956392526628
+        ],
+        [
+          1.998060590820387,
+          1.822008639574051
+        ],
+        [
+          0.10370693285949528,
+          1.9181510508060453
+        ],
+        [
+          0.018506764667108655,
+          -0.008438438177108765
+        ]
+      ],
+      "square_gt_sides_m": [
+        1.9038,
+        1.908,
+        1.8968,
+        1.9285
+      ],
+      "hover_gt_agl_all_in_band": false,
+      "hover_30s_gt_start_drift_legacy_window": true,
+      "hover_30s_horizontal_demonstrated": true,
+      "hover_30s_full_kpi_demonstrated": false,
+      "square_command_4of4_verified": true,
+      "evidence_verified": true
+    },
+    {
+      "attempt": 2,
+      "label": "h1",
+      "run_id": "20261209_171123",
+      "mode": "headless",
+      "batch": "failed",
+      "status": "aborted",
+      "abort_reason": "TAKEOFF: RuntimeError: Rangefinder AGL did not settle at the commanded height",
+      "gate_exit": 0,
+      "mission_exit": 1,
+      "console_log": "evidence/m4_logs/h1.log",
+      "note": "ABORT: first settle implementation aborted takeoff because the sparse MAVLink DISTANCE_SENSOR stream never met the 2-sample window. Fixed by tolerant windowing + best-effort settle (kept as evidence).",
+      "mission_completed": false,
+      "legacy_sidecar_evidence_verified": false,
+      "landing": {
+        "auto_land_while_armed_seen": true,
+        "disarm_t_sim": 57.392,
+        "land_detector_at_disarm": true,
+        "armed_duration_sim_s": 34.468
+      },
+      "disarmed": true,
+      "auto_land_seen": true,
+      "config_altitude_m": 1.0,
+      "hover_sim_s": null,
+      "hover_gt_agl_m": {},
+      "position_coverage": {
+        "hover": {
+          "est_samples": null,
+          "gt_samples": null,
+          "max_est_sample_gap_s": null,
+          "max_gt_sample_gap_s": null,
+          "est_local_xy_z_valid": null,
+          "est_reset_in_window": null
+        },
+        "square": {
+          "est_samples": null,
+          "gt_samples": null,
+          "max_est_sample_gap_s": null,
+          "max_gt_sample_gap_s": null,
+          "est_local_xy_z_valid": null,
+          "est_reset_in_window": null
+        }
+      },
+      "hover_gt_max_from_start_m": null,
+      "hover_gt_max_vs_command_m": null,
+      "hover_est_max_vs_command_m": null,
+      "hover_rmse_est_vs_gt_m": null,
+      "gt_takeoff_to_hover_start_xy_m": null,
+      "square_gt_cross_track_max_m": null,
+      "square_gt_loop_closure_m": null,
+      "square_gt_corners_within_0_50m": null,
+      "square_commanded_corners": null,
+      "fusion": {
+        "hover": {},
+        "square": {}
+      },
+      "fused_denominators": {
+        "hover": {
+          "optical_flow": {
+            "active": null,
+            "samples": null
+          },
+          "range_height": {
+            "active": null,
+            "samples": null
+          }
+        },
+        "square": {
+          "optical_flow": {
+            "active": null,
+            "samples": null
+          },
+          "range_height": {
+            "active": null,
+            "samples": null
+          }
+        }
+      },
+      "yaw_gate": {
+        "span_8s_deg": 2.9036636352539062,
+        "yaw_at_ground_deg": 80.01594543457031
+      },
+      "range_anchor": null,
+      "rtf_by_phase": {},
+      "rtf_overall": 0.381,
+      "px4_sha": "6ea3539157ca358c70a515878b77077af7d4611d",
+      "px4_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4
+      },
+      "runtime_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "EKF2_MAG_TYPE": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4,
+        "COM_OF_LOSS_T": 1.0,
+        "NAV_DLL_ACT": 2,
+        "SDLOG_MODE": 1
+      },
+      "artifacts": {
+        "ulg": "sim/evidence/m4_flight_logs/proto_20261209_171123.ulg",
+        "json": "sim/evidence/m4_flight_logs/proto_20261209_171123.json",
+        "csv": "sim/evidence/m4_flight_logs/proto_20261209_171123.csv"
+      },
+      "artifact_sha256": {
+        "ulg": "dc5d4c92b20eecb5861084fd7809e216d1ab6fb451fe093b3ed4f97c04c7601c",
+        "json": "770bd4910a35b1f09cb364948432a6afd9eb435ced19461fc3227b7de53b36dc",
+        "csv": "a505beff04dfafc0aed52c17e3684c08165c84941caeeb3d5b947df5db656258"
+      },
+      "hover_audit_errors": [
+        "Missing exact hover start/end marker; phase unverified"
+      ],
+      "square_audit_errors": [
+        "Missing exact square start/end marker; phase unverified"
+      ],
+      "hover_gt_agl_all_in_band": false,
+      "hover_30s_gt_start_drift_legacy_window": false,
+      "hover_30s_horizontal_demonstrated": false,
+      "hover_30s_full_kpi_demonstrated": false,
+      "square_command_4of4_verified": false,
+      "evidence_verified": false
+    },
+    {
+      "attempt": 3,
+      "label": "h2",
+      "run_id": "20261209_172001",
+      "mode": "headless",
+      "batch": "pilot",
+      "status": "completed",
+      "abort_reason": null,
+      "gate_exit": 0,
+      "mission_exit": 0,
+      "console_log": "evidence/m4_logs/h2.log",
+      "note": "PILOT: tolerant range settle but before the best-effort fallback; AGL median 0.9807 m (below band).",
+      "mission_completed": true,
+      "legacy_sidecar_evidence_verified": true,
+      "landing": {
+        "auto_land_while_armed_seen": true,
+        "disarm_t_sim": 118.828,
+        "land_detector_at_disarm": true,
+        "armed_duration_sim_s": 97.92
+      },
+      "disarmed": true,
+      "auto_land_seen": true,
+      "config_altitude_m": 1.0,
+      "hover_sim_s": 30.0,
+      "hover_gt_agl_m": {
+        "min": 0.9625179711729288,
+        "median": 0.9806999806314707,
+        "max": 0.9832378569990396
+      },
+      "position_coverage": {
+        "hover": {
+          "est_samples": 3751,
+          "gt_samples": 1500,
+          "max_est_sample_gap_s": 0.008000000000009777,
+          "max_gt_sample_gap_s": 0.036000000000001364,
+          "est_local_xy_z_valid": true,
+          "est_reset_in_window": {
+            "xy_reset_counter": false,
+            "z_reset_counter": false
+          }
+        },
+        "square": {
+          "est_samples": 5883,
+          "gt_samples": 2353,
+          "max_est_sample_gap_s": 0.020000000000010232,
+          "max_gt_sample_gap_s": 0.036000000000001364,
+          "est_local_xy_z_valid": true,
+          "est_reset_in_window": {
+            "xy_reset_counter": false,
+            "z_reset_counter": false
+          }
+        }
+      },
+      "hover_gt_max_from_start_m": 0.06184510807407709,
+      "hover_gt_max_vs_command_m": 0.15950335606795216,
+      "hover_est_max_vs_command_m": 0.0657600485673225,
+      "hover_rmse_est_vs_gt_m": 0.0037405251574771695,
+      "gt_takeoff_to_hover_start_xy_m": 0.09774459261976579,
+      "square_gt_cross_track_max_m": 0.1753100256125133,
+      "square_gt_loop_closure_m": 0.015093862240609606,
+      "square_gt_corners_within_0_50m": 4,
+      "square_commanded_corners": 4,
+      "fusion": {
+        "hover": {
+          "cs_opt_flow": 100.0,
+          "cs_rng_hgt": 100.0,
+          "cs_gnss_pos": 0.0,
+          "cs_ev_pos": 0.0,
+          "optical_flow": 100.0,
+          "range_height": 100.0
+        },
+        "square": {
+          "cs_opt_flow": 100.0,
+          "cs_rng_hgt": 100.0,
+          "cs_gnss_pos": 0.0,
+          "cs_ev_pos": 0.0,
+          "optical_flow": 100.0,
+          "range_height": 100.0
+        }
+      },
+      "fused_denominators": {
+        "hover": {
+          "optical_flow": {
+            "active": 1500,
+            "samples": 1500
+          },
+          "range_height": {
+            "active": 1500,
+            "samples": 1500
+          }
+        },
+        "square": {
+          "optical_flow": {
+            "active": 2353,
+            "samples": 2353
+          },
+          "range_height": {
+            "active": 2354,
+            "samples": 2354
+          }
+        }
+      },
+      "yaw_gate": {
+        "span_8s_deg": 0.032440185546875,
+        "yaw_at_ground_deg": 83.70298767089844
+      },
+      "range_anchor": {
+        "applied": true,
+        "ground_range_m": 0.17000000178813934,
+        "agl_at_anchor_m": 0.9699999690055847,
+        "z_shift_m": -0.030000030994415283,
+        "trim_m": 0.0,
+        "settle_error": "Rangefinder AGL did not settle at the commanded height"
+      },
+      "rtf_by_phase": {
+        "square": 0.4
+      },
+      "rtf_overall": 0.401,
+      "px4_sha": "6ea3539157ca358c70a515878b77077af7d4611d",
+      "px4_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4
+      },
+      "runtime_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "EKF2_MAG_TYPE": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4,
+        "COM_OF_LOSS_T": 1.0,
+        "NAV_DLL_ACT": 2,
+        "SDLOG_MODE": 1
+      },
+      "artifacts": {
+        "ulg": "sim/evidence/m4_flight_logs/proto_20261209_172001.ulg",
+        "json": "sim/evidence/m4_flight_logs/proto_20261209_172001.json",
+        "csv": "sim/evidence/m4_flight_logs/proto_20261209_172001.csv"
+      },
+      "artifact_sha256": {
+        "ulg": "afed1c8bb4710e05fa8a8ebc65598f2401daee09cac51e9b8c17cc1915640949",
+        "json": "ba0be1a42793ac00110204a9c653f14f20db84271bfce90b955bfb78fb568c05",
+        "csv": "039aea468f0017efba173a065c396e64d014b9bf7da51398dba19fcf227443ea"
+      },
+      "hover_audit_errors": [
+        "phase CSV clock invalid: backdated marker or phase start gap >0.25 s"
+      ],
+      "square_audit_errors": [],
+      "hover_timing": {
+        "marker_valid": false,
+        "previous_phase_last_sample_sim_s": 49.076,
+        "first_phase_setpoint_sim_s": 49.076,
+        "first_phase_setpoint_to_end_sim_s": 15.0
+      },
+      "hover_max_fused_gap_s": {
+        "optical_flow": 0.030000000000001137,
+        "range_height": 0.020000000000010232
+      },
+      "square_timing": {
+        "marker_valid": true,
+        "previous_phase_last_sample_sim_s": 64.076,
+        "first_phase_setpoint_sim_s": 64.076,
+        "first_phase_setpoint_to_end_sim_s": 47.072
+      },
+      "square_max_fused_gap_s": {
+        "optical_flow": 0.04000000000000625,
+        "range_height": 0.020002000000005182
+      },
+      "hover_gt_rmse_vs_command_m": 0.15152131969456395,
+      "hover_gt_p95_vs_command_m": 0.15931022676330994,
+      "command_centre_gt_takeoff_offset_m": 0.09774459261976579,
+      "hover_gt_max_abs_xy_vs_command_m": [
+        0.03687671571969985,
+        0.15568397940548695
+      ],
+      "square_gt_vs_command_max_m": 0.1454275250569228,
+      "square_gt_vs_command_rmse_m": 0.06829995531705392,
+      "square_start_command_offset_m": 0.15666085767598018,
+      "square_gt_command_corner_errors_m": [
+        0.13919425877011166,
+        0.04507874746805849,
+        0.09222879191613347,
+        0.16705519518067266
+      ],
+      "square_gt_command_corners_within_0_50m": 4,
+      "square_gt_corners_rel_m": [
+        [
+          -0.003332918634017315,
+          0.0031553467114766587
+        ],
+        [
+          1.909762019167344,
+          -0.08703214476505913
+        ],
+        [
+          1.9960035346448421,
+          1.8197471598784127
+        ],
+        [
+          0.08092879528800645,
+          1.9249522348244983
+        ],
+        [
+          -0.013109850386778518,
+          0.007480407754580198
+        ]
+      ],
+      "square_gt_sides_m": [
+        1.9152,
+        1.9087,
+        1.918,
+        1.9198
+      ],
+      "hover_gt_agl_all_in_band": false,
+      "hover_30s_gt_start_drift_legacy_window": true,
+      "hover_30s_horizontal_demonstrated": false,
+      "hover_30s_full_kpi_demonstrated": false,
+      "square_command_4of4_verified": true,
+      "evidence_verified": false
+    },
+    {
+      "attempt": 4,
+      "label": "h3",
+      "run_id": "20261209_173115",
+      "mode": "headless",
+      "batch": "formal-headless",
+      "status": "completed",
+      "abort_reason": null,
+      "gate_exit": 0,
+      "mission_exit": 0,
+      "console_log": "evidence/m4_logs/h3.log",
+      "note": "",
+      "mission_completed": true,
+      "legacy_sidecar_evidence_verified": true,
+      "landing": {
+        "auto_land_while_armed_seen": true,
+        "disarm_t_sim": 120.052,
+        "land_detector_at_disarm": true,
+        "armed_duration_sim_s": 97.636
+      },
+      "disarmed": true,
+      "auto_land_seen": true,
+      "config_altitude_m": 1.0,
+      "hover_sim_s": 30.0,
+      "hover_gt_agl_m": {
+        "min": 0.9870316091924906,
+        "median": 1.0064596179872751,
+        "max": 1.0082286063581705
+      },
+      "position_coverage": {
+        "hover": {
+          "est_samples": 3750,
+          "gt_samples": 1500,
+          "max_est_sample_gap_s": 0.015999999999998238,
+          "max_gt_sample_gap_s": 0.020000000000010232,
+          "est_local_xy_z_valid": true,
+          "est_reset_in_window": {
+            "xy_reset_counter": false,
+            "z_reset_counter": false
+          }
+        },
+        "square": {
+          "est_samples": 5879,
+          "gt_samples": 2352,
+          "max_est_sample_gap_s": 0.01999999999999602,
+          "max_gt_sample_gap_s": 0.020000000000010232,
+          "est_local_xy_z_valid": true,
+          "est_reset_in_window": {
+            "xy_reset_counter": false,
+            "z_reset_counter": false
+          }
+        }
+      },
+      "hover_gt_max_from_start_m": 0.038409198893895755,
+      "hover_gt_max_vs_command_m": 0.12749145033696954,
+      "hover_est_max_vs_command_m": 0.03981711934499932,
+      "hover_rmse_est_vs_gt_m": 0.0035983873844760822,
+      "gt_takeoff_to_hover_start_xy_m": 0.11321241941621056,
+      "square_gt_cross_track_max_m": 0.17231083214282994,
+      "square_gt_loop_closure_m": 0.03246058843055984,
+      "square_gt_corners_within_0_50m": 4,
+      "square_commanded_corners": 4,
+      "fusion": {
+        "hover": {
+          "cs_opt_flow": 100.0,
+          "cs_rng_hgt": 100.0,
+          "cs_gnss_pos": 0.0,
+          "cs_ev_pos": 0.0,
+          "optical_flow": 100.0,
+          "range_height": 100.0
+        },
+        "square": {
+          "cs_opt_flow": 100.0,
+          "cs_rng_hgt": 100.0,
+          "cs_gnss_pos": 0.0,
+          "cs_ev_pos": 0.0,
+          "optical_flow": 100.0,
+          "range_height": 100.0
+        }
+      },
+      "fused_denominators": {
+        "hover": {
+          "optical_flow": {
+            "active": 1500,
+            "samples": 1500
+          },
+          "range_height": {
+            "active": 1500,
+            "samples": 1500
+          }
+        },
+        "square": {
+          "optical_flow": {
+            "active": 2352,
+            "samples": 2352
+          },
+          "range_height": {
+            "active": 2352,
+            "samples": 2352
+          }
+        }
+      },
+      "yaw_gate": {
+        "span_8s_deg": 0.08826446533203125,
+        "yaw_at_ground_deg": 90.69771575927734
+      },
+      "range_anchor": {
+        "applied": true,
+        "ground_range_m": 0.17000000178813934,
+        "agl_at_anchor_m": 0.949999988079071,
+        "z_shift_m": -0.050000011920928955,
+        "trim_m": 0.0,
+        "settle_error": "Rangefinder AGL did not settle at the commanded height"
+      },
+      "rtf_by_phase": {
+        "square": 0.385
+      },
+      "rtf_overall": 0.409,
+      "px4_sha": "6ea3539157ca358c70a515878b77077af7d4611d",
+      "px4_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4
+      },
+      "runtime_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "EKF2_MAG_TYPE": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4,
+        "COM_OF_LOSS_T": 1.0,
+        "NAV_DLL_ACT": 2,
+        "SDLOG_MODE": 1
+      },
+      "artifacts": {
+        "ulg": "sim/evidence/m4_flight_logs/proto_20261209_173115.ulg",
+        "json": "sim/evidence/m4_flight_logs/proto_20261209_173115.json",
+        "csv": "sim/evidence/m4_flight_logs/proto_20261209_173115.csv"
+      },
+      "artifact_sha256": {
+        "ulg": "99de4419aff9e5735fd8b5492a90bb98f554f6929e3470de36b908ff13ba667e",
+        "json": "b2eab42415588200ac6584fa9b1ad88c54a31e650cf4a747327112ebf8481e1f",
+        "csv": "b6b0696a7a9ac4edee99af029d5bac7986cffd0a92a4b1e19c49dcfc6759cf5d"
+      },
+      "hover_audit_errors": [
+        "phase CSV clock invalid: backdated marker or phase start gap >0.25 s"
+      ],
+      "square_audit_errors": [],
+      "hover_timing": {
+        "marker_valid": false,
+        "previous_phase_last_sample_sim_s": 55.192,
+        "first_phase_setpoint_sim_s": 55.192,
+        "first_phase_setpoint_to_end_sim_s": 10.0
+      },
+      "hover_max_fused_gap_s": {
+        "optical_flow": 0.030001000000005718,
+        "range_height": 0.0200010000000006
+      },
+      "square_timing": {
+        "marker_valid": true,
+        "previous_phase_last_sample_sim_s": 65.192,
+        "first_phase_setpoint_sim_s": 65.192,
+        "first_phase_setpoint_to_end_sim_s": 47.036
+      },
+      "square_max_fused_gap_s": {
+        "optical_flow": 0.03999999999999204,
+        "range_height": 0.02000199999999097
+      },
+      "hover_gt_rmse_vs_command_m": 0.12435225430449423,
+      "hover_gt_p95_vs_command_m": 0.12718866983265278,
+      "command_centre_gt_takeoff_offset_m": 0.11321241941621056,
+      "hover_gt_max_abs_xy_vs_command_m": [
+        0.05409444123506546,
+        0.12483295054587161
+      ],
+      "square_gt_vs_command_max_m": 0.12813882529735565,
+      "square_gt_vs_command_rmse_m": 0.0596438429768887,
+      "square_start_command_offset_m": 0.12600481613533965,
+      "square_gt_command_corner_errors_m": [
+        0.07775187333200718,
+        0.053506162019157845,
+        0.13632852753976832,
+        0.1168773113373146
+      ],
+      "square_gt_command_corners_within_0_50m": 4,
+      "square_gt_corners_rel_m": [
+        [
+          -0.001405975967645641,
+          -0.0006593436002731295
+        ],
+        [
+          1.9075795024633408,
+          -0.0834175460040569
+        ],
+        [
+          2.003920468688011,
+          1.8320924490690231
+        ],
+        [
+          0.10746995806694029,
+          1.9057803124189374
+        ],
+        [
+          0.02647948265075683,
+          -0.018775697052478862
+        ]
+      ],
+      "square_gt_sides_m": [
+        1.9108,
+        1.9179,
+        1.8979,
+        1.9263
+      ],
+      "hover_gt_agl_all_in_band": false,
+      "hover_30s_gt_start_drift_legacy_window": true,
+      "hover_30s_horizontal_demonstrated": false,
+      "hover_30s_full_kpi_demonstrated": false,
+      "square_command_4of4_verified": true,
+      "evidence_verified": false
+    },
+    {
+      "attempt": 5,
+      "label": "h4",
+      "run_id": "20261209_173900",
+      "mode": "headless",
+      "batch": "formal-headless",
+      "status": "completed",
+      "abort_reason": null,
+      "gate_exit": 0,
+      "mission_exit": 0,
+      "console_log": "evidence/m4_logs/h4.log",
+      "note": "",
+      "mission_completed": true,
+      "legacy_sidecar_evidence_verified": true,
+      "landing": {
+        "auto_land_while_armed_seen": true,
+        "disarm_t_sim": 119.448,
+        "land_detector_at_disarm": true,
+        "armed_duration_sim_s": 97.724
+      },
+      "disarmed": true,
+      "auto_land_seen": true,
+      "config_altitude_m": 1.0,
+      "hover_sim_s": 30.04,
+      "hover_gt_agl_m": {
+        "min": 1.0099610034376383,
+        "median": 1.0283678118139505,
+        "max": 1.0298928562551737
+      },
+      "position_coverage": {
+        "hover": {
+          "est_samples": 3752,
+          "gt_samples": 1503,
+          "max_est_sample_gap_s": 0.015999999999998238,
+          "max_gt_sample_gap_s": 0.020000000000010232,
+          "est_local_xy_z_valid": true,
+          "est_reset_in_window": {
+            "xy_reset_counter": false,
+            "z_reset_counter": false
+          }
+        },
+        "square": {
+          "est_samples": 5882,
+          "gt_samples": 2355,
+          "max_est_sample_gap_s": 0.016000000000005343,
+          "max_gt_sample_gap_s": 0.027999999999991587,
+          "est_local_xy_z_valid": true,
+          "est_reset_in_window": {
+            "xy_reset_counter": false,
+            "z_reset_counter": false
+          }
+        }
+      },
+      "hover_gt_max_from_start_m": 0.08814084302495791,
+      "hover_gt_max_vs_command_m": 0.1093850195938716,
+      "hover_est_max_vs_command_m": 0.08927610670573062,
+      "hover_rmse_est_vs_gt_m": 0.00349930551842808,
+      "gt_takeoff_to_hover_start_xy_m": 0.1093850195938716,
+      "square_gt_cross_track_max_m": 0.15137025341391563,
+      "square_gt_loop_closure_m": 0.031467050093298726,
+      "square_gt_corners_within_0_50m": 4,
+      "square_commanded_corners": 4,
+      "fusion": {
+        "hover": {
+          "cs_opt_flow": 100.0,
+          "cs_rng_hgt": 100.0,
+          "cs_gnss_pos": 0.0,
+          "cs_ev_pos": 0.0,
+          "optical_flow": 100.0,
+          "range_height": 100.0
+        },
+        "square": {
+          "cs_opt_flow": 100.0,
+          "cs_rng_hgt": 100.0,
+          "cs_gnss_pos": 0.0,
+          "cs_ev_pos": 0.0,
+          "optical_flow": 100.0,
+          "range_height": 100.0
+        }
+      },
+      "fused_denominators": {
+        "hover": {
+          "optical_flow": {
+            "active": 1502,
+            "samples": 1502
+          },
+          "range_height": {
+            "active": 1502,
+            "samples": 1502
+          }
+        },
+        "square": {
+          "optical_flow": {
+            "active": 2354,
+            "samples": 2354
+          },
+          "range_height": {
+            "active": 2355,
+            "samples": 2355
+          }
+        }
+      },
+      "yaw_gate": {
+        "span_8s_deg": 0.04683685302734375,
+        "yaw_at_ground_deg": 93.69837188720703
+      },
+      "range_anchor": {
+        "applied": true,
+        "ground_range_m": 0.17000000178813934,
+        "agl_at_anchor_m": 0.9249999821186066,
+        "z_shift_m": -0.07500001788139343,
+        "trim_m": 0.0,
+        "settle_error": "Rangefinder AGL did not settle at the commanded height"
+      },
+      "rtf_by_phase": {
+        "square": 0.403
+      },
+      "rtf_overall": 0.431,
+      "px4_sha": "6ea3539157ca358c70a515878b77077af7d4611d",
+      "px4_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4
+      },
+      "runtime_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "EKF2_MAG_TYPE": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4,
+        "COM_OF_LOSS_T": 1.0,
+        "NAV_DLL_ACT": 2,
+        "SDLOG_MODE": 1
+      },
+      "artifacts": {
+        "ulg": "sim/evidence/m4_flight_logs/proto_20261209_173900.ulg",
+        "json": "sim/evidence/m4_flight_logs/proto_20261209_173900.json",
+        "csv": "sim/evidence/m4_flight_logs/proto_20261209_173900.csv"
+      },
+      "artifact_sha256": {
+        "ulg": "f588ed189e957178a8f8b657bcb5a1b136eff67ebc9c5ea544540502c9ebfde3",
+        "json": "33a818d2500a8a22465d2a18d3ede8ef10c75194fd92da29063f071d23cec7f5",
+        "csv": "b69d08ca4ebae92ad0316795cbdf2b05766723e5933f7bc2719c222ea9981412"
+      },
+      "hover_audit_errors": [
+        "phase CSV clock invalid: backdated marker or phase start gap >0.25 s"
+      ],
+      "square_audit_errors": [],
+      "hover_timing": {
+        "marker_valid": false,
+        "previous_phase_last_sample_sim_s": 54.6,
+        "first_phase_setpoint_sim_s": 54.6,
+        "first_phase_setpoint_to_end_sim_s": 10.004
+      },
+      "hover_max_fused_gap_s": {
+        "optical_flow": 0.03999999999999204,
+        "range_height": 0.0200010000000006
+      },
+      "square_timing": {
+        "marker_valid": true,
+        "previous_phase_last_sample_sim_s": 64.604,
+        "first_phase_setpoint_sim_s": 64.604,
+        "first_phase_setpoint_to_end_sim_s": 47.088
+      },
+      "square_max_fused_gap_s": {
+        "optical_flow": 0.04000000000000625,
+        "range_height": 0.020002000000005182
+      },
+      "hover_gt_rmse_vs_command_m": 0.0879668324958648,
+      "hover_gt_p95_vs_command_m": 0.09664225537809451,
+      "command_centre_gt_takeoff_offset_m": 0.1093850195938716,
+      "hover_gt_max_abs_xy_vs_command_m": [
+        0.10723603516817093,
+        0.05623137577024663
+      ],
+      "square_gt_vs_command_max_m": 0.20548474787322246,
+      "square_gt_vs_command_rmse_m": 0.10187915199917348,
+      "square_start_command_offset_m": 0.08506241802841755,
+      "square_gt_command_corner_errors_m": [
+        0.17871958089701478,
+        0.21681983902103102,
+        0.14575359336148894,
+        0.07305426193832545
+      ],
+      "square_gt_command_corners_within_0_50m": 4,
+      "square_gt_corners_rel_m": [
+        [
+          -0.0005459487438201904,
+          -0.0008898787200450897
+        ],
+        [
+          1.919523037970066,
+          -0.04868790283799171
+        ],
+        [
+          1.993638314306736,
+          1.8490639068186283
+        ],
+        [
+          0.10084186643362045,
+          1.9117815591394902
+        ],
+        [
+          0.029843979328870784,
+          -0.009975577145814929
+        ]
+      ],
+      "square_gt_sides_m": [
+        1.9207,
+        1.8992,
+        1.8938,
+        1.9231
+      ],
+      "hover_gt_agl_all_in_band": true,
+      "hover_30s_gt_start_drift_legacy_window": true,
+      "hover_30s_horizontal_demonstrated": false,
+      "hover_30s_full_kpi_demonstrated": false,
+      "square_command_4of4_verified": true,
+      "evidence_verified": false
+    },
+    {
+      "attempt": 6,
+      "label": "h5",
+      "run_id": "20261209_174346",
+      "mode": "headless",
+      "batch": "failed",
+      "status": "aborted",
+      "abort_reason": "PRECHECK: RuntimeError: PX4 readiness or stable EKF yaw estimate not reached",
+      "gate_exit": 0,
+      "mission_exit": 1,
+      "console_log": "evidence/m4_logs/h5.log",
+      "note": "ABORT by the new pre-arm EKF yaw gate: yaw estimate drifted -4.7 deg/s on the ground (gyro-z bias 0.0627 rad/s), so the mission refused to arm. Gate behaving as designed.",
+      "mission_completed": false,
+      "legacy_sidecar_evidence_verified": false,
+      "landing": {
+        "auto_land_while_armed_seen": false,
+        "disarm_t_sim": null,
+        "land_detector_at_disarm": false,
+        "armed_duration_sim_s": null
+      },
+      "disarmed": false,
+      "auto_land_seen": false,
+      "config_altitude_m": 1.0,
+      "hover_sim_s": null,
+      "hover_gt_agl_m": {},
+      "position_coverage": {
+        "hover": {
+          "est_samples": null,
+          "gt_samples": null,
+          "max_est_sample_gap_s": null,
+          "max_gt_sample_gap_s": null,
+          "est_local_xy_z_valid": null,
+          "est_reset_in_window": null
+        },
+        "square": {
+          "est_samples": null,
+          "gt_samples": null,
+          "max_est_sample_gap_s": null,
+          "max_gt_sample_gap_s": null,
+          "est_local_xy_z_valid": null,
+          "est_reset_in_window": null
+        }
+      },
+      "hover_gt_max_from_start_m": null,
+      "hover_gt_max_vs_command_m": null,
+      "hover_est_max_vs_command_m": null,
+      "hover_rmse_est_vs_gt_m": null,
+      "gt_takeoff_to_hover_start_xy_m": null,
+      "square_gt_cross_track_max_m": null,
+      "square_gt_loop_closure_m": null,
+      "square_gt_corners_within_0_50m": null,
+      "square_commanded_corners": null,
+      "fusion": {
+        "hover": {},
+        "square": {}
+      },
+      "fused_denominators": {
+        "hover": {
+          "optical_flow": {
+            "active": null,
+            "samples": null
+          },
+          "range_height": {
+            "active": null,
+            "samples": null
+          }
+        },
+        "square": {
+          "optical_flow": {
+            "active": null,
+            "samples": null
+          },
+          "range_height": {
+            "active": null,
+            "samples": null
+          }
+        }
+      },
+      "yaw_gate": {
+        "span_8s_deg": null,
+        "yaw_at_ground_deg": null
+      },
+      "range_anchor": null,
+      "rtf_by_phase": {},
+      "rtf_overall": null,
+      "px4_sha": "6ea3539157ca358c70a515878b77077af7d4611d",
+      "px4_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4
+      },
+      "runtime_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "EKF2_MAG_TYPE": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4,
+        "COM_OF_LOSS_T": 1.0,
+        "NAV_DLL_ACT": 2,
+        "SDLOG_MODE": 1
+      },
+      "artifacts": {
+        "ulg": "sim/evidence/m4_flight_logs/proto_20261209_174346.ulg",
+        "json": "sim/evidence/m4_flight_logs/proto_20261209_174346.json",
+        "csv": "sim/evidence/m4_flight_logs/proto_20261209_174346.csv"
+      },
+      "artifact_sha256": {
+        "ulg": "9374a20564cfe030203af508e1ae991074f1d515006fd385035729e764fc7775",
+        "json": "8c819c2bcd16a87dc51790996b6014df069f1ef58d04e20b20e863dbf8f7aa02",
+        "csv": "f3d19ba10081c841bdaa3b77258fa496ded813300606674c1d887c0b599ef523"
+      },
+      "hover_audit_errors": [
+        "Missing exact hover start/end marker; phase unverified"
+      ],
+      "square_audit_errors": [
+        "Missing exact square start/end marker; phase unverified"
+      ],
+      "hover_gt_agl_all_in_band": false,
+      "hover_30s_gt_start_drift_legacy_window": false,
+      "hover_30s_horizontal_demonstrated": false,
+      "hover_30s_full_kpi_demonstrated": false,
+      "square_command_4of4_verified": false,
+      "evidence_verified": false
+    },
+    {
+      "attempt": 7,
+      "label": "h6",
+      "run_id": "20261209_174858",
+      "mode": "headless",
+      "batch": "formal-headless",
+      "status": "completed",
+      "abort_reason": null,
+      "gate_exit": 0,
+      "mission_exit": 0,
+      "console_log": "evidence/m4_logs/h6.log",
+      "note": "",
+      "mission_completed": true,
+      "legacy_sidecar_evidence_verified": true,
+      "landing": {
+        "auto_land_while_armed_seen": true,
+        "disarm_t_sim": 117.144,
+        "land_detector_at_disarm": true,
+        "armed_duration_sim_s": 97.656
+      },
+      "disarmed": true,
+      "auto_land_seen": true,
+      "config_altitude_m": 1.0,
+      "hover_sim_s": 30.02,
+      "hover_gt_agl_m": {
+        "min": 0.8593209329992533,
+        "median": 1.035938197746873,
+        "max": 1.0378789249807596
+      },
+      "position_coverage": {
+        "hover": {
+          "est_samples": 3747,
+          "gt_samples": 1501,
+          "max_est_sample_gap_s": 0.03999999999999915,
+          "max_gt_sample_gap_s": 0.036000000000001364,
+          "est_local_xy_z_valid": true,
+          "est_reset_in_window": {
+            "xy_reset_counter": false,
+            "z_reset_counter": false
+          }
+        },
+        "square": {
+          "est_samples": 5862,
+          "gt_samples": 2355,
+          "max_est_sample_gap_s": 0.031999999999996476,
+          "max_gt_sample_gap_s": 0.036000000000001364,
+          "est_local_xy_z_valid": true,
+          "est_reset_in_window": {
+            "xy_reset_counter": false,
+            "z_reset_counter": false
+          }
+        }
+      },
+      "hover_gt_max_from_start_m": 0.049003586097715796,
+      "hover_gt_max_vs_command_m": 0.060481334179163494,
+      "hover_est_max_vs_command_m": 0.044174638019592025,
+      "hover_rmse_est_vs_gt_m": 0.005260630568570285,
+      "gt_takeoff_to_hover_start_xy_m": 0.019800937539833797,
+      "square_gt_cross_track_max_m": 0.19010308347642435,
+      "square_gt_loop_closure_m": 0.07894503411418377,
+      "square_gt_corners_within_0_50m": 4,
+      "square_commanded_corners": 4,
+      "fusion": {
+        "hover": {
+          "cs_opt_flow": 100.0,
+          "cs_rng_hgt": 100.0,
+          "cs_gnss_pos": 0.0,
+          "cs_ev_pos": 0.0,
+          "optical_flow": 100.0,
+          "range_height": 100.0
+        },
+        "square": {
+          "cs_opt_flow": 100.0,
+          "cs_rng_hgt": 100.0,
+          "cs_gnss_pos": 0.0,
+          "cs_ev_pos": 0.0,
+          "optical_flow": 100.0,
+          "range_height": 100.0
+        }
+      },
+      "fused_denominators": {
+        "hover": {
+          "optical_flow": {
+            "active": 1500,
+            "samples": 1500
+          },
+          "range_height": {
+            "active": 1500,
+            "samples": 1500
+          }
+        },
+        "square": {
+          "optical_flow": {
+            "active": 2353,
+            "samples": 2353
+          },
+          "range_height": {
+            "active": 2355,
+            "samples": 2355
+          }
+        }
+      },
+      "yaw_gate": {
+        "span_8s_deg": 0.1009979248046875,
+        "yaw_at_ground_deg": 91.80921936035156
+      },
+      "range_anchor": {
+        "applied": true,
+        "ground_range_m": 0.17000000178813934,
+        "agl_at_anchor_m": 0.9199999570846558,
+        "z_shift_m": -0.08000004291534424,
+        "trim_m": 0.0,
+        "settle_error": "Rangefinder AGL did not settle at the commanded height"
+      },
+      "rtf_by_phase": {
+        "square": 0.441
+      },
+      "rtf_overall": 0.436,
+      "px4_sha": "6ea3539157ca358c70a515878b77077af7d4611d",
+      "px4_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4
+      },
+      "runtime_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "EKF2_MAG_TYPE": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4,
+        "COM_OF_LOSS_T": 1.0,
+        "NAV_DLL_ACT": 2,
+        "SDLOG_MODE": 1
+      },
+      "artifacts": {
+        "ulg": "sim/evidence/m4_flight_logs/proto_20261209_174858.ulg",
+        "json": "sim/evidence/m4_flight_logs/proto_20261209_174858.json",
+        "csv": "sim/evidence/m4_flight_logs/proto_20261209_174858.csv"
+      },
+      "artifact_sha256": {
+        "ulg": "369fec0a7f9aa441aa3d997a8b438c4262deed656c3a55fc1341eb7d03a33dab",
+        "json": "1277d752803fbbf5234769a59119dcd3f384ca66bf094e9636dec5c92a3cef17",
+        "csv": "aead09f1cfe9b0d32c75bfa87721e6063076354427b0bc3f902fd55cd23b1a72"
+      },
+      "hover_audit_errors": [
+        "phase CSV clock invalid: backdated marker or phase start gap >0.25 s"
+      ],
+      "square_audit_errors": [],
+      "hover_timing": {
+        "marker_valid": false,
+        "previous_phase_last_sample_sim_s": 52.264,
+        "first_phase_setpoint_sim_s": 52.264,
+        "first_phase_setpoint_to_end_sim_s": 9.996
+      },
+      "hover_max_fused_gap_s": {
+        "optical_flow": 0.03999999999999915,
+        "range_height": 0.03999999999999915
+      },
+      "square_timing": {
+        "marker_valid": true,
+        "previous_phase_last_sample_sim_s": 62.26,
+        "first_phase_setpoint_sim_s": 62.26,
+        "first_phase_setpoint_to_end_sim_s": 47.084
+      },
+      "square_max_fused_gap_s": {
+        "optical_flow": 0.04000000000000625,
+        "range_height": 0.020016999999995733
+      },
+      "hover_gt_rmse_vs_command_m": 0.052627415407084085,
+      "hover_gt_p95_vs_command_m": 0.06000823794886406,
+      "command_centre_gt_takeoff_offset_m": 0.019800937539833797,
+      "hover_gt_max_abs_xy_vs_command_m": [
+        0.045004740357398994,
+        0.040724843753898496
+      ],
+      "square_gt_vs_command_max_m": 0.17298185824004375,
+      "square_gt_vs_command_rmse_m": 0.07105331044265141,
+      "square_start_command_offset_m": 0.04451039492918598,
+      "square_gt_command_corner_errors_m": [
+        0.0719581931116883,
+        0.16975419595926583,
+        0.11769250054100729,
+        0.03807716443697058
+      ],
+      "square_gt_command_corners_within_0_50m": 4,
+      "square_gt_corners_rel_m": [
+        [
+          -0.0012857496738433866,
+          0.03045593760907632
+        ],
+        [
+          1.8928491525352,
+          -0.045641122385859614
+        ],
+        [
+          1.9068037442862988,
+          1.8213207904249429
+        ],
+        [
+          0.0072820395231246796,
+          1.8755844060331581
+        ],
+        [
+          -0.061885333433747296,
+          -0.04901554770767698
+        ]
+      ],
+      "square_gt_sides_m": [
+        1.8957,
+        1.867,
+        1.9003,
+        1.9258
+      ],
+      "hover_gt_agl_all_in_band": false,
+      "hover_30s_gt_start_drift_legacy_window": true,
+      "hover_30s_horizontal_demonstrated": false,
+      "hover_30s_full_kpi_demonstrated": false,
+      "square_command_4of4_verified": true,
+      "evidence_verified": false
+    },
+    {
+      "attempt": 8,
+      "label": "g1",
+      "run_id": null,
+      "mode": "gui",
+      "batch": "failed",
+      "status": "no_mission",
+      "abort_reason": null,
+      "gate_exit": 1,
+      "mission_exit": 99,
+      "console_log": "evidence/m4_logs/g1.log",
+      "note": "EKF gate failed FAIL before mission: server EGL init picked /dev/dri/card2 (NVIDIA) inside the container and the sensors render thread segfaulted. Fix: map only the Intel nodes /dev/dri/card1 + renderD128 (used by g2-g4).",
+      "mission_completed": false,
+      "evidence_verified": false,
+      "hover_30s_horizontal_demonstrated": false,
+      "hover_30s_full_kpi_demonstrated": false,
+      "square_command_4of4_verified": false
+    },
+    {
+      "attempt": 9,
+      "label": "g2",
+      "run_id": "20261209_180736",
+      "mode": "gui",
+      "batch": "formal-gui",
+      "status": "completed",
+      "abort_reason": null,
+      "gate_exit": 0,
+      "mission_exit": 0,
+      "console_log": "evidence/m4_logs/g2.log",
+      "note": "",
+      "mission_completed": true,
+      "legacy_sidecar_evidence_verified": true,
+      "landing": {
+        "auto_land_while_armed_seen": true,
+        "disarm_t_sim": 162.688,
+        "land_detector_at_disarm": true,
+        "armed_duration_sim_s": 98.308
+      },
+      "disarmed": true,
+      "auto_land_seen": true,
+      "config_altitude_m": 1.0,
+      "hover_sim_s": 30.024,
+      "hover_gt_agl_m": {
+        "min": 0.9949523154646158,
+        "median": 1.0342749897390604,
+        "max": 1.035517269745469
+      },
+      "position_coverage": {
+        "hover": {
+          "est_samples": 3734,
+          "gt_samples": 1502,
+          "max_est_sample_gap_s": 0.02400000000000091,
+          "max_gt_sample_gap_s": 0.04000000000000625,
+          "est_local_xy_z_valid": true,
+          "est_reset_in_window": {
+            "xy_reset_counter": false,
+            "z_reset_counter": false
+          }
+        },
+        "square": {
+          "est_samples": 5875,
+          "gt_samples": 2361,
+          "max_est_sample_gap_s": 0.02400000000000091,
+          "max_gt_sample_gap_s": 0.04000000000000625,
+          "est_local_xy_z_valid": true,
+          "est_reset_in_window": {
+            "xy_reset_counter": false,
+            "z_reset_counter": false
+          }
+        }
+      },
+      "hover_gt_max_from_start_m": 0.06512823270817643,
+      "hover_gt_max_vs_command_m": 0.11120210223085857,
+      "hover_est_max_vs_command_m": 0.06342516226973183,
+      "hover_rmse_est_vs_gt_m": 0.0036675866957781105,
+      "gt_takeoff_to_hover_start_xy_m": 0.06437312201268106,
+      "square_gt_cross_track_max_m": 0.16840839385986328,
+      "square_gt_loop_closure_m": 0.05092594367286032,
+      "square_gt_corners_within_0_50m": 4,
+      "square_commanded_corners": 4,
+      "fusion": {
+        "hover": {
+          "cs_opt_flow": 100.0,
+          "cs_rng_hgt": 100.0,
+          "cs_gnss_pos": 0.0,
+          "cs_ev_pos": 0.0,
+          "optical_flow": 100.0,
+          "range_height": 100.0
+        },
+        "square": {
+          "cs_opt_flow": 100.0,
+          "cs_rng_hgt": 100.0,
+          "cs_gnss_pos": 0.0,
+          "cs_ev_pos": 0.0,
+          "optical_flow": 99.91514637250742,
+          "range_height": 100.0
+        }
+      },
+      "fused_denominators": {
+        "hover": {
+          "optical_flow": {
+            "active": 1497,
+            "samples": 1497
+          },
+          "range_height": {
+            "active": 1501,
+            "samples": 1501
+          }
+        },
+        "square": {
+          "optical_flow": {
+            "active": 2355,
+            "samples": 2357
+          },
+          "range_height": {
+            "active": 2360,
+            "samples": 2360
+          }
+        }
+      },
+      "yaw_gate": {
+        "span_8s_deg": 0.00930023193359375,
+        "yaw_at_ground_deg": 93.24105072021484
+      },
+      "range_anchor": {
+        "applied": true,
+        "ground_range_m": 0.17000000178813934,
+        "agl_at_anchor_m": 0.9300000071525574,
+        "z_shift_m": -0.06999999284744263,
+        "trim_m": 0.0,
+        "settle_error": "Rangefinder AGL did not settle at the commanded height"
+      },
+      "rtf_by_phase": {
+        "square": 0.951
+      },
+      "rtf_overall": 0.973,
+      "px4_sha": "6ea3539157ca358c70a515878b77077af7d4611d",
+      "px4_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4
+      },
+      "runtime_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "EKF2_MAG_TYPE": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4,
+        "COM_OF_LOSS_T": 1.0,
+        "NAV_DLL_ACT": 2,
+        "SDLOG_MODE": 1
+      },
+      "artifacts": {
+        "ulg": "sim/evidence/m4_flight_logs/proto_20261209_180736.ulg",
+        "json": "sim/evidence/m4_flight_logs/proto_20261209_180736.json",
+        "csv": "sim/evidence/m4_flight_logs/proto_20261209_180736.csv"
+      },
+      "artifact_sha256": {
+        "ulg": "fcc61d43185ad2f0d564cc126a8781994c0061d72702ed53c93bb8a04b4304b2",
+        "json": "364e71c3eb0406f3f1ea8ac79487e7c0b68bfee95e6a310e5dd9daca458427c5",
+        "csv": "93359d4df2d0d04dd8dafae5e142063ef3f2e7c1914947740bb93f1fcbb66ecf"
+      },
+      "hover_audit_errors": [
+        "phase CSV clock invalid: backdated marker or phase start gap >0.25 s"
+      ],
+      "square_audit_errors": [],
+      "hover_timing": {
+        "marker_valid": false,
+        "previous_phase_last_sample_sim_s": 97.604,
+        "first_phase_setpoint_sim_s": 97.604,
+        "first_phase_setpoint_to_end_sim_s": 9.996
+      },
+      "hover_max_fused_gap_s": {
+        "optical_flow": 0.04000100000000373,
+        "range_height": 0.03200099999999395
+      },
+      "square_timing": {
+        "marker_valid": true,
+        "previous_phase_last_sample_sim_s": 107.6,
+        "first_phase_setpoint_sim_s": 107.632,
+        "first_phase_setpoint_to_end_sim_s": 47.18
+      },
+      "square_max_fused_gap_s": {
+        "optical_flow": 0.040002000000015414,
+        "range_height": 0.03999999999999204
+      },
+      "hover_gt_rmse_vs_command_m": 0.10293176453493227,
+      "hover_gt_p95_vs_command_m": 0.110760859440398,
+      "command_centre_gt_takeoff_offset_m": 0.06437312201268106,
+      "hover_gt_max_abs_xy_vs_command_m": [
+        0.07010192424058914,
+        0.0871447250381354
+      ],
+      "square_gt_vs_command_max_m": 0.1602441519498825,
+      "square_gt_vs_command_rmse_m": 0.06699404388880394,
+      "square_start_command_offset_m": 0.1050260190114512,
+      "square_gt_command_corner_errors_m": [
+        0.023603941162356708,
+        0.10894979930007075,
+        0.16316096125004045,
+        0.09188453885003264
+      ],
+      "square_gt_command_corners_within_0_50m": 4,
+      "square_gt_corners_rel_m": [
+        [
+          0.0030094742774963434,
+          0.008812603354454052
+        ],
+        [
+          1.9095362439751624,
+          -0.07508219098672272
+        ],
+        [
+          1.9940314307808875,
+          1.829602813720703
+        ],
+        [
+          0.0952012732625008,
+          1.9070780515670775
+        ],
+        [
+          0.018290013074874822,
+          -0.04752817228436467
+        ]
+      ],
+      "square_gt_sides_m": [
+        1.9084,
+        1.9066,
+        1.9004,
+        1.9561
+      ],
+      "hover_gt_agl_all_in_band": false,
+      "hover_30s_gt_start_drift_legacy_window": true,
+      "hover_30s_horizontal_demonstrated": false,
+      "hover_30s_full_kpi_demonstrated": false,
+      "square_command_4of4_verified": true,
+      "evidence_verified": false
+    },
+    {
+      "attempt": 10,
+      "label": "g3",
+      "run_id": "20261209_181236",
+      "mode": "gui",
+      "batch": "formal-gui",
+      "status": "completed",
+      "abort_reason": null,
+      "gate_exit": 0,
+      "mission_exit": 0,
+      "console_log": "evidence/m4_logs/g3.log",
+      "note": "",
+      "mission_completed": true,
+      "legacy_sidecar_evidence_verified": true,
+      "landing": {
+        "auto_land_while_armed_seen": true,
+        "disarm_t_sim": 161.796,
+        "land_detector_at_disarm": true,
+        "armed_duration_sim_s": 97.444
+      },
+      "disarmed": true,
+      "auto_land_seen": true,
+      "config_altitude_m": 1.0,
+      "hover_sim_s": 30.0,
+      "hover_gt_agl_m": {
+        "min": 1.0394595209509134,
+        "median": 1.0574218574911356,
+        "max": 1.0583750549703836
+      },
+      "position_coverage": {
+        "hover": {
+          "est_samples": 3731,
+          "gt_samples": 1500,
+          "max_est_sample_gap_s": 0.02400000000000091,
+          "max_gt_sample_gap_s": 0.04000000000000625,
+          "est_local_xy_z_valid": true,
+          "est_reset_in_window": {
+            "xy_reset_counter": false,
+            "z_reset_counter": false
+          }
+        },
+        "square": {
+          "est_samples": 5861,
+          "gt_samples": 2359,
+          "max_est_sample_gap_s": 0.027999999999991587,
+          "max_gt_sample_gap_s": 0.03999999999999204,
+          "est_local_xy_z_valid": true,
+          "est_reset_in_window": {
+            "xy_reset_counter": false,
+            "z_reset_counter": false
+          }
+        }
+      },
+      "hover_gt_max_from_start_m": 0.04386742338645253,
+      "hover_gt_max_vs_command_m": 0.12939604471894817,
+      "hover_est_max_vs_command_m": 0.024795939166368398,
+      "hover_rmse_est_vs_gt_m": 0.009963619253720975,
+      "gt_takeoff_to_hover_start_xy_m": 0.12860381195990508,
+      "square_gt_cross_track_max_m": 0.18818357288837428,
+      "square_gt_loop_closure_m": 0.026372064934191686,
+      "square_gt_corners_within_0_50m": 4,
+      "square_commanded_corners": 4,
+      "fusion": {
+        "hover": {
+          "cs_opt_flow": 100.0,
+          "cs_rng_hgt": 100.0,
+          "cs_gnss_pos": 0.0,
+          "cs_ev_pos": 0.0,
+          "optical_flow": 100.0,
+          "range_height": 100.0
+        },
+        "square": {
+          "cs_opt_flow": 100.0,
+          "cs_rng_hgt": 100.0,
+          "cs_gnss_pos": 0.0,
+          "cs_ev_pos": 0.0,
+          "optical_flow": 100.0,
+          "range_height": 100.0
+        }
+      },
+      "fused_denominators": {
+        "hover": {
+          "optical_flow": {
+            "active": 1499,
+            "samples": 1499
+          },
+          "range_height": {
+            "active": 1501,
+            "samples": 1501
+          }
+        },
+        "square": {
+          "optical_flow": {
+            "active": 2352,
+            "samples": 2352
+          },
+          "range_height": {
+            "active": 2359,
+            "samples": 2359
+          }
+        }
+      },
+      "yaw_gate": {
+        "span_8s_deg": 0.00876617431640625,
+        "yaw_at_ground_deg": 92.43553924560547
+      },
+      "range_anchor": {
+        "applied": true,
+        "ground_range_m": 0.17000000178813934,
+        "agl_at_anchor_m": 0.8949999809265137,
+        "z_shift_m": -0.10500001907348633,
+        "trim_m": 0.0,
+        "settle_error": "Rangefinder AGL did not settle at the commanded height"
+      },
+      "rtf_by_phase": {
+        "square": 0.95
+      },
+      "rtf_overall": 0.974,
+      "px4_sha": "6ea3539157ca358c70a515878b77077af7d4611d",
+      "px4_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4
+      },
+      "runtime_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "EKF2_MAG_TYPE": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4,
+        "COM_OF_LOSS_T": 1.0,
+        "NAV_DLL_ACT": 2,
+        "SDLOG_MODE": 1
+      },
+      "artifacts": {
+        "ulg": "sim/evidence/m4_flight_logs/proto_20261209_181236.ulg",
+        "json": "sim/evidence/m4_flight_logs/proto_20261209_181236.json",
+        "csv": "sim/evidence/m4_flight_logs/proto_20261209_181236.csv"
+      },
+      "artifact_sha256": {
+        "ulg": "5a83657b88cea94970ae27a6a7d5f79d12b79d5b731bb3b12cb3e0932e790787",
+        "json": "4949633a8ffbcd02c778ba9f3e9668fb1fc43483a49bbf9c0ac410a57f8b62f9",
+        "csv": "0ffc18bafe11fba17d0064ffbdaf9a460b727ced23a74930a7dd64fce10b4a1c"
+      },
+      "hover_audit_errors": [
+        "phase CSV clock invalid: backdated marker or phase start gap >0.25 s"
+      ],
+      "square_audit_errors": [],
+      "hover_timing": {
+        "marker_valid": false,
+        "previous_phase_last_sample_sim_s": 96.928,
+        "first_phase_setpoint_sim_s": 96.928,
+        "first_phase_setpoint_to_end_sim_s": 9.96
+      },
+      "hover_max_fused_gap_s": {
+        "optical_flow": 0.04000000000000625,
+        "range_height": 0.03200200000000564
+      },
+      "square_timing": {
+        "marker_valid": true,
+        "previous_phase_last_sample_sim_s": 106.888,
+        "first_phase_setpoint_sim_s": 106.888,
+        "first_phase_setpoint_to_end_sim_s": 47.168
+      },
+      "square_max_fused_gap_s": {
+        "optical_flow": 0.04000199999998699,
+        "range_height": 0.028001999999986538
+      },
+      "hover_gt_rmse_vs_command_m": 0.10375113863574029,
+      "hover_gt_p95_vs_command_m": 0.11909274533709482,
+      "command_centre_gt_takeoff_offset_m": 0.12860381195990508,
+      "hover_gt_max_abs_xy_vs_command_m": [
+        0.10766253620386124,
+        0.07261092217119967
+      ],
+      "square_gt_vs_command_max_m": 0.16849756240844727,
+      "square_gt_vs_command_rmse_m": 0.08040299756955285,
+      "square_start_command_offset_m": 0.103597025155764,
+      "square_gt_command_corner_errors_m": [
+        0.17666038423303418,
+        0.15789555624859644,
+        0.047965387040928585,
+        0.08560066858586776
+      ],
+      "square_gt_command_corners_within_0_50m": 4,
+      "square_gt_corners_rel_m": [
+        [
+          0.00228215605020525,
+          -0.009504608809947974
+        ],
+        [
+          1.9087991431355475,
+          -0.0774449482560158
+        ],
+        [
+          1.9907766535878182,
+          1.8131639927625658
+        ],
+        [
+          0.07478894945234062,
+          1.8932209342718125
+        ],
+        [
+          0.006091035902500194,
+          -0.025659015774726755
+        ]
+      ],
+      "square_gt_sides_m": [
+        1.9077,
+        1.8924,
+        1.9177,
+        1.9201
+      ],
+      "hover_gt_agl_all_in_band": true,
+      "hover_30s_gt_start_drift_legacy_window": true,
+      "hover_30s_horizontal_demonstrated": false,
+      "hover_30s_full_kpi_demonstrated": false,
+      "square_command_4of4_verified": true,
+      "evidence_verified": false
+    },
+    {
+      "attempt": 11,
+      "label": "g4",
+      "run_id": "20261209_181539",
+      "mode": "gui",
+      "batch": "formal-gui",
+      "status": "completed",
+      "abort_reason": null,
+      "gate_exit": 0,
+      "mission_exit": 0,
+      "console_log": "evidence/m4_logs/g4.log",
+      "note": "",
+      "mission_completed": true,
+      "legacy_sidecar_evidence_verified": true,
+      "landing": {
+        "auto_land_while_armed_seen": true,
+        "disarm_t_sim": 162.388,
+        "land_detector_at_disarm": true,
+        "armed_duration_sim_s": 98.016
+      },
+      "disarmed": true,
+      "auto_land_seen": true,
+      "config_altitude_m": 1.0,
+      "hover_sim_s": 30.004,
+      "hover_gt_agl_m": {
+        "min": 1.0096878949552774,
+        "median": 1.0483669582754374,
+        "max": 1.0543340984731913
+      },
+      "position_coverage": {
+        "hover": {
+          "est_samples": 3726,
+          "gt_samples": 1501,
+          "max_est_sample_gap_s": 0.02400000000000091,
+          "max_gt_sample_gap_s": 0.04000000000000625,
+          "est_local_xy_z_valid": true,
+          "est_reset_in_window": {
+            "xy_reset_counter": false,
+            "z_reset_counter": false
+          }
+        },
+        "square": {
+          "est_samples": 5870,
+          "gt_samples": 2362,
+          "max_est_sample_gap_s": 0.02400000000000091,
+          "max_gt_sample_gap_s": 0.03999999999999204,
+          "est_local_xy_z_valid": true,
+          "est_reset_in_window": {
+            "xy_reset_counter": false,
+            "z_reset_counter": false
+          }
+        }
+      },
+      "hover_gt_max_from_start_m": 0.058318282973250625,
+      "hover_gt_max_vs_command_m": 0.13602407689128984,
+      "hover_est_max_vs_command_m": 0.05558350201016984,
+      "hover_rmse_est_vs_gt_m": 0.0038209611897316617,
+      "gt_takeoff_to_hover_start_xy_m": 0.07772809128207582,
+      "square_gt_cross_track_max_m": 0.166899885237217,
+      "square_gt_loop_closure_m": 0.03724520005684498,
+      "square_gt_corners_within_0_50m": 4,
+      "square_commanded_corners": 4,
+      "fusion": {
+        "hover": {
+          "cs_opt_flow": 100.0,
+          "cs_rng_hgt": 100.0,
+          "cs_gnss_pos": 0.0,
+          "cs_ev_pos": 0.0,
+          "optical_flow": 100.0,
+          "range_height": 100.0
+        },
+        "square": {
+          "cs_opt_flow": 100.0,
+          "cs_rng_hgt": 100.0,
+          "cs_gnss_pos": 0.0,
+          "cs_ev_pos": 0.0,
+          "optical_flow": 99.87261146496816,
+          "range_height": 100.0
+        }
+      },
+      "fused_denominators": {
+        "hover": {
+          "optical_flow": {
+            "active": 1497,
+            "samples": 1497
+          },
+          "range_height": {
+            "active": 1500,
+            "samples": 1500
+          }
+        },
+        "square": {
+          "optical_flow": {
+            "active": 2352,
+            "samples": 2355
+          },
+          "range_height": {
+            "active": 2362,
+            "samples": 2362
+          }
+        }
+      },
+      "yaw_gate": {
+        "span_8s_deg": 0.0093536376953125,
+        "yaw_at_ground_deg": 87.70195770263672
+      },
+      "range_anchor": {
+        "applied": true,
+        "ground_range_m": 0.17000000178813934,
+        "agl_at_anchor_m": 0.9149999618530273,
+        "z_shift_m": -0.08500003814697266,
+        "trim_m": 0.0,
+        "settle_error": "Rangefinder AGL did not settle at the commanded height"
+      },
+      "rtf_by_phase": {
+        "square": 0.948
+      },
+      "rtf_overall": 0.967,
+      "px4_sha": "6ea3539157ca358c70a515878b77077af7d4611d",
+      "px4_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4
+      },
+      "runtime_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "EKF2_MAG_TYPE": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4,
+        "COM_OF_LOSS_T": 1.0,
+        "NAV_DLL_ACT": 2,
+        "SDLOG_MODE": 1
+      },
+      "artifacts": {
+        "ulg": "sim/evidence/m4_flight_logs/proto_20261209_181539.ulg",
+        "json": "sim/evidence/m4_flight_logs/proto_20261209_181539.json",
+        "csv": "sim/evidence/m4_flight_logs/proto_20261209_181539.csv"
+      },
+      "artifact_sha256": {
+        "ulg": "fefee051493cb72fe4b5ef6f66d2e0e56e2ede9febef4c37232427752f841168",
+        "json": "b14a008c09e496d2a0bf627fdd77c62b64391fbe4297a9e42049b56c41f177ba",
+        "csv": "4e61f65d5b9c32d3bb56efe9ba830485ec2030039c8085e496e3a4956b9d68ad"
+      },
+      "hover_audit_errors": [
+        "phase CSV clock invalid: backdated marker or phase start gap >0.25 s"
+      ],
+      "square_audit_errors": [],
+      "hover_timing": {
+        "marker_valid": false,
+        "previous_phase_last_sample_sim_s": 97.312,
+        "first_phase_setpoint_sim_s": 97.312,
+        "first_phase_setpoint_to_end_sim_s": 10.004
+      },
+      "hover_max_fused_gap_s": {
+        "optical_flow": 0.0400020000000012,
+        "range_height": 0.031999999999996476
+      },
+      "square_timing": {
+        "marker_valid": true,
+        "previous_phase_last_sample_sim_s": 107.316,
+        "first_phase_setpoint_sim_s": 107.316,
+        "first_phase_setpoint_to_end_sim_s": 47.236
+      },
+      "square_max_fused_gap_s": {
+        "optical_flow": 0.04000199999998699,
+        "range_height": 0.03200000000001069
+      },
+      "hover_gt_rmse_vs_command_m": 0.1271755593969308,
+      "hover_gt_p95_vs_command_m": 0.1352128230553772,
+      "command_centre_gt_takeoff_offset_m": 0.07772809128207582,
+      "hover_gt_max_abs_xy_vs_command_m": [
+        0.10877002775669098,
+        0.08415276558550631
+      ],
+      "square_gt_vs_command_max_m": 0.23092378675937653,
+      "square_gt_vs_command_rmse_m": 0.10162994850833813,
+      "square_start_command_offset_m": 0.1302437376219299,
+      "square_gt_command_corner_errors_m": [
+        0.0449890790092607,
+        0.15784156017585046,
+        0.2292392320514628,
+        0.15758032039993308
+      ],
+      "square_gt_command_corners_within_0_50m": 4,
+      "square_gt_corners_rel_m": [
+        [
+          0.0034105360507964977,
+          0.004479233920574158
+        ],
+        [
+          1.939047884941101,
+          -0.0688755748793483
+        ],
+        [
+          2.029542279243469,
+          1.8411611184477805
+        ],
+        [
+          0.12316412031650531,
+          1.903885231912136
+        ],
+        [
+          0.036431360244750965,
+          -0.007743443548679382
+        ]
+      ],
+      "square_gt_sides_m": [
+        1.937,
+        1.9122,
+        1.9074,
+        1.9136
+      ],
+      "hover_gt_agl_all_in_band": true,
+      "hover_30s_gt_start_drift_legacy_window": true,
+      "hover_30s_horizontal_demonstrated": false,
+      "hover_30s_full_kpi_demonstrated": false,
+      "square_command_4of4_verified": true,
+      "evidence_verified": false
+    },
+    {
+      "attempt": 12,
+      "label": "audit-pilot-h1",
+      "run_id": "20261209_184943",
+      "mode": "headless",
+      "batch": "audit-pilot",
+      "status": "aborted",
+      "abort_reason": "TAKEOFF: RuntimeError: TAKEOFF: altitude divergence 1.1442 m",
+      "gate_exit": 0,
+      "mission_exit": 1,
+      "console_log": "evidence/m4_logs/audit-pilot-h1.log",
+      "note": "",
+      "mission_completed": false,
+      "legacy_sidecar_evidence_verified": false,
+      "landing": {
+        "auto_land_while_armed_seen": true,
+        "disarm_t_sim": 30.932,
+        "land_detector_at_disarm": true,
+        "armed_duration_sim_s": 8.004
+      },
+      "disarmed": true,
+      "auto_land_seen": true,
+      "config_altitude_m": 1.2,
+      "hover_sim_s": null,
+      "hover_gt_agl_m": {},
+      "position_coverage": {
+        "hover": {
+          "est_samples": null,
+          "gt_samples": null,
+          "max_est_sample_gap_s": null,
+          "max_gt_sample_gap_s": null,
+          "est_local_xy_z_valid": null,
+          "est_reset_in_window": null
+        },
+        "square": {
+          "est_samples": null,
+          "gt_samples": null,
+          "max_est_sample_gap_s": null,
+          "max_gt_sample_gap_s": null,
+          "est_local_xy_z_valid": null,
+          "est_reset_in_window": null
+        }
+      },
+      "hover_gt_max_from_start_m": null,
+      "hover_gt_max_vs_command_m": null,
+      "hover_est_max_vs_command_m": null,
+      "hover_rmse_est_vs_gt_m": null,
+      "gt_takeoff_to_hover_start_xy_m": null,
+      "square_gt_cross_track_max_m": null,
+      "square_gt_loop_closure_m": null,
+      "square_gt_corners_within_0_50m": null,
+      "square_commanded_corners": null,
+      "fusion": {
+        "hover": {},
+        "square": {}
+      },
+      "fused_denominators": {
+        "hover": {
+          "optical_flow": {
+            "active": null,
+            "samples": null
+          },
+          "range_height": {
+            "active": null,
+            "samples": null
+          }
+        },
+        "square": {
+          "optical_flow": {
+            "active": null,
+            "samples": null
+          },
+          "range_height": {
+            "active": null,
+            "samples": null
+          }
+        }
+      },
+      "yaw_gate": {
+        "span_8s_deg": 0.03730010986328125,
+        "yaw_at_ground_deg": 91.8754653930664
+      },
+      "range_anchor": {
+        "applied": false,
+        "ground_range_m": 0.17
+      },
+      "rtf_by_phase": {},
+      "rtf_overall": 0.403,
+      "px4_sha": "6ea3539157ca358c70a515878b77077af7d4611d",
+      "px4_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4
+      },
+      "runtime_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "EKF2_MAG_TYPE": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4,
+        "COM_OF_LOSS_T": 1.0,
+        "NAV_DLL_ACT": 2,
+        "SDLOG_MODE": 1
+      },
+      "artifacts": {
+        "ulg": "sim/evidence/m4_flight_logs/proto_20261209_184943.ulg",
+        "json": "sim/evidence/m4_flight_logs/proto_20261209_184943.json",
+        "csv": "sim/evidence/m4_flight_logs/proto_20261209_184943.csv"
+      },
+      "artifact_sha256": {
+        "ulg": "f893a96bde8d8ab8ef43aa8f7b56fad35b224827842bf199e7327838abbfe232",
+        "json": "f8d426aa201f90042567a2344f0b40231cf42e4ea574fc59d393238f5a8c8dc8",
+        "csv": "a3f1e1a1febc78ba4809b478d50199239351642f2c010b2ab2ef08bf0794351c"
+      },
+      "hover_audit_errors": [
+        "Missing exact hover start/end marker; phase unverified"
+      ],
+      "square_audit_errors": [
+        "Missing exact square start/end marker; phase unverified"
+      ],
+      "hover_gt_agl_all_in_band": false,
+      "hover_30s_gt_start_drift_legacy_window": false,
+      "hover_30s_horizontal_demonstrated": false,
+      "hover_30s_full_kpi_demonstrated": false,
+      "square_command_4of4_verified": false,
+      "evidence_verified": false
+    },
+    {
+      "attempt": 13,
+      "label": "audit-pilot-h2",
+      "run_id": "20261209_185235",
+      "mode": "headless",
+      "batch": "audit-pilot",
+      "status": "aborted",
+      "abort_reason": "PRECHECK: RuntimeError: PX4 readiness, stable EKF yaw, or downward range not confirmed",
+      "gate_exit": 0,
+      "mission_exit": 1,
+      "console_log": "evidence/m4_logs/audit-pilot-h2.log",
+      "note": "",
+      "mission_completed": false,
+      "legacy_sidecar_evidence_verified": false,
+      "landing": {
+        "auto_land_while_armed_seen": false,
+        "disarm_t_sim": null,
+        "land_detector_at_disarm": false,
+        "armed_duration_sim_s": null
+      },
+      "disarmed": false,
+      "auto_land_seen": false,
+      "config_altitude_m": 1.2,
+      "hover_sim_s": null,
+      "hover_gt_agl_m": {},
+      "position_coverage": {
+        "hover": {
+          "est_samples": null,
+          "gt_samples": null,
+          "max_est_sample_gap_s": null,
+          "max_gt_sample_gap_s": null,
+          "est_local_xy_z_valid": null,
+          "est_reset_in_window": null
+        },
+        "square": {
+          "est_samples": null,
+          "gt_samples": null,
+          "max_est_sample_gap_s": null,
+          "max_gt_sample_gap_s": null,
+          "est_local_xy_z_valid": null,
+          "est_reset_in_window": null
+        }
+      },
+      "hover_gt_max_from_start_m": null,
+      "hover_gt_max_vs_command_m": null,
+      "hover_est_max_vs_command_m": null,
+      "hover_rmse_est_vs_gt_m": null,
+      "gt_takeoff_to_hover_start_xy_m": null,
+      "square_gt_cross_track_max_m": null,
+      "square_gt_loop_closure_m": null,
+      "square_gt_corners_within_0_50m": null,
+      "square_commanded_corners": null,
+      "fusion": {
+        "hover": {},
+        "square": {}
+      },
+      "fused_denominators": {
+        "hover": {
+          "optical_flow": {
+            "active": null,
+            "samples": null
+          },
+          "range_height": {
+            "active": null,
+            "samples": null
+          }
+        },
+        "square": {
+          "optical_flow": {
+            "active": null,
+            "samples": null
+          },
+          "range_height": {
+            "active": null,
+            "samples": null
+          }
+        }
+      },
+      "yaw_gate": {
+        "span_8s_deg": null,
+        "yaw_at_ground_deg": null
+      },
+      "range_anchor": null,
+      "rtf_by_phase": {},
+      "rtf_overall": null,
+      "px4_sha": "6ea3539157ca358c70a515878b77077af7d4611d",
+      "px4_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4
+      },
+      "runtime_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "EKF2_MAG_TYPE": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4,
+        "COM_OF_LOSS_T": 1.0,
+        "NAV_DLL_ACT": 2,
+        "SDLOG_MODE": 1
+      },
+      "artifacts": {
+        "ulg": "sim/evidence/m4_flight_logs/proto_20261209_185235.ulg",
+        "json": "sim/evidence/m4_flight_logs/proto_20261209_185235.json",
+        "csv": "sim/evidence/m4_flight_logs/proto_20261209_185235.csv"
+      },
+      "artifact_sha256": {
+        "ulg": "54de2bda56083434e54169fa5af98934fa4128f384acec82f6153fe18513d662",
+        "json": "dbc58b8923b9ac6c25b53c4b39dfc069bc215ac2d917d98c779c37a0c56cd93d",
+        "csv": "f3d19ba10081c841bdaa3b77258fa496ded813300606674c1d887c0b599ef523"
+      },
+      "hover_audit_errors": [
+        "Missing exact hover start/end marker; phase unverified"
+      ],
+      "square_audit_errors": [
+        "Missing exact square start/end marker; phase unverified"
+      ],
+      "hover_gt_agl_all_in_band": false,
+      "hover_30s_gt_start_drift_legacy_window": false,
+      "hover_30s_horizontal_demonstrated": false,
+      "hover_30s_full_kpi_demonstrated": false,
+      "square_command_4of4_verified": false,
+      "evidence_verified": false
+    },
+    {
+      "attempt": 14,
+      "label": "audit-pilot-g1",
+      "run_id": "20261209_185649",
+      "mode": "gui",
+      "batch": "audit-pilot",
+      "status": "completed",
+      "abort_reason": null,
+      "gate_exit": 0,
+      "mission_exit": 0,
+      "console_log": "evidence/m4_logs/audit-pilot-g1.log",
+      "note": "",
+      "mission_completed": true,
+      "legacy_sidecar_evidence_verified": true,
+      "landing": {
+        "auto_land_while_armed_seen": true,
+        "disarm_t_sim": 163.952,
+        "land_detector_at_disarm": true,
+        "armed_duration_sim_s": 99.072
+      },
+      "disarmed": true,
+      "auto_land_seen": true,
+      "config_altitude_m": 1.2,
+      "hover_sim_s": 30.024,
+      "hover_gt_agl_m": {
+        "min": 1.1887209955602884,
+        "median": 1.228078180924058,
+        "max": 1.231833154335618
+      },
+      "position_coverage": {
+        "hover": {
+          "est_samples": 3731,
+          "gt_samples": 1502,
+          "max_est_sample_gap_s": 0.02400000000000091,
+          "max_gt_sample_gap_s": 0.04000000000000625,
+          "est_local_xy_z_valid": true,
+          "est_reset_in_window": {
+            "xy_reset_counter": false,
+            "z_reset_counter": false
+          }
+        },
+        "square": {
+          "est_samples": 5875,
+          "gt_samples": 2363,
+          "max_est_sample_gap_s": 0.020000000000010232,
+          "max_gt_sample_gap_s": 0.040000000000020464,
+          "est_local_xy_z_valid": true,
+          "est_reset_in_window": {
+            "xy_reset_counter": false,
+            "z_reset_counter": false
+          }
+        }
+      },
+      "hover_gt_max_from_start_m": 0.033116989076923016,
+      "hover_gt_max_vs_command_m": 0.13384084630644988,
+      "hover_est_max_vs_command_m": 0.03759397930734145,
+      "hover_rmse_est_vs_gt_m": 0.005288200071718776,
+      "gt_takeoff_to_hover_start_xy_m": 0.10364805838627333,
+      "square_gt_cross_track_max_m": 0.13777555525302887,
+      "square_gt_loop_closure_m": 0.019802324910885186,
+      "square_gt_corners_within_0_50m": 4,
+      "square_commanded_corners": 4,
+      "fusion": {
+        "hover": {
+          "cs_opt_flow": 100.0,
+          "cs_rng_hgt": 100.0,
+          "cs_gnss_pos": 0.0,
+          "cs_ev_pos": 0.0,
+          "optical_flow": 100.0,
+          "range_height": 100.0
+        },
+        "square": {
+          "cs_opt_flow": 100.0,
+          "cs_rng_hgt": 100.0,
+          "cs_gnss_pos": 0.0,
+          "cs_ev_pos": 0.0,
+          "optical_flow": 100.0,
+          "range_height": 100.0
+        }
+      },
+      "fused_denominators": {
+        "hover": {
+          "optical_flow": {
+            "active": 1499,
+            "samples": 1499
+          },
+          "range_height": {
+            "active": 1501,
+            "samples": 1501
+          }
+        },
+        "square": {
+          "optical_flow": {
+            "active": 2357,
+            "samples": 2357
+          },
+          "range_height": {
+            "active": 2363,
+            "samples": 2363
+          }
+        }
+      },
+      "yaw_gate": {
+        "span_8s_deg": 0.01346588134765625,
+        "yaw_at_ground_deg": 89.46568298339844
+      },
+      "range_anchor": {
+        "applied": true,
+        "ground_range_m": 0.17,
+        "agl_at_anchor_m": 1.1300000000000001,
+        "ekf_agl_at_anchor_m": 1.1759727597236633,
+        "z_shift_m": -0.06999999999999984,
+        "settled": true,
+        "agl_after_settle_m": 1.21
+      },
+      "rtf_by_phase": {
+        "hover": 0.992,
+        "square": 0.938
+      },
+      "rtf_overall": 0.974,
+      "px4_sha": "6ea3539157ca358c70a515878b77077af7d4611d",
+      "px4_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4
+      },
+      "runtime_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "EKF2_MAG_TYPE": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4,
+        "COM_OF_LOSS_T": 1.0,
+        "NAV_DLL_ACT": 2,
+        "SDLOG_MODE": 1
+      },
+      "artifacts": {
+        "ulg": "sim/evidence/m4_flight_logs/proto_20261209_185649.ulg",
+        "json": "sim/evidence/m4_flight_logs/proto_20261209_185649.json",
+        "csv": "sim/evidence/m4_flight_logs/proto_20261209_185649.csv"
+      },
+      "artifact_sha256": {
+        "ulg": "9a6d926a729aa8af497dce4b4db5a3020ef8a9d2cbe339ecd9d275f73f709e51",
+        "json": "66952bfc201040f73ea21eb3118e29e00df01a62ca05681d64a80140e8db382a",
+        "csv": "c4163c82f621c330b5e2f0d3a1f343caea315eee26fb20ad8493947597acf410"
+      },
+      "hover_audit_errors": [],
+      "square_audit_errors": [],
+      "hover_timing": {
+        "marker_valid": true,
+        "previous_phase_last_sample_sim_s": 78.288,
+        "first_phase_setpoint_sim_s": 78.328,
+        "first_phase_setpoint_to_end_sim_s": 30.024
+      },
+      "hover_max_fused_gap_s": {
+        "optical_flow": 0.04000100000000373,
+        "range_height": 0.02800200000000075
+      },
+      "square_timing": {
+        "marker_valid": true,
+        "previous_phase_last_sample_sim_s": 108.352,
+        "first_phase_setpoint_sim_s": 108.352,
+        "first_phase_setpoint_to_end_sim_s": 47.264
+      },
+      "square_max_fused_gap_s": {
+        "optical_flow": 0.04000199999998699,
+        "range_height": 0.028002999999998224
+      },
+      "hover_gt_rmse_vs_command_m": 0.12781872864591545,
+      "hover_gt_p95_vs_command_m": 0.13291443522338037,
+      "command_centre_gt_takeoff_offset_m": 0.10364805838627333,
+      "hover_gt_max_abs_xy_vs_command_m": [
+        0.019933061674237258,
+        0.13256208599957264
+      ],
+      "square_gt_vs_command_max_m": 0.12290616334828174,
+      "square_gt_vs_command_rmse_m": 0.0598577229665,
+      "square_start_command_offset_m": 0.1312912005055046,
+      "square_gt_command_corner_errors_m": [
+        0.07115667055644699,
+        0.04411788003935679,
+        0.14683233675602478,
+        0.1409728904330924
+      ],
+      "square_gt_command_corners_within_0_50m": 4,
+      "square_gt_corners_rel_m": [
+        [
+          -0.0009639831259846653,
+          -0.0012978725135326385
+        ],
+        [
+          1.9324656754732132,
+          -0.080016128718853
+        ],
+        [
+          2.026449254155159,
+          1.8625515550374985
+        ],
+        [
+          0.10694687515497206,
+          1.9484400838613507
+        ],
+        [
+          0.018822827935218785,
+          0.006150871515274187
+        ]
+      ],
+      "square_gt_sides_m": [
+        1.935,
+        1.9448,
+        1.9214,
+        1.9443
+      ],
+      "hover_gt_agl_all_in_band": true,
+      "hover_30s_gt_start_drift_legacy_window": true,
+      "hover_30s_horizontal_demonstrated": true,
+      "hover_30s_full_kpi_demonstrated": true,
+      "square_command_4of4_verified": true,
+      "evidence_verified": true
+    },
+    {
+      "attempt": 15,
+      "label": "audit-val-headless-1",
+      "run_id": "20261209_190111",
+      "mode": "headless",
+      "batch": "audit-validation-headless",
+      "status": "aborted",
+      "abort_reason": "TAKEOFF: RuntimeError: Implausible range anchor",
+      "gate_exit": 0,
+      "mission_exit": 1,
+      "console_log": "evidence/m4_logs/audit-val-headless-1.log",
+      "note": "",
+      "mission_completed": false,
+      "legacy_sidecar_evidence_verified": false,
+      "landing": {
+        "auto_land_while_armed_seen": true,
+        "disarm_t_sim": 59.548,
+        "land_detector_at_disarm": true,
+        "armed_duration_sim_s": 18.3
+      },
+      "disarmed": true,
+      "auto_land_seen": true,
+      "config_altitude_m": 1.2,
+      "hover_sim_s": null,
+      "hover_gt_agl_m": {},
+      "position_coverage": {
+        "hover": {
+          "est_samples": null,
+          "gt_samples": null,
+          "max_est_sample_gap_s": null,
+          "max_gt_sample_gap_s": null,
+          "est_local_xy_z_valid": null,
+          "est_reset_in_window": null
+        },
+        "square": {
+          "est_samples": null,
+          "gt_samples": null,
+          "max_est_sample_gap_s": null,
+          "max_gt_sample_gap_s": null,
+          "est_local_xy_z_valid": null,
+          "est_reset_in_window": null
+        }
+      },
+      "hover_gt_max_from_start_m": null,
+      "hover_gt_max_vs_command_m": null,
+      "hover_est_max_vs_command_m": null,
+      "hover_rmse_est_vs_gt_m": null,
+      "gt_takeoff_to_hover_start_xy_m": null,
+      "square_gt_cross_track_max_m": null,
+      "square_gt_loop_closure_m": null,
+      "square_gt_corners_within_0_50m": null,
+      "square_commanded_corners": null,
+      "fusion": {
+        "hover": {},
+        "square": {}
+      },
+      "fused_denominators": {
+        "hover": {
+          "optical_flow": {
+            "active": null,
+            "samples": null
+          },
+          "range_height": {
+            "active": null,
+            "samples": null
+          }
+        },
+        "square": {
+          "optical_flow": {
+            "active": null,
+            "samples": null
+          },
+          "range_height": {
+            "active": null,
+            "samples": null
+          }
+        }
+      },
+      "yaw_gate": {
+        "span_8s_deg": 2.89776611328125,
+        "yaw_at_ground_deg": 75.94953918457031
+      },
+      "range_anchor": {
+        "applied": false,
+        "ground_range_m": 0.17
+      },
+      "rtf_by_phase": {},
+      "rtf_overall": 0.429,
+      "px4_sha": "6ea3539157ca358c70a515878b77077af7d4611d",
+      "px4_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4
+      },
+      "runtime_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "EKF2_MAG_TYPE": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4,
+        "COM_OF_LOSS_T": 1.0,
+        "NAV_DLL_ACT": 2,
+        "SDLOG_MODE": 1
+      },
+      "artifacts": {
+        "ulg": "sim/evidence/m4_flight_logs/proto_20261209_190111.ulg",
+        "json": "sim/evidence/m4_flight_logs/proto_20261209_190111.json",
+        "csv": "sim/evidence/m4_flight_logs/proto_20261209_190111.csv"
+      },
+      "artifact_sha256": {
+        "ulg": "9df4066abcf0abc756380af4139db9c3175dff499e4dfd33871d70c972546b59",
+        "json": "f21f2e02e532d6cf2ff485fc441d14b195354a7c8018dd43dbec6d02488046fd",
+        "csv": "f4b8ae9d360bba295af72c7aef293c322e96da94c1362881d7f161592a288965"
+      },
+      "hover_audit_errors": [
+        "Missing exact hover start/end marker; phase unverified"
+      ],
+      "square_audit_errors": [
+        "Missing exact square start/end marker; phase unverified"
+      ],
+      "hover_gt_agl_all_in_band": false,
+      "hover_30s_gt_start_drift_legacy_window": false,
+      "hover_30s_horizontal_demonstrated": false,
+      "hover_30s_full_kpi_demonstrated": false,
+      "square_command_4of4_verified": false,
+      "evidence_verified": false
+    },
+    {
+      "attempt": 16,
+      "label": "audit-val-headless-2",
+      "run_id": "20261209_190313",
+      "mode": "headless",
+      "batch": "audit-validation-headless",
+      "status": "aborted",
+      "abort_reason": "Runner process killed during SQUARE_2X2 (parent termination); partial CSV only, no ULog/JSON sidecar -> not measurable",
+      "gate_exit": 0,
+      "mission_exit": null,
+      "console_log": "evidence/m4_logs/audit-val-headless-2.log",
+      "note": null,
+      "mission_completed": false,
+      "evidence_verified": false,
+      "hover_30s_horizontal_demonstrated": false,
+      "hover_30s_full_kpi_demonstrated": false,
+      "square_command_4of4_verified": false,
+      "audit_error": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/sim/evidence/m4_flight_logs/proto_20261209_190313.json'"
+    },
+    {
+      "attempt": 17,
+      "label": "audit-val-headless-3",
+      "run_id": null,
+      "mode": "headless",
+      "batch": "audit-validation-headless",
+      "status": "no_mission",
+      "abort_reason": "Orphan SITL boot: container n01-sitl started 02:06:48, parent killed before EKF gate/mission; stopped by audit (docker stop -t 15)",
+      "gate_exit": null,
+      "mission_exit": null,
+      "console_log": "evidence/m4_logs/audit-val-headless-3.log",
+      "note": null,
+      "mission_completed": false,
+      "evidence_verified": false,
+      "hover_30s_horizontal_demonstrated": false,
+      "hover_30s_full_kpi_demonstrated": false,
+      "square_command_4of4_verified": false
+    }
+  ],
+  "by_batch": {
+    "audit-pilot": {
+      "attempts": 3,
+      "runs": 3,
+      "completed": 1,
+      "aborted": 2,
+      "no_mission": 0,
+      "hover_30s_horizontal": 1,
+      "hover_30s_full_kpi": 1,
+      "square_4of4_gt": 1
+    },
+    "audit-validation-headless": {
+      "attempts": 3,
+      "runs": 2,
+      "completed": 0,
+      "aborted": 2,
+      "no_mission": 1,
+      "hover_30s_horizontal": 0,
+      "hover_30s_full_kpi": 0,
+      "square_4of4_gt": 0
+    },
+    "failed": {
+      "attempts": 3,
+      "runs": 2,
+      "completed": 0,
+      "aborted": 2,
+      "no_mission": 1,
+      "hover_30s_horizontal": 0,
+      "hover_30s_full_kpi": 0,
+      "square_4of4_gt": 0
+    },
+    "formal-gui": {
+      "attempts": 3,
+      "runs": 3,
+      "completed": 3,
+      "aborted": 0,
+      "no_mission": 0,
+      "hover_30s_horizontal": 0,
+      "hover_30s_full_kpi": 0,
+      "square_4of4_gt": 3
+    },
+    "formal-headless": {
+      "attempts": 3,
+      "runs": 3,
+      "completed": 3,
+      "aborted": 0,
+      "no_mission": 0,
+      "hover_30s_horizontal": 0,
+      "hover_30s_full_kpi": 0,
+      "square_4of4_gt": 3
+    },
+    "pilot": {
+      "attempts": 2,
+      "runs": 2,
+      "completed": 2,
+      "aborted": 0,
+      "no_mission": 0,
+      "hover_30s_horizontal": 1,
+      "hover_30s_full_kpi": 0,
+      "square_4of4_gt": 2
+    }
+  }
+}

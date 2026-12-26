@@ -1,0 +1,723 @@
+{
+  "schema_version": 2,
+  "scope": "M5 SITL nominal attempts; fixed 1.2 m configuration; faults separate",
+  "metric_notes": {
+    "hover_gt_max_from_start_m": "M3 metric: GT XY displacement from the GT hover-start point.",
+    "hover_gt_max_vs_command_m": "GT native timestamps plus endpoints; translate once at verified disarmed and landed anchor using GZBridge NED axes. Do not zero at hover; no fitted rotation.",
+    "altitude": "GT down at verified ground anchor minus GT down at every sample and both endpoints.",
+    "kpi_split": "Same exact validated >=30 s hover window; ground-anchored max XY radius <=0.50 m (proposed); full also requires GT AGL min>=1.0 and max<=1.5, no tolerance.",
+    "fusion": "Require bracketing samples, continuous corresponding flags, OFFBOARD and fused observation gaps <=0.25 s on timestamp_sample; GNSS/EV flags disabled. Fused sample counts shown separately on publication timestamps (legacy).",
+    "legacy_window": "Metrics on invalid historical marker spans are diagnostics, not KPI evidence."
+  },
+  "counts": {
+    "attempts": 3,
+    "runs": 3,
+    "completed": 3,
+    "aborted": 0,
+    "no_mission": 0,
+    "hover_30s_horizontal": 3,
+    "hover_30s_full_kpi": 3,
+    "square_4of4_gt": 3
+  },
+  "runs": [
+    {
+      "attempt": 1,
+      "label": "m5-h1",
+      "run_id": "20261226_085532",
+      "mode": "headless",
+      "batch": "m5-fixed-120",
+      "status": "completed",
+      "abort_reason": null,
+      "gate_exit": 0,
+      "mission_exit": 0,
+      "console_log": "evidence/m4_logs/m5-h1.log",
+      "note": "",
+      "mission_completed": true,
+      "legacy_sidecar_evidence_verified": true,
+      "landing": {
+        "auto_land_while_armed_seen": true,
+        "disarm_t_sim": 117.076,
+        "land_detector_at_disarm": true,
+        "armed_duration_sim_s": 99.3
+      },
+      "disarmed": true,
+      "auto_land_seen": true,
+      "config_altitude_m": 1.2,
+      "hover_sim_s": 30.008,
+      "hover_gt_agl_m": {
+        "min": 1.207333380356431,
+        "median": 1.226326460018754,
+        "max": 1.227386886253953
+      },
+      "position_coverage": {
+        "hover": {
+          "est_samples": 3751,
+          "gt_samples": 1500,
+          "max_est_sample_gap_s": 0.015999999999998238,
+          "max_gt_sample_gap_s": 0.036000000000001364,
+          "est_local_xy_z_valid": true,
+          "est_reset_in_window": {
+            "xy_reset_counter": false,
+            "z_reset_counter": false
+          }
+        },
+        "square": {
+          "est_samples": 5880,
+          "gt_samples": 2352,
+          "max_est_sample_gap_s": 0.008000000000009777,
+          "max_gt_sample_gap_s": 0.036000000000001364,
+          "est_local_xy_z_valid": true,
+          "est_reset_in_window": {
+            "xy_reset_counter": false,
+            "z_reset_counter": false
+          }
+        }
+      },
+      "hover_gt_max_from_start_m": 0.042793301045086975,
+      "hover_gt_max_vs_command_m": 0.13461450738703207,
+      "hover_est_max_vs_command_m": 0.05378649077306157,
+      "hover_rmse_est_vs_gt_m": 0.010736618037735502,
+      "gt_takeoff_to_hover_start_xy_m": 0.13461450738703207,
+      "square_gt_cross_track_max_m": 0.12623814176768056,
+      "square_gt_loop_closure_m": 0.014083574495101803,
+      "square_gt_corners_within_0_50m": 4,
+      "square_commanded_corners": 4,
+      "fusion": {
+        "hover": {
+          "cs_opt_flow": 100.0,
+          "cs_rng_hgt": 100.0,
+          "cs_gnss_pos": 0.0,
+          "cs_ev_pos": 0.0,
+          "optical_flow": 100.0,
+          "range_height": 100.0
+        },
+        "square": {
+          "cs_opt_flow": 100.0,
+          "cs_rng_hgt": 100.0,
+          "cs_gnss_pos": 0.0,
+          "cs_ev_pos": 0.0,
+          "optical_flow": 100.0,
+          "range_height": 100.0
+        }
+      },
+      "fused_denominators": {
+        "hover": {
+          "optical_flow": {
+            "active": 1500,
+            "samples": 1500
+          },
+          "range_height": {
+            "active": 1501,
+            "samples": 1501
+          }
+        },
+        "square": {
+          "optical_flow": {
+            "active": 2352,
+            "samples": 2352
+          },
+          "range_height": {
+            "active": 2352,
+            "samples": 2352
+          }
+        }
+      },
+      "yaw_gate": {
+        "span_8s_deg": 0.49720001220703125,
+        "yaw_at_ground_deg": 93.47844696044922
+      },
+      "range_anchor": {
+        "applied": true,
+        "ground_range_m": 0.17,
+        "agl_at_anchor_m": 1.12,
+        "ekf_agl_at_anchor_m": 1.1715373992919922,
+        "z_shift_m": -0.07999999999999985,
+        "settled": true,
+        "agl_after_settle_m": 1.21
+      },
+      "rtf_by_phase": {
+        "hover": 0.263,
+        "square": 0.21
+      },
+      "rtf_overall": 0.239,
+      "px4_sha": "6ea3539157ca358c70a515878b77077af7d4611d",
+      "px4_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4
+      },
+      "runtime_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "EKF2_MAG_TYPE": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4,
+        "COM_OF_LOSS_T": 1.0,
+        "NAV_DLL_ACT": 2,
+        "SDLOG_MODE": 1
+      },
+      "artifacts": {
+        "ulg": "sim/evidence/m4_flight_logs/proto_20261226_085532.ulg",
+        "json": "sim/evidence/m4_flight_logs/proto_20261226_085532.json",
+        "csv": "sim/evidence/m4_flight_logs/proto_20261226_085532.csv"
+      },
+      "artifact_sha256": {
+        "ulg": "a5f523f50c076dcb5253c3e55a238f4db2ed34c9a983226238cd16d253e9cf41",
+        "json": "df530cf64472a0e316258cbda0f26488b2f96648411185913977bd78579a6cdc",
+        "csv": "267d23adabf7577d7d17347f11873dca8638170bf4909ede767c029cdb437420"
+      },
+      "hover_audit_errors": [],
+      "square_audit_errors": [],
+      "hover_timing": {
+        "marker_valid": true,
+        "previous_phase_last_sample_sim_s": 31.676,
+        "first_phase_setpoint_sim_s": 31.708,
+        "first_phase_setpoint_to_end_sim_s": 30.008
+      },
+      "hover_max_fused_gap_s": {
+        "optical_flow": 0.030001000000005718,
+        "range_height": 0.0200010000000006
+      },
+      "square_timing": {
+        "marker_valid": true,
+        "previous_phase_last_sample_sim_s": 61.716,
+        "first_phase_setpoint_sim_s": 61.716,
+        "first_phase_setpoint_to_end_sim_s": 47.032
+      },
+      "square_max_fused_gap_s": {
+        "optical_flow": 0.030000000000001137,
+        "range_height": 0.020000000000010232
+      },
+      "hover_gt_rmse_vs_command_m": 0.10382479869222681,
+      "hover_gt_p95_vs_command_m": 0.12517784594270961,
+      "command_centre_gt_takeoff_offset_m": 0.13461450738703207,
+      "hover_gt_max_abs_xy_vs_command_m": [
+        0.1297715723514557,
+        0.03578274176868236
+      ],
+      "square_gt_vs_command_max_m": 0.1585226058959961,
+      "square_gt_vs_command_rmse_m": 0.08012439440781968,
+      "square_start_command_offset_m": 0.09703814964989804,
+      "square_gt_command_corner_errors_m": [
+        0.16761404887502107,
+        0.1529138691264901,
+        0.05010559836341617,
+        0.08313081640271934
+      ],
+      "square_gt_command_corners_within_0_50m": 4,
+      "square_gt_corners_rel_m": [
+        [
+          3.367960453032337e-05,
+          0.00042560491710901677
+        ],
+        [
+          1.9362204492092132,
+          -0.06447299551218746
+        ],
+        [
+          1.9949407994747161,
+          1.8713382856920362
+        ],
+        [
+          0.08098238520324232,
+          1.9382768051698804
+        ],
+        [
+          0.013493302464485157,
+          -0.00403458289802066
+        ]
+      ],
+      "square_gt_sides_m": [
+        1.9373,
+        1.9367,
+        1.9151,
+        1.9435
+      ],
+      "hover_gt_agl_all_in_band": true,
+      "hover_30s_gt_start_drift_legacy_window": true,
+      "hover_30s_horizontal_demonstrated": true,
+      "hover_30s_full_kpi_demonstrated": true,
+      "square_command_4of4_verified": true,
+      "evidence_verified": true
+    },
+    {
+      "attempt": 2,
+      "label": "m5-h2",
+      "run_id": "20261226_090405",
+      "mode": "headless",
+      "batch": "m5-fixed-120",
+      "status": "completed",
+      "abort_reason": null,
+      "gate_exit": 0,
+      "mission_exit": 0,
+      "console_log": "evidence/m4_logs/m5-h2.log",
+      "note": "",
+      "mission_completed": true,
+      "legacy_sidecar_evidence_verified": true,
+      "landing": {
+        "auto_land_while_armed_seen": true,
+        "disarm_t_sim": 122.452,
+        "land_detector_at_disarm": true,
+        "armed_duration_sim_s": 99.244
+      },
+      "disarmed": true,
+      "auto_land_seen": true,
+      "config_altitude_m": 1.2,
+      "hover_sim_s": 30.028,
+      "hover_gt_agl_m": {
+        "min": 1.2038062158972025,
+        "median": 1.2232050243765116,
+        "max": 1.2241776529699564
+      },
+      "position_coverage": {
+        "hover": {
+          "est_samples": 3748,
+          "gt_samples": 1502,
+          "max_est_sample_gap_s": 0.016000000000005343,
+          "max_gt_sample_gap_s": 0.036000000000001364,
+          "est_local_xy_z_valid": true,
+          "est_reset_in_window": {
+            "xy_reset_counter": false,
+            "z_reset_counter": false
+          }
+        },
+        "square": {
+          "est_samples": 5884,
+          "gt_samples": 2355,
+          "max_est_sample_gap_s": 0.02400000000000091,
+          "max_gt_sample_gap_s": 0.036000000000001364,
+          "est_local_xy_z_valid": true,
+          "est_reset_in_window": {
+            "xy_reset_counter": false,
+            "z_reset_counter": false
+          }
+        }
+      },
+      "hover_gt_max_from_start_m": 0.03208858699427375,
+      "hover_gt_max_vs_command_m": 0.19737794271432937,
+      "hover_est_max_vs_command_m": 0.03943852629324314,
+      "hover_rmse_est_vs_gt_m": 0.005705869166212497,
+      "gt_takeoff_to_hover_start_xy_m": 0.18034892585049764,
+      "square_gt_cross_track_max_m": 0.1470386058092117,
+      "square_gt_loop_closure_m": 0.016704484555906278,
+      "square_gt_corners_within_0_50m": 4,
+      "square_commanded_corners": 4,
+      "fusion": {
+        "hover": {
+          "cs_opt_flow": 100.0,
+          "cs_rng_hgt": 100.0,
+          "cs_gnss_pos": 0.0,
+          "cs_ev_pos": 0.0,
+          "optical_flow": 100.0,
+          "range_height": 100.0
+        },
+        "square": {
+          "cs_opt_flow": 100.0,
+          "cs_rng_hgt": 100.0,
+          "cs_gnss_pos": 0.0,
+          "cs_ev_pos": 0.0,
+          "optical_flow": 100.0,
+          "range_height": 100.0
+        }
+      },
+      "fused_denominators": {
+        "hover": {
+          "optical_flow": {
+            "active": 1500,
+            "samples": 1500
+          },
+          "range_height": {
+            "active": 1501,
+            "samples": 1501
+          }
+        },
+        "square": {
+          "optical_flow": {
+            "active": 2354,
+            "samples": 2354
+          },
+          "range_height": {
+            "active": 2356,
+            "samples": 2356
+          }
+        }
+      },
+      "yaw_gate": {
+        "span_8s_deg": 1.2747039794921875,
+        "yaw_at_ground_deg": 92.2461929321289
+      },
+      "range_anchor": {
+        "applied": true,
+        "ground_range_m": 0.17,
+        "agl_at_anchor_m": 1.1300000000000001,
+        "ekf_agl_at_anchor_m": 1.1709941178560257,
+        "z_shift_m": -0.06999999999999984,
+        "settled": true,
+        "agl_after_settle_m": 1.21
+      },
+      "rtf_by_phase": {
+        "hover": 0.431,
+        "square": 0.38
+      },
+      "rtf_overall": 0.41,
+      "px4_sha": "6ea3539157ca358c70a515878b77077af7d4611d",
+      "px4_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4
+      },
+      "runtime_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "EKF2_MAG_TYPE": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4,
+        "COM_OF_LOSS_T": 1.0,
+        "NAV_DLL_ACT": 2,
+        "SDLOG_MODE": 1
+      },
+      "artifacts": {
+        "ulg": "sim/evidence/m4_flight_logs/proto_20261226_090405.ulg",
+        "json": "sim/evidence/m4_flight_logs/proto_20261226_090405.json",
+        "csv": "sim/evidence/m4_flight_logs/proto_20261226_090405.csv"
+      },
+      "artifact_sha256": {
+        "ulg": "c2112a3df6f0f89cad585eb0aaef7009304bc29d4abec925445ef1826347d976",
+        "json": "ca24e70c8b3a426701599324d7b847ce901637cd240e0657ee8e98399099e219",
+        "csv": "f634e1a7c5f6ba8dda4e15adfb825187253e07201b95d718e0638b30c8ae6ab4"
+      },
+      "hover_audit_errors": [],
+      "square_audit_errors": [],
+      "hover_timing": {
+        "marker_valid": true,
+        "previous_phase_last_sample_sim_s": 36.964,
+        "first_phase_setpoint_sim_s": 37.004,
+        "first_phase_setpoint_to_end_sim_s": 30.028
+      },
+      "hover_max_fused_gap_s": {
+        "optical_flow": 0.03999999999999915,
+        "range_height": 0.0200010000000006
+      },
+      "square_timing": {
+        "marker_valid": true,
+        "previous_phase_last_sample_sim_s": 67.032,
+        "first_phase_setpoint_sim_s": 67.032,
+        "first_phase_setpoint_to_end_sim_s": 47.104
+      },
+      "square_max_fused_gap_s": {
+        "optical_flow": 0.04000000000000625,
+        "range_height": 0.020002000000005182
+      },
+      "hover_gt_rmse_vs_command_m": 0.1936851917599159,
+      "hover_gt_p95_vs_command_m": 0.1967745035868514,
+      "command_centre_gt_takeoff_offset_m": 0.18034892585049764,
+      "hover_gt_max_abs_xy_vs_command_m": [
+        0.031685147434473045,
+        0.19717435540112294
+      ],
+      "square_gt_vs_command_max_m": 0.18482857943924702,
+      "square_gt_vs_command_rmse_m": 0.08632662246643648,
+      "square_start_command_offset_m": 0.19184737880644767,
+      "square_gt_command_corner_errors_m": [
+        0.12200203454051745,
+        0.04978400718292425,
+        0.1700702323750953,
+        0.19602583951485644
+      ],
+      "square_gt_command_corners_within_0_50m": 4,
+      "square_gt_corners_rel_m": [
+        [
+          0.00014420477673411647,
+          0.003562921285629267
+        ],
+        [
+          1.926824836432934,
+          -0.09033379852771763
+        ],
+        [
+          2.0209192797541617,
+          1.8504927605390549
+        ],
+        [
+          0.10448325574398037,
+          1.938042828440666
+        ],
+        [
+          0.016426193714141855,
+          0.0030364394187926413
+        ]
+      ],
+      "square_gt_sides_m": [
+        1.929,
+        1.9431,
+        1.9184,
+        1.937
+      ],
+      "hover_gt_agl_all_in_band": true,
+      "hover_30s_gt_start_drift_legacy_window": true,
+      "hover_30s_horizontal_demonstrated": true,
+      "hover_30s_full_kpi_demonstrated": true,
+      "square_command_4of4_verified": true,
+      "evidence_verified": true
+    },
+    {
+      "attempt": 3,
+      "label": "m5-h3",
+      "run_id": "20261226_090909",
+      "mode": "headless",
+      "batch": "m5-fixed-120",
+      "status": "completed",
+      "abort_reason": null,
+      "gate_exit": 0,
+      "mission_exit": 0,
+      "console_log": "evidence/m4_logs/m5-h3.log",
+      "note": "",
+      "mission_completed": true,
+      "legacy_sidecar_evidence_verified": true,
+      "landing": {
+        "auto_land_while_armed_seen": true,
+        "disarm_t_sim": 122.388,
+        "land_detector_at_disarm": true,
+        "armed_duration_sim_s": 99.312
+      },
+      "disarmed": true,
+      "auto_land_seen": true,
+      "config_altitude_m": 1.2,
+      "hover_sim_s": 30.024,
+      "hover_gt_agl_m": {
+        "min": 1.2023082558065654,
+        "median": 1.2212733570486307,
+        "max": 1.2227104250341654
+      },
+      "position_coverage": {
+        "hover": {
+          "est_samples": 3752,
+          "gt_samples": 1501,
+          "max_est_sample_gap_s": 0.015999999999998238,
+          "max_gt_sample_gap_s": 0.020000000000010232,
+          "est_local_xy_z_valid": true,
+          "est_reset_in_window": {
+            "xy_reset_counter": false,
+            "z_reset_counter": false
+          }
+        },
+        "square": {
+          "est_samples": 5882,
+          "gt_samples": 2354,
+          "max_est_sample_gap_s": 0.027999999999991587,
+          "max_gt_sample_gap_s": 0.020000000000010232,
+          "est_local_xy_z_valid": true,
+          "est_reset_in_window": {
+            "xy_reset_counter": false,
+            "z_reset_counter": false
+          }
+        }
+      },
+      "hover_gt_max_from_start_m": 0.04148584281541908,
+      "hover_gt_max_vs_command_m": 0.20699979194146978,
+      "hover_est_max_vs_command_m": 0.05600242137939768,
+      "hover_rmse_est_vs_gt_m": 0.01072123905371742,
+      "gt_takeoff_to_hover_start_xy_m": 0.19167917278033186,
+      "square_gt_cross_track_max_m": 0.13741827011108398,
+      "square_gt_loop_closure_m": 0.0259964991713375,
+      "square_gt_corners_within_0_50m": 4,
+      "square_commanded_corners": 4,
+      "fusion": {
+        "hover": {
+          "cs_opt_flow": 100.0,
+          "cs_rng_hgt": 100.0,
+          "cs_gnss_pos": 0.0,
+          "cs_ev_pos": 0.0,
+          "optical_flow": 100.0,
+          "range_height": 100.0
+        },
+        "square": {
+          "cs_opt_flow": 100.0,
+          "cs_rng_hgt": 100.0,
+          "cs_gnss_pos": 0.0,
+          "cs_ev_pos": 0.0,
+          "optical_flow": 100.0,
+          "range_height": 100.0
+        }
+      },
+      "fused_denominators": {
+        "hover": {
+          "optical_flow": {
+            "active": 1501,
+            "samples": 1501
+          },
+          "range_height": {
+            "active": 1502,
+            "samples": 1502
+          }
+        },
+        "square": {
+          "optical_flow": {
+            "active": 2354,
+            "samples": 2354
+          },
+          "range_height": {
+            "active": 2354,
+            "samples": 2354
+          }
+        }
+      },
+      "yaw_gate": {
+        "span_8s_deg": 0.2844390869140625,
+        "yaw_at_ground_deg": 87.62918853759766
+      },
+      "range_anchor": {
+        "applied": true,
+        "ground_range_m": 0.17,
+        "agl_at_anchor_m": 1.1300000000000001,
+        "ekf_agl_at_anchor_m": 1.1696677505970001,
+        "z_shift_m": -0.06999999999999984,
+        "settled": true,
+        "agl_after_settle_m": 1.2000000000000002
+      },
+      "rtf_by_phase": {
+        "hover": 0.435,
+        "square": 0.349
+      },
+      "rtf_overall": 0.393,
+      "px4_sha": "6ea3539157ca358c70a515878b77077af7d4611d",
+      "px4_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4
+      },
+      "runtime_params": {
+        "SYS_HAS_GPS": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 1,
+        "EKF2_MAG_TYPE": 1,
+        "COM_ARM_WO_GPS": 1,
+        "COM_OBL_RC_ACT": 4,
+        "COM_OF_LOSS_T": 1.0,
+        "NAV_DLL_ACT": 2,
+        "SDLOG_MODE": 1
+      },
+      "artifacts": {
+        "ulg": "sim/evidence/m4_flight_logs/proto_20261226_090909.ulg",
+        "json": "sim/evidence/m4_flight_logs/proto_20261226_090909.json",
+        "csv": "sim/evidence/m4_flight_logs/proto_20261226_090909.csv"
+      },
+      "artifact_sha256": {
+        "ulg": "f4b9ac06adf74ae14f2558c9ec7bb57ab440aee66c00db886f6e746366466c3c",
+        "json": "af0e4c9e5522f327e9a0014398494a2725bff8ede67184752ec6bb6d267361fd",
+        "csv": "b311d2ca55dbd0580266538cbfabffdbca3ab6aebd740a24ec3347cc7239ea29"
+      },
+      "hover_audit_errors": [],
+      "square_audit_errors": [],
+      "hover_timing": {
+        "marker_valid": true,
+        "previous_phase_last_sample_sim_s": 36.976,
+        "first_phase_setpoint_sim_s": 37.008,
+        "first_phase_setpoint_to_end_sim_s": 30.024
+      },
+      "hover_max_fused_gap_s": {
+        "optical_flow": 0.030001000000005718,
+        "range_height": 0.0200010000000006
+      },
+      "square_timing": {
+        "marker_valid": true,
+        "previous_phase_last_sample_sim_s": 67.032,
+        "first_phase_setpoint_sim_s": 67.032,
+        "first_phase_setpoint_to_end_sim_s": 47.072
+      },
+      "square_max_fused_gap_s": {
+        "optical_flow": 0.04000000000000625,
+        "range_height": 0.04000000000000625
+      },
+      "hover_gt_rmse_vs_command_m": 0.20398525031469006,
+      "hover_gt_p95_vs_command_m": 0.20668037662748603,
+      "command_centre_gt_takeoff_offset_m": 0.19167917278033186,
+      "hover_gt_max_abs_xy_vs_command_m": [
+        0.127006396651268,
+        0.17332682014855183
+      ],
+      "square_gt_vs_command_max_m": 0.21048951148986816,
+      "square_gt_vs_command_rmse_m": 0.11606327478552829,
+      "square_start_command_offset_m": 0.20525948778558917,
+      "square_gt_command_corner_errors_m": [
+        0.2304403968125627,
+        0.1315678147372321,
+        0.1202490364953722,
+        0.20706814513096836
+      ],
+      "square_gt_command_corners_within_0_50m": 4,
+      "square_gt_corners_rel_m": [
+        [
+          -0.0010071724653244185,
+          0.0009170234203338679
+        ],
+        [
+          1.914313393831253,
+          -0.07103363275527955
+        ],
+        [
+          1.9968028366565704,
+          1.862666606903076
+        ],
+        [
+          0.06686753779649732,
+          1.942677593231201
+        ],
+        [
+          -0.02062267661094666,
+          -0.015827924013137817
+        ]
+      ],
+      "square_gt_sides_m": [
+        1.9167,
+        1.9355,
+        1.9316,
+        1.9605
+      ],
+      "hover_gt_agl_all_in_band": true,
+      "hover_30s_gt_start_drift_legacy_window": true,
+      "hover_30s_horizontal_demonstrated": true,
+      "hover_30s_full_kpi_demonstrated": true,
+      "square_command_4of4_verified": true,
+      "evidence_verified": true
+    }
+  ],
+  "by_batch": {
+    "m5-fixed-120": {
+      "attempts": 3,
+      "runs": 3,
+      "completed": 3,
+      "aborted": 0,
+      "no_mission": 0,
+      "hover_30s_horizontal": 3,
+      "hover_30s_full_kpi": 3,
+      "square_4of4_gt": 3
+    }
+  }
+}

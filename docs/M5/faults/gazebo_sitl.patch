@@ -1,0 +1,34 @@
+--- a/src/modules/simulation/gz_bridge/GZBridge.cpp
++++ b/src/modules/simulation/gz_bridge/GZBridge.cpp
+@@ -42,6 +42,7 @@
+ 
+ #include <iostream>
+ #include <string>
++#include <unistd.h>
+ 
+ GZBridge::GZBridge(const std::string &world, const std::string &model_name) :
+ 	ModuleParams(nullptr),
+@@ -196,6 +197,11 @@
+ 
+ void GZBridge::opticalFlowCallback(const px4::msgs::OpticalFlow &msg)
+ {
++	// N01 SITL diagnostic only: suppress the selected simulated input.
++	if (::access("/home/sim/n01-drop-flow", F_OK) == 0) {
++		return;
++	}
++
+ 	sensor_optical_flow_s report = {};
+ 
+ 	report.timestamp = hrt_absolute_time();
+@@ -650,6 +656,11 @@
+ 
+ void GZBridge::laserScantoLidarSensorCallback(const gz::msgs::LaserScan &msg)
+ {
++	// N01 SITL diagnostic only: suppress the selected simulated input.
++	if (::access("/home/sim/n01-drop-range", F_OK) == 0) {
++		return;
++	}
++
+ 	device::Device::DeviceId id{};
+ 	id.devid_s.bus_type = device::Device::DeviceBusType::DeviceBusType_SIMULATION;
+ 	id.devid_s.devtype = DRV_DIST_DEVTYPE_SIM;

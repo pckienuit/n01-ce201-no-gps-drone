@@ -11,14 +11,19 @@ from pathlib import Path
 from typing import Any
 import shutil
 import signal
+from statistics import median
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / 'src/mission_config.json'
-OUT = ROOT / 'sim/evidence/flight_logs'
+OUT = Path(os.environ.get('N01_FLIGHT_OUT', ROOT / 'sim/evidence/flight_logs'))
 LOG_DIR = Path('/px4/build/px4_sitl_default/rootfs/log')
 PERIOD = .05
 VERTICAL_SPEED = .4
+# Reject observed yaw drift before arm; this does not check absolute heading.
+YAW_WINDOW_S = 8.
+YAW_SPAN_LIMIT_DEG = 3.
+RANGE_MAX_AGE_S = 1.
 PHASE_MARKERS = [f't_{phase}_{edge}_sim' for phase in ('hover', 'square') for edge in ('start', 'end')]
 
 
@@ -68,12 +73,48 @@ def estimator_position_valid(flags):
     return flags & (8 | 32) == (8 | 32)
 
 
+def yaw_span(samples, now=None):
+    """Max-min of unwrapped yaw (deg) over (sim_time, yaw_deg) samples."""
+    ordered = sorted(samples)
+    if now is not None:
+        ordered = [(t, y) for t, y in ordered if now - YAW_WINDOW_S <= t <= now]
+        if (not ordered or ordered[0][0] > now - YAW_WINDOW_S + .25 or now - ordered[-1][0] > .25
+                or any(not 0 < b[0] - a[0] <= .5 for a, b in zip(ordered, ordered[1:]))):
+            return None
+    if len(ordered) < 3 or not all(math.isfinite(y) for _, y in ordered):
+        return None
+    unwrapped = [ordered[0][1]]
+    for _, yaw in ordered[1:]:
+        unwrapped.append(unwrapped[-1] + (yaw - unwrapped[-1] + 180.) % 360. - 180.)
+    return max(unwrapped) - min(unwrapped)
+
+
+def require_down_range(readings, now):
+    # A new invalid reading must invalidate the old one rather than extend its life.
+    if readings:
+        t, value = readings[-1]
+        if value is not None and math.isfinite(value) and -.1 <= now - t < RANGE_MAX_AGE_S:
+            return t, value
+    raise RuntimeError('No fresh valid downward range')
+
+
+def range_shift(agl, height, ekf_agl):
+    """Local-NED z correction that turns measured AGL into the commanded height."""
+    if not all(map(math.isfinite, (agl, height, ekf_agl))) or max(abs(agl - ekf_agl), abs(agl - height)) > .25:
+        raise RuntimeError('Implausible range anchor')
+    return agl - height
+
+
 def self_check():
     import tempfile
     assert status_is_current(15.3, 15., 2.)
     assert not status_is_current(17.001, 15., 2.)
     assert estimator_position_valid(367) and estimator_position_valid(495)
     assert not estimator_position_valid(8) and not estimator_position_valid(32)
+    assert median([3., 1., 2.]) == 2. and median([4., 1., 3., 2.]) == 2.5
+    assert yaw_span([(0., 179.), (1., -179.), (2., -177.)]) == 4.
+    assert yaw_span([(0., 90.), (1., 90.)]) is None
+    assert abs(range_shift(.9455, 1., 1.) + .0545) < 1e-9
     a, b = (2., 3., -1.), (4., 3., -1.)
     assert reference(a, b, 0., 8.) == a
     assert reference(a, b, 4., 8.) == (3., 3., -1.)
@@ -114,6 +155,7 @@ async def flight(c, record, writer, stream):
 
     drone = System()
     alive = {}
+    range_hist, yaw_hist = [], []
     tasks = []
     state = 'PRECHECK'
     target = None
@@ -130,11 +172,27 @@ async def flight(c, record, writer, stream):
             if name == 'odom' and previous and item.time_usec <= previous[0].time_usec:
                 continue
             stamp = alive['odom'][0].time_usec / 1e6 if 'odom' in alive else None
-            if name == 'estimator':
+            if name in ('estimator', 'distance'):
                 if item.component_id != 1:
                     continue
                 data = json.loads(item.fields_json)
-                item, stamp = int(data['flags']), int(data['time_usec']) / 1e6
+                if name == 'estimator':
+                    item, stamp = int(data['flags']), int(data['time_usec']) / 1e6
+                else:
+                    if data['orientation'] != 25 or data['id'] != 0:  # locked x500_flow downward unit
+                        continue
+                    stamp = int(data['time_boot_ms']) / 1000.
+                    value = float(data['current_distance']) / 100.
+                    item = value if (0.02 < value < 8. and data['min_distance'] <= data['current_distance']
+                                     <= data['max_distance'] and data.get('signal_quality', 0) != 1) else None
+            if name == 'distance' and stamp is not None and (not range_hist or stamp > range_hist[-1][0]):
+                range_hist.append((stamp, item))
+                del range_hist[:-200]
+            if name == 'yaw':
+                stamp = item.timestamp_us / 1e6
+                if stamp > 0 and (not yaw_hist or stamp > yaw_hist[-1][0]):
+                    yaw_hist.append((stamp, float(item.yaw_deg)))
+                    del yaw_hist[:-2000]
             alive[name] = item, time.monotonic(), stamp
 
     def fresh(name):
@@ -152,6 +210,30 @@ async def flight(c, record, writer, stream):
         flags = fresh('estimator')
         return flags is not None and estimator_position_valid(flags)
 
+    def sim_now():
+        odom = fresh('odom')
+        return None if odom is None else odom.time_usec / 1e6
+
+    def yaw_span_now():
+        now = sim_now()
+        return None if now is None else yaw_span(yaw_hist, now)
+
+    def ground_distance(now):
+        try:
+            require_down_range(range_hist, now)
+        except RuntimeError:
+            return None
+        samples = [(t, v) for t, v in range_hist if now - 1. <= t <= now]
+        if len(samples) < 3 or any(v is None for _, v in samples):
+            return None
+        return median(v for _, v in samples)
+
+    def ready():
+        if not position_ready() or fresh('armed') is not False or fresh('landed') != LandedState.ON_GROUND:
+            return False
+        span = yaw_span_now()
+        return span is not None and span <= YAW_SPAN_LIMIT_DEG and ground_distance(sim_now()) is not None
+
     def sample(active=True):
         if stop_request.is_set() and active:
             raise RuntimeError('Stop requested by operator')
@@ -166,10 +248,18 @@ async def flight(c, record, writer, stream):
         pos = (p.x_m, p.y_m, p.z_m)
         if o.time_usec <= 0 or not all(map(math.isfinite, pos)):
             raise RuntimeError('Invalid PX4 odometry sample')
-        return o.time_usec / 1e6, pos
+        now = o.time_usec / 1e6
+        if active and may_be_armed:
+            require_down_range(range_hist, now)
+        return now, pos
 
     def emit(t, p, event=''):
-        writer.writerow((f'{t:.6f}', state, event, *(target or ('', '', '')), *(p or ('', '', ''))))
+        try:
+            _, rng = require_down_range(range_hist, t)
+        except RuntimeError:
+            rng = None
+        writer.writerow((f'{t:.6f}', state, event, *(target or ('', '', '')), *(p or ('', '', '')),
+                         '' if rng is None else f'{rng:.4f}'))
         stream.flush()
 
     def marker(key, t, p):
@@ -179,6 +269,7 @@ async def flight(c, record, writer, stream):
     def enter(name):
         nonlocal state
         state = name
+        record.setdefault('wall_phases', {})[name] = time.time()
         print(name, flush=True)
 
     async def wait_for(check, timeout, reason, interruptible=True):
@@ -211,11 +302,41 @@ async def flight(c, record, writer, stream):
             next_tick = max(next_tick + PERIOD, time.monotonic())
             await asyncio.sleep(max(0., next_tick - time.monotonic()))
 
+    async def settle(level, last, ground_range, height=None):
+        deadline = last[0] + 12.
+        first = previous = None
+        count = 0
+        while True:
+            if height is None:
+                takeoff_guard(last[1], level)
+            else:
+                monitor(last[1], level)
+            stamp, raw = require_down_range(range_hist, last[0])
+            agl = raw - ground_range
+            ok = abs(last[1][2] - level[2]) <= .05 and (height is None or abs(agl - height) <= .12)
+            if not ok:
+                first, count = None, 0
+            elif stamp != previous:
+                first = stamp if first is None else first
+                count += 1
+                if count >= 3 and stamp - first >= 1.:
+                    return last, agl
+            previous = stamp
+            if last[0] >= deadline:
+                raise RuntimeError('Rangefinder AGL or local altitude did not settle')
+            await send(level, last)
+            await asyncio.sleep(PERIOD)
+            last = sample()
+
     def monitor(pos, sp, edge=None):
         if fresh('mode') != FlightMode.OFFBOARD:
             raise RuntimeError(f'{state}: OFFBOARD lost or mode telemetry stale')
         distance = None if edge is None else float(segment_distance(pos[:2], *edge))
         require_safe(state, pos, sp, c['safety_limits'], distance)
+
+    def takeoff_guard(pos, sp):
+        # PX4 has a spool-up/ramp delay; no settled-Z check until reaching level.
+        monitor(pos, (*sp[:2], pos[2]))
 
     async def auto_land():
         try:
@@ -253,14 +374,23 @@ async def flight(c, record, writer, stream):
         for name, updates in [('connection', drone.core.connection_state()),
                               ('estimator', drone.mavlink_direct.message('ESTIMATOR_STATUS')),
                               ('odom', telemetry.odometry()), ('mode', telemetry.flight_mode()),
-                              ('armed', telemetry.armed()), ('landed', telemetry.landed_state())]:
+                              ('armed', telemetry.armed()), ('landed', telemetry.landed_state()),
+                              ('distance', drone.mavlink_direct.message('DISTANCE_SENSOR')),
+                              ('yaw', telemetry.attitude_euler())]:
             tasks.append(asyncio.create_task(listen(name, updates)))
         await wait_for(lambda: getattr(fresh('connection'), 'is_connected', False), 25., 'No PX4 MAVLink connection')
         await asyncio.wait_for(telemetry.set_rate_odometry(30.), 6.)
-        await wait_for(lambda: position_ready() and fresh('armed') is False
-                       and fresh('landed') == LandedState.ON_GROUND,
-                       60., 'PX4 ESTIMATOR_STATUS or disarmed on-ground state not ready')
+        await asyncio.wait_for(telemetry.set_rate_distance_sensor(10.), 6.)
+        await asyncio.wait_for(telemetry.set_rate_attitude_euler(10.), 6.)
+        await wait_for(ready, 150., 'PX4 readiness, stable EKF yaw, or downward range not confirmed')
+        record['yaw_span_8s_deg'] = yaw_span_now()
         ground_t, origin = sample()
+        yaw_now = fresh('yaw')
+        record['yaw_at_ground_deg'] = None if yaw_now is None else yaw_now.yaw_deg
+        ground_range = ground_distance(ground_t)
+        if ground_range is None:
+            raise RuntimeError('No grounded downward range baseline')
+        record['ground_range_m'] = ground_range
         target = origin
         record.update(t_ground_sim=ground_t, ground_origin_ned_m=origin)
         emit(ground_t, origin, 'ground_origin')
@@ -270,6 +400,8 @@ async def flight(c, record, writer, stream):
             await send(origin, sample())
             await asyncio.sleep(PERIOD)
         await asyncio.wait_for(drone.offboard.start(), 5.)
+        if not ready():
+            raise RuntimeError('Arm readiness lost after Offboard setup')
         may_be_armed = True  # Lost arm ACK can hide a successful arm.
         await asyncio.wait_for(drone.action.arm(), 5.)
         await wait_for(lambda: fresh('armed') is True and fresh('mode') == FlightMode.OFFBOARD,
@@ -277,20 +409,21 @@ async def flight(c, record, writer, stream):
         enter('TAKEOFF')
         height = c['altitude_m']
         level = (origin[0], origin[1], origin[2] - height)
-        last = await span(height / VERTICAL_SPEED, origin, level)
-        reached_deadline = last[0] + 8.
-        while abs(last[1][2] - level[2]) > .12:
-            if last[0] >= reached_deadline:
-                raise RuntimeError('Takeoff altitude not reached after ramp')
-            if fresh('mode') != FlightMode.OFFBOARD:
-                raise RuntimeError('OFFBOARD lost in TAKEOFF')
-            await asyncio.sleep(PERIOD)
-            last = sample()
-            await send(level, last)
+        last = await span(height / VERTICAL_SPEED, origin, level, takeoff_guard)
+        anchor = record['range_anchor'] = {'applied': False, 'ground_range_m': ground_range}
+        last, agl = await settle(level, last, ground_range)
+        ekf_agl = origin[2] - last[1][2]
+        shift = range_shift(agl, height, ekf_agl)
+        anchor.update(applied=True, agl_at_anchor_m=agl, ekf_agl_at_anchor_m=ekf_agl, z_shift_m=shift)
+        level = (level[0], level[1], level[2] + shift)
+        # No best-effort continuation: failures go directly to AUTO_LAND.
+        last, agl = await settle(level, last, ground_range, height)
+        anchor.update(settled=True, agl_after_settle_m=agl)
         enter('HOVER_HOLD')
         record['hover_anchor_ned_m'] = level
-        marker('t_hover_start_sim', *last)
-        last = await span(c['hover_duration_s'], level, level, monitor, start=last[0])
+        start = sample()
+        marker('t_hover_start_sim', *start)
+        last = await span(c['hover_duration_s'], level, level, monitor, start=start[0])
         marker('t_hover_end_sim', *last)
         enter('SQUARE_2X2')
         marker('t_square_start_sim', *last)
@@ -342,13 +475,14 @@ async def execute(config_path):
     before = log_snapshot()
     with paths['csv'].open('x', newline='') as stream:
         writer = csv.writer(stream)
-        writer.writerow(('t_sim_s', 'phase', 'event', 'sp_x', 'sp_y', 'sp_z', 'est_x', 'est_y', 'est_z'))
+        writer.writerow(('t_sim_s', 'phase', 'event', 'sp_x', 'sp_y', 'sp_z', 'est_x', 'est_y', 'est_z', 'range_m'))
         try:
             rec['config'] = load_config(config_path)
             print(f'Run ID: {run_id}', flush=True)
             await flight(rec['config'], rec, writer, stream)
         except Exception as exc:
             rec['abort_reason'] = f'{type(exc).__name__}: {exc}'
+        rec['wall_end'] = time.time()
     # Allow PX4 logger to close arm-mode logs before taking the copy.
     await asyncio.sleep(2.)
     try:

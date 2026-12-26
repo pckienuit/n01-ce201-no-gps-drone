@@ -6,6 +6,15 @@ SOURCE=${N01_PX4_SOURCE:-"$HOME/.local/share/n01-sitl/PX4-Autopilot"}
 IMAGE=n01-px4-sitl:v1.16.0
 CONTAINER=n01-sitl
 COMMIT=6ea3539157ca358c70a515878b77077af7d4611d
+GCS_PORT=(-p 14550:14550/udp)
+if [[ ${N01_SITL_ISOLATED:-0} == 1 ]]; then GCS_PORT=(); fi
+ensure_network() {
+  docker network inspect n01-sim >/dev/null 2>&1 || docker network create --internal n01-sim >/dev/null
+  test "$(docker network inspect n01-sim --format '{{.Internal}}')" = true
+  if [[ ${N01_SITL_ISOLATED:-0} == 1 ]]; then
+    test "$(docker network inspect n01-sim --format '{{len .Containers}}')" = 0
+  fi
+}
 case "${1:-help}" in
   image)
     docker build --build-arg USER_ID="$(id -u)" --build-arg GROUP_ID="$(id -g)" -t "$IMAGE" "$ROOT/sim"
@@ -21,9 +30,9 @@ case "${1:-help}" in
     # Clean stale parameter files to prevent uncalibrated IMU skips
     rm -f "$SOURCE/build/px4_sitl_default/rootfs/parameters"*.bson
     # Internal network deliberately excludes physical FC and outbound UDP routes.
-    docker network inspect n01-sim >/dev/null 2>&1 || docker network create --internal n01-sim >/dev/null
+    ensure_network
     docker run --init -dit --name "$CONTAINER" --network n01-sim --cpus=6 --memory=7g --shm-size=512m \
-      -p 14550:14550/udp \
+      "${GCS_PORT[@]}" \
       --mount "type=bind,src=$SOURCE,dst=/px4" \
       --mount "type=bind,src=$ROOT,dst=/workspace" \
       --mount "type=bind,src=$ROOT/sim,dst=/n01,readonly" \
@@ -38,6 +47,7 @@ case "${1:-help}" in
       -e PX4_PARAM_SYS_HAS_GPS=0 -e PX4_PARAM_SIM_GPS_USED=0 \
       -e PX4_PARAM_EKF2_GPS_CTRL=0 -e PX4_PARAM_EKF2_EV_CTRL=0 \
       -e PX4_PARAM_EKF2_OF_CTRL=1 -e PX4_PARAM_COM_ARM_WO_GPS=1 \
+      -e PX4_PARAM_EKF2_MAG_TYPE=1 \
       -e PX4_PARAM_NAV_DLL_ACT=0 \
       -e PX4_PARAM_COM_OBL_RC_ACT=4 -e PX4_PARAM_COM_OF_LOSS_T=1.0 \
       "$IMAGE" bash -lc 'export PATH=/opt/n01-venv/bin:$PATH; exec xvfb-run -a make px4_sitl gz_x500_flow'
@@ -47,10 +57,17 @@ case "${1:-help}" in
     test "$(git -C "$SOURCE" rev-parse HEAD)" = "$COMMIT"
     test -x "$SOURCE/build/px4_sitl_default/bin/px4"
     rm -f "$SOURCE/build/px4_sitl_default/rootfs/parameters"*.bson
-    xhost +local:docker >/dev/null 2>&1 || true
-    docker network inspect n01-sim >/dev/null 2>&1 || docker network create --internal n01-sim >/dev/null
+    if [[ "$1" == gui ]]; then xhost +local:docker >/dev/null 2>&1 || true; fi
+    ensure_network
     DRI_FLAG=()
-    if [ -d /dev/dri ]; then
+    if [ -n "${N01_DRI_NODES:-}" ]; then
+      # Hosts with mixed GPUs: map only the nodes whose EGL/GL stack works in the image.
+      for node in $N01_DRI_NODES; do DRI_FLAG+=(--device "$node:$node"); done
+      for g in video render; do
+        gid=$(getent group "$g" 2>/dev/null | cut -d: -f3 || true)
+        [ -n "$gid" ] && DRI_FLAG+=(--group-add "$gid")
+      done
+    elif [ -d /dev/dri ]; then
       DRI_FLAG=(--device /dev/dri:/dev/dri)
       for g in video render; do
         gid=$(getent group "$g" 2>/dev/null | cut -d: -f3 || true)
@@ -61,7 +78,7 @@ case "${1:-help}" in
       "${DRI_FLAG[@]}" \
       -v /tmp/.X11-unix:/tmp/.X11-unix:rw \
       -e DISPLAY="${REC_DISPLAY:-${DISPLAY:-:0}}" ${REC_DISPLAY:+-e HEADLESS=1} \
-      -p 14550:14550/udp \
+      "${GCS_PORT[@]}" \
       --mount "type=bind,src=$SOURCE,dst=/px4" \
       --mount "type=bind,src=$ROOT,dst=/workspace" \
       --mount "type=bind,src=$ROOT/sim,dst=/n01,readonly" \
@@ -76,6 +93,7 @@ case "${1:-help}" in
       -e PX4_PARAM_SYS_HAS_GPS=0 -e PX4_PARAM_SIM_GPS_USED=0 \
       -e PX4_PARAM_EKF2_GPS_CTRL=0 -e PX4_PARAM_EKF2_EV_CTRL=0 \
       -e PX4_PARAM_EKF2_OF_CTRL=1 -e PX4_PARAM_COM_ARM_WO_GPS=1 \
+      -e PX4_PARAM_EKF2_MAG_TYPE=1 \
       -e PX4_PARAM_NAV_DLL_ACT=0 \
       -e PX4_PARAM_COM_OBL_RC_ACT=4 -e PX4_PARAM_COM_OF_LOSS_T=1.0 \
       "$IMAGE" bash -lc "export PATH=/opt/n01-venv/bin:\$PATH; $([ "$1" = rec ] && echo 'Xvfb :99 -screen 0 1280x720x24 -ac +extension GLX +render -noreset & sleep 2;') exec make px4_sitl gz_x500_flow"
@@ -96,7 +114,7 @@ case "${1:-help}" in
     docker exec "$CONTAINER" /opt/n01-venv/bin/python /workspace/src/mission_square.py "${@:2}"
     ;;
   proto)
-    docker exec "$CONTAINER" /opt/n01-venv/bin/python /workspace/src/prototype_mission.py "${@:2}"
+    docker exec -e N01_FLIGHT_OUT="${N01_FLIGHT_OUT:-/workspace/sim/evidence/flight_logs}" "$CONTAINER" /opt/n01-venv/bin/python /workspace/src/prototype_mission.py "${@:2}"
     ;;
   fault)
     docker exec "$CONTAINER" /opt/n01-venv/bin/python /workspace/src/test_fault_injection.py "${@:2}"

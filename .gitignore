@@ -1,4 +1,4 @@
-# Repo nộp: giữ src/, sim/, kiến trúc và báo cáo M0-M3. Loại tài liệu nội bộ và đặc tả GVHD.
+# Repo nộp: giữ mã, mô phỏng, kiến trúc và báo cáo công khai. Loại tài liệu riêng và đặc tả GVHD.
 /*
 !/.gitignore
 !/README.md
@@ -11,6 +11,14 @@
 !/docs/M1/
 !/docs/M2/
 !/docs/M3/
+# M5: chỉ bản công khai, không lấy bản tập nói hay thư mục rà soát.
+!/docs/M5/
+/docs/M5/*
+!/docs/M5/doi_chieu.py
+!/docs/M5/faults/
+!/docs/M5/release/
+/docs/M5/release/*.lof
+/docs/M5/release/*.lot
 /docs/M3/qa_pages/
 /sim/evidence/m3_video_frames/
 /docs/M3/*.lof
@@ -40,3 +48,12 @@ sim/evidence/seg_*.mp4
 sim/evidence/cap_*.txt
 sim/evidence/list.txt
 sim/evidence/gui_*.mp4
+
+# Video quay thô M4 (giữ cục bộ cho QA, không đưa vào Git)
+sim/evidence/m4_video/
+# Dữ liệu từng lượt nằm trong N01_M5_LOGS.zip, không nhân bản vào Git.
+/sim/evidence/m4_manifest.json
+/sim/evidence/m4_flight_logs/
+/sim/evidence/m4_logs/
+/sim/evidence/m5_faults/m4_flight_logs/
+/sim/evidence/m5_faults/m4_logs/
