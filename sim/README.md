@@ -1,6 +1,6 @@
 # N01 SITL: PX4 v1.16.0 + Gazebo Harmonic
 
-**M5, 26/12/2026:** [hướng dẫn tái tính và chạy SITL](../README.md) · [mã và log đã khóa](https://github.com/pckienuit/n01-ce201-no-gps-drone/releases/tag/m5-v1.0). Dữ liệu kiểm chứng chỉ thuộc mô phỏng. Chưa xác nhận hoàn tất G1; chưa thử phần cứng. Các lệnh M2 và M3 bên dưới là quy trình lịch sử, không dùng thay quy trình M5.
+**M5, 26/12/2026:** [kiểm lại log](../docs/M5/release/HUONG_DAN.md#kiem-log) · [chạy SITL](../docs/M5/release/SITL.md) · [mã và log đã khóa](https://github.com/pckienuit/n01-ce201-no-gps-drone/releases/tag/m5-v1.0). Dữ liệu kiểm chứng chỉ thuộc mô phỏng. Chưa xác nhận hoàn tất G1; chưa thử phần cứng. Các lệnh M2 và M3 bên dưới là quy trình lịch sử, không dùng thay quy trình M5.
 
 ## Phạm vi
 
@@ -89,6 +89,6 @@ docker run --rm --network none -v "$PWD:/workspace:ro" -w /workspace \
 
 - [Kết quả M4](evidence/m4_analysis_replay.json) giữ đủ 17 lần khởi chạy. Ca `20261209_190313` thiếu JSON và ULog, không được tính là đạt. Tệp `m4_manifest.json` ở thư mục gốc của `sim/evidence/` chỉ có sau khi giải nén gói log.
 - M5 gồm hai lô riêng: [ba chuyến danh định](evidence/m5_manifest.json) và [ba lần gây lỗi](evidence/m5_faults/m4_manifest.json). Tên `m4_flight_logs` và `m4_run.sh` được giữ vì M5 dùng lại công cụ từ M4. Không xác định lô dựa trên tên thư mục.
-- [Hướng dẫn M5](../README.md) chỉ cách đọc lại log bằng `src/check_m5.py` và đối chiếu độc lập bằng `docs/M5/doi_chieu.py`. Hai bước đều không cần kết nối thiết bị. [Video](https://github.com/pckienuit/n01-ce201-no-gps-drone/releases/download/m5-v1.0/N01_M5_DEMO_SITL.mp4) là bản quay GUI M4 `20261209_185649`, không phải ba lần M5 không giao diện.
+- [Hướng dẫn M5](../docs/M5/release/HUONG_DAN.md#kiem-log) chỉ cách đọc lại log bằng `src/check_m5.py` và đối chiếu độc lập bằng `docs/M5/doi_chieu.py`. Hai bước đều không cần kết nối thiết bị. [Video](https://github.com/pckienuit/n01-ce201-no-gps-drone/releases/download/m5-v1.0/N01_M5_DEMO_SITL.mp4) là bản quay GUI M4 `20261209_185649`, không phải ba lần M5 không giao diện.
 - Khi tạo lượt SITL mới, dùng bản mã riêng **chưa giải nén log**. `sim/m4_run.sh` bật `N01_SITL_ISOLATED=1` và không công bố UDP. Dùng `src/m4_validation_config.json` cho độ cao 1,20 m. `sim/install_assets.sh` kiểm SHA-256 trước khi cài 36 tệp world/model vào cây PX4 riêng.
 - Chế độ GUI cần EGL. Nếu máy có nhiều GPU, chỉ đặt `N01_DRI_NODES` sau khi xác định đúng thiết bị render. `sim/m4_make_video.py` là công cụ dựng M4, cần băng hình thô riêng và tham số `--summary sim/evidence/m4_analysis_replay.json`; không dùng để tính KPI.
