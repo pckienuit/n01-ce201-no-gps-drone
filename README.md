@@ -4,7 +4,7 @@
 
 [**Xem 48 slide**](docs/M5/release/N01_M5_BAO_VE.pdf) · [**Tải bản chiếu Full HD**](https://github.com/pckienuit/n01-ce201-no-gps-drone/releases/download/m5-v1.1/N01_M5_BAO_VE.html) · [PowerPoint](https://github.com/pckienuit/n01-ce201-no-gps-drone/releases/download/m5-v1.1/N01_M5_BAO_VE.pptx) · [Báo cáo](docs/M5/release/N01_M5_BAO_CAO.pdf)
 
-Drone dùng dữ liệu quán tính, luồng quang học và khoảng cách tới sàn để giữ vị trí rồi bay hình vuông 2 × 2 m. PX4 ước lượng và điều khiển. N01 điều phối chuyến bay, giám sát và đo sai lệch.
+N01 lập trình cho drone giữ vị trí 30 giây rồi bay qua bốn đỉnh của hình vuông mục tiêu 2 × 2 m. PX4 dùng dữ liệu quán tính, luồng quang học và khoảng cách tới sàn để ước lượng vị trí và điều khiển. Nhóm giám sát chuyến bay và đo sai lệch.
 
 <a href="https://github.com/pckienuit/n01-ce201-no-gps-drone/releases/download/m5-v1.1/N01_Demo_M4_DaGoc.mp4"><img src="docs/M5/release/figures/demo_m4.jpg" width="560" alt="Drone rẽ ở góc vuông trong mô phỏng M4. Bấm để tải phim."></a>
 

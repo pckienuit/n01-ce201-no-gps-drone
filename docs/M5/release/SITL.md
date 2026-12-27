@@ -83,7 +83,7 @@ test ! -e sim/evidence/m4_manifest.json && \
 
 **Kiểm tra:** xem dòng `LABEL=trial01`, các mã `gate`, `mission` và lý do hủy nếu có. Nếu lệnh không chạy, kiểm tra lại bước 1. Không xóa manifest để chạy tiếp.
 
-Chỉ dùng `sim/sitl.sh` cho `image`, `build` và qua trình chạy trên. Không dùng các lệnh lịch sử `fault`, `hover`, `square` thay nhiệm vụ tích hợp. Không bỏ kiểm tra trước bay.
+`N01_M5_SOURCE.zip` không có ba tệp Python cho các lệnh cũ `hover`, `square`, `fault`. Mã của chúng chỉ có trong bản clone Git. Để chạy M5, dùng `sim/m4_run.sh` như trên và giữ nguyên kiểm tra trước bay.
 
 ## 6. Đọc kết quả
 

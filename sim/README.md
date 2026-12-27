@@ -11,9 +11,11 @@
 - Chạy headless bằng Xvfb/Mesa software vì camera flow/range GPU lidar vẫn cần render dù không mở GUI. Chưa kiểm hiệu năng hoặc hình GUI.
 - Chưa cài ArduPilot/ROS 2 và không khẳng định PX4 chạy được trên F405 thầy cấp.
 
-## Lệnh thử module trước M4
+## Lệnh thử mô-đun trước M4
 
-Sau khi image/source hoàn tất:
+> **Chỉ dành cho bản clone Git.** Ba lệnh `hover`, `square`, `fault` cần các tệp `src/mission_hover.py`, `src/mission_square.py` và `src/test_fault_injection.py`. Gói `N01_M5_SOURCE.zip` không chứa ba tệp này.
+
+Nếu đang làm M5, dùng [hướng dẫn 6 bước](../docs/M5/release/SITL.md). Các lệnh dưới đây dùng riêng cho từng phép thử cũ, không chạy cả khối liên tiếp.
 
 ```bash
 bash sim/sitl.sh image
